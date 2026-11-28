@@ -1,0 +1,33 @@
+17:30:10.930 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+17:30:11.146 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+17:30:11.158 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+17:30:11.366 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+17:30:11.367 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='63607bc2-934e-4c7e-bf6c-9a4d56d5a9c7', email='e2e-51fd54a3a30a4781b03c7c6192008b4d@example.com', last_name='Прохоров', first_name='Савелий', middle_name='Всеволодович'))
+17:30:11.570 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-8e84ec5f287f42edaa3416b28a7595ef.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+17:30:11.571 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+17:30:11.576 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+17:30:11.576 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-8e84ec5f287f42edaa3416b28a7595ef.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+17:30:11.576 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='695fcdfa-3eb2-4aa7-8856-ad0add172a6b', filename='cover-8e84ec5f287f42edaa3416b28a7595ef.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/695fcdfa-3eb2-4aa7-8856-ad0add172a6b/content')))
+17:30:11.577 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Ленинград пространство народ советовать выраженный.', max_score=88, min_score=0, description='Карандаш приятель зеленый оборот слишком пересечь что. Танцевать дружно ремень снимать зеленый изредка.', estimated_time='9 weeks', preview_file_id='695fcdfa-3eb2-4aa7-8856-ad0add172a6b', created_by_user_id='63607bc2-934e-4c7e-bf6c-9a4d56d5a9c7')
+17:30:11.577 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+17:30:11.582 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+17:30:11.583 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Ленинград пространство народ советовать выраженный.', max_score=88, min_score=0, description='Карандаш приятель зеленый оборот слишком пересечь что. Танцевать дружно ремень снимать зеленый изредка.', estimated_time='9 weeks', preview_file_id='695fcdfa-3eb2-4aa7-8856-ad0add172a6b', created_by_user_id='63607bc2-934e-4c7e-bf6c-9a4d56d5a9c7')
+17:30:11.583 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='f80f6989-398f-478e-88e3-b5b70259da69', title='Ленинград пространство народ советовать выраженный.', max_score=88, min_score=0, description='Карандаш приятель зеленый оборот слишком пересечь что. Танцевать дружно ремень снимать зеленый изредка.', estimated_time='9 weeks', preview_file=FileSchema(id='695fcdfa-3eb2-4aa7-8856-ad0add172a6b', filename='cover-8e84ec5f287f42edaa3416b28a7595ef.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/695fcdfa-3eb2-4aa7-8856-ad0add172a6b/content')), created_by_user=UserSchema(id='63607bc2-934e-4c7e-bf6c-9a4d56d5a9c7', email='e2e-51fd54a3a30a4781b03c7c6192008b4d@example.com', last_name='Прохоров', first_name='Савелий', middle_name='Всеволодович')))
+17:30:11.584 | main | 🐛 DEBUG    | UI             | Open CoursesListPage
+17:30:11.715 | main | 💡 INFO     | E2E            | Check protected cover response type and bytes against the uploaded sample
+17:30:11.718 | main | 💡 INFO     | E2E            | Check rendered course fields and image for f80f6989-398f-478e-88e3-b5b70259da69
+17:30:11.739 | main | 🐛 DEBUG    | UI             | Check image loaded [course-preview-image]
+17:30:11.769 | main | 🐛 DEBUG    | UI             | Check visibility [course-widget-title-text]
+17:30:11.773 | main | 🐛 DEBUG    | UI             | Check text [course-widget-title-text]
+17:30:11.777 | main | 🐛 DEBUG    | UI             | Check visibility [course-max-score-info-row-view-text]
+17:30:11.780 | main | 🐛 DEBUG    | UI             | Check text [course-max-score-info-row-view-text]
+17:30:11.785 | main | 🐛 DEBUG    | UI             | Check visibility [course-min-score-info-row-view-text]
+17:30:11.788 | main | 🐛 DEBUG    | UI             | Check text [course-min-score-info-row-view-text]
+17:30:11.791 | main | 🐛 DEBUG    | UI             | Check visibility [course-estimated-time-info-row-view-text]
+17:30:11.794 | main | 🐛 DEBUG    | UI             | Check text [course-estimated-time-info-row-view-text]
+17:30:11.798 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/f80f6989-398f-478e-88e3-b5b70259da69
+17:30:11.806 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/courses/f80f6989-398f-478e-88e3-b5b70259da69
+17:30:11.808 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/695fcdfa-3eb2-4aa7-8856-ad0add172a6b
+17:30:11.812 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/695fcdfa-3eb2-4aa7-8856-ad0add172a6b
+17:30:11.814 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/63607bc2-934e-4c7e-bf6c-9a4d56d5a9c7
+17:30:11.821 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/63607bc2-934e-4c7e-bf6c-9a4d56d5a9c7

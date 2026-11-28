@@ -1,0 +1,63 @@
+17:30:08.024 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+17:30:08.234 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+17:30:08.246 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+17:30:08.443 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+17:30:08.444 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='008ec93f-e3ff-4608-9caa-da7123ee6c93', email='e2e-2aed39f56586457291a2e14c0923116d@example.com', last_name='Шашков', first_name='Изот', middle_name='Филимонович'))
+17:30:08.697 | main | 🐛 DEBUG    | UI             | Open CreateCoursePage
+17:30:08.763 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-title-input]
+17:30:08.856 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-title-input]
+17:30:08.863 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-estimated-time-input]
+17:30:08.881 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-estimated-time-input]
+17:30:08.886 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-description-input]
+17:30:08.905 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-description-input]
+17:30:08.911 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-max-score-input]
+17:30:08.928 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-max-score-input]
+17:30:08.932 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-min-score-input]
+17:30:08.947 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-min-score-input]
+17:30:08.952 | main | 🐛 DEBUG    | UI             | Select file [create-course-preview-image-upload-widget-input]
+17:30:08.970 | main | 🐛 DEBUG    | UI             | Check image loaded [create-course-preview-image-upload-widget-preview-image]
+17:30:09.010 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-preview-image-upload-widget-remove-button]
+17:30:09.016 | main | 🐛 DEBUG    | UI             | Save new course with cover
+17:30:09.017 | main | 🐛 DEBUG    | UI             | Click [create-course-toolbar-create-course-button]
+17:30:09.093 | main | 💡 INFO     | E2E            | Check that the cover upload can proceed to course creation
+17:30:09.114 | main | 💡 INFO     | E2E            | Check the browser responses for uploading a cover and creating a course
+17:30:09.118 | main | 💡 INFO     | E2E            | Check that the browser sent the expected course fields, owner and cover
+17:30:09.118 | main | 🐛 DEBUG    | MODELS         | Actual browser course request | CreateCourseRequestSchema(title='Волк даль успокоиться плавно картинка затянуться анализ.', max_score=78, min_score=0, description='Вряд руководитель цель. Настать дальний вскакивать столетие аллея изменение. Трубка за задержать коробка за радость призыв.', estimated_time='10 weeks', preview_file_id='6cb033b7-a7c1-4cc1-9c4d-ac6e9fb662d0', created_by_user_id='008ec93f-e3ff-4608-9caa-da7123ee6c93')
+17:30:09.118 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Волк даль успокоиться плавно картинка затянуться анализ.', max_score=78, min_score=0, description='Вряд руководитель цель. Настать дальний вскакивать столетие аллея изменение. Трубка за задержать коробка за радость призыв.', estimated_time='10 weeks', preview_file_id='6cb033b7-a7c1-4cc1-9c4d-ac6e9fb662d0', created_by_user_id='008ec93f-e3ff-4608-9caa-da7123ee6c93')
+17:30:09.119 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='5c1dedf3-bda6-4750-a9fe-dc6b62f27f06', title='Волк даль успокоиться плавно картинка затянуться анализ.', max_score=78, min_score=0, description='Вряд руководитель цель. Настать дальний вскакивать столетие аллея изменение. Трубка за задержать коробка за радость призыв.', estimated_time='10 weeks', preview_file=FileSchema(id='6cb033b7-a7c1-4cc1-9c4d-ac6e9fb662d0', filename='cover.png', directory='previews', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/6cb033b7-a7c1-4cc1-9c4d-ac6e9fb662d0/content')), created_by_user=UserSchema(id='008ec93f-e3ff-4608-9caa-da7123ee6c93', email='e2e-2aed39f56586457291a2e14c0923116d@example.com', last_name='Шашков', first_name='Изот', middle_name='Филимонович')))
+17:30:09.119 | main | 💡 INFO     | HTTP           | → GET /api/v1/courses/5c1dedf3-bda6-4750-a9fe-dc6b62f27f06
+17:30:09.124 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/courses/5c1dedf3-bda6-4750-a9fe-dc6b62f27f06
+17:30:09.124 | main | 💡 INFO     | E2E            | Check persisted course 5c1dedf3-bda6-4750-a9fe-dc6b62f27f06 and its owner
+17:30:09.125 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Волк даль успокоиться плавно картинка затянуться анализ.', max_score=78, min_score=0, description='Вряд руководитель цель. Настать дальний вскакивать столетие аллея изменение. Трубка за задержать коробка за радость призыв.', estimated_time='10 weeks', preview_file_id='6cb033b7-a7c1-4cc1-9c4d-ac6e9fb662d0', created_by_user_id='008ec93f-e3ff-4608-9caa-da7123ee6c93')
+17:30:09.125 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='5c1dedf3-bda6-4750-a9fe-dc6b62f27f06', title='Волк даль успокоиться плавно картинка затянуться анализ.', max_score=78, min_score=0, description='Вряд руководитель цель. Настать дальний вскакивать столетие аллея изменение. Трубка за задержать коробка за радость призыв.', estimated_time='10 weeks', preview_file=FileSchema(id='6cb033b7-a7c1-4cc1-9c4d-ac6e9fb662d0', filename='cover.png', directory='previews', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/6cb033b7-a7c1-4cc1-9c4d-ac6e9fb662d0/content')), created_by_user=UserSchema(id='008ec93f-e3ff-4608-9caa-da7123ee6c93', email='e2e-2aed39f56586457291a2e14c0923116d@example.com', last_name='Шашков', first_name='Изот', middle_name='Филимонович')))
+17:30:09.125 | main | 💡 INFO     | HTTP           | → GET /api/v1/files/6cb033b7-a7c1-4cc1-9c4d-ac6e9fb662d0/content
+17:30:09.130 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/files/6cb033b7-a7c1-4cc1-9c4d-ac6e9fb662d0/content
+17:30:09.130 | main | 💡 INFO     | E2E            | Check stored cover content type and bytes
+17:30:09.130 | main | 💡 INFO     | E2E            | Check that the editor opens for course 5c1dedf3-bda6-4750-a9fe-dc6b62f27f06
+17:30:09.130 | main | 🐛 DEBUG    | UI             | Check URL for CreateCoursePage
+17:30:09.145 | main | 🐛 DEBUG    | UI             | Reload CreateCoursePage
+17:30:09.183 | main | 💡 INFO     | E2E            | Check form fields and loaded cover after reloading course 5c1dedf3-bda6-4750-a9fe-dc6b62f27f06
+17:30:09.183 | main | 💡 INFO     | E2E            | Check that the editor opens for course 5c1dedf3-bda6-4750-a9fe-dc6b62f27f06
+17:30:09.184 | main | 🐛 DEBUG    | UI             | Check URL for CreateCoursePage
+17:30:09.232 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-title-input]
+17:30:09.242 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-title-input]
+17:30:09.263 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-estimated-time-input]
+17:30:09.269 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-estimated-time-input]
+17:30:09.275 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-description-input]
+17:30:09.280 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-description-input]
+17:30:09.283 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-max-score-input]
+17:30:09.286 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-max-score-input]
+17:30:09.289 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-min-score-input]
+17:30:09.292 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-min-score-input]
+17:30:09.295 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-preview-image-upload-widget-info-icon]
+17:30:09.297 | main | 🐛 DEBUG    | UI             | Check text [create-course-preview-image-upload-widget-info-title-text]
+17:30:09.300 | main | 🐛 DEBUG    | UI             | Check text [create-course-preview-image-upload-widget-info-description-text]
+17:30:09.302 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-preview-image-upload-widget-upload-button]
+17:30:09.305 | main | 🐛 DEBUG    | UI             | Check image loaded [create-course-preview-image-upload-widget-preview-image]
+17:30:09.327 | main | 🐛 DEBUG    | UI             | Check hidden [create-course-preview-image-upload-widget-remove-button]
+17:30:09.334 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/5c1dedf3-bda6-4750-a9fe-dc6b62f27f06
+17:30:09.346 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/courses/5c1dedf3-bda6-4750-a9fe-dc6b62f27f06
+17:30:09.347 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/6cb033b7-a7c1-4cc1-9c4d-ac6e9fb662d0
+17:30:09.350 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/6cb033b7-a7c1-4cc1-9c4d-ac6e9fb662d0
+17:30:09.352 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/008ec93f-e3ff-4608-9caa-da7123ee6c93
+17:30:09.358 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/008ec93f-e3ff-4608-9caa-da7123ee6c93
