@@ -56,24 +56,21 @@ def assert_course_creation_responses(
         return uploaded, created
 
 
-def assert_course_creation_request(
-    request_body: str | None, created: CreateCourseResponseSchema, expected: CreateCourseRequestSchema
-) -> None:
-    """Сверяет браузерный запрос и созданный курс с подготовленными данными.
+def assert_course_creation_request(request_body: str | None, expected: CreateCourseRequestSchema) -> None:
+    """Сверяет фактическое тело браузерного POST с ожидаемым запросом.
 
     Запрос разбирается с HTTP-алиасами и запретом лишних полей.
     Сравниваются значения и набор явно переданных полей.
 
     Args:
         request_body: JSON-тело отправленного браузером запроса.
-        created: Разобранный ответ создания курса.
         expected: Ожидаемый запрос из исходных данных сценария.
 
     Raises:
         AssertionError: Если тело отсутствует или проверяемые данные различаются.
         ValidationError: Если JSON запроса нарушает схему или имена полей.
     """
-    with allure.step("Check course creation request and values returned by the API"):
+    with allure.step("Check browser course creation request"):
         e2e_logger.info("Check that the browser sent the expected course fields, owner and cover")
         assert request_body is not None, "Course creation request has no body."
         actual = CreateCourseRequestSchema.model_validate_json(
@@ -82,7 +79,6 @@ def assert_course_creation_request(
         log_model("Actual browser course request", actual)
         assert_equal(actual, expected, name="course request")
         assert_equal(actual.model_fields_set, expected.model_fields_set, name="course request fields")
-        assert_create_course_response(expected, created)
 
 
 def assert_created_course_persisted(response: Response, course_id: str, expected: CreateCourseRequestSchema) -> None:

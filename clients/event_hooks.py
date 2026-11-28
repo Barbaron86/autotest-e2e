@@ -1,7 +1,15 @@
+import allure
 from httpx import Request, Response
 from loguru import logger
 
+from tools.http.curl import make_curl_from_request
+
 logger = logger.bind(component="HTTP", diagnostic_safe=True)
+
+
+def curl_event_hook(request: Request) -> None:
+    """Прикрепляет безопасный cURL к текущему шагу HTTP-запроса в Allure."""
+    allure.attach(make_curl_from_request(request), name="cURL command", attachment_type=allure.attachment_type.TEXT)
 
 
 def log_request_event_hook(request: Request) -> None:

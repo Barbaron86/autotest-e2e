@@ -17,6 +17,7 @@ from tools.assertions.course_creation import (
     assert_created_course_persisted,
     assert_created_cover_content,
 )
+from tools.assertions.courses import assert_create_course_response
 from tools.routes import AppRoute
 
 pytestmark = [pytest.mark.e2e, pytest.mark.courses]
@@ -54,7 +55,8 @@ def test_create_course_with_cover_through_ui(
         created_by_user_id=function_user.response.user.id,
     )
 
-    assert_course_creation_request(result.request_body, result.created, expected)
+    assert_course_creation_request(result.request_body, expected)
+    assert_create_course_response(request=expected, response=result.created)
     assert_created_course_persisted(courses_client.get_course_api(course_id), course_id, expected)
     assert_created_cover_content(files_client.get_file_content_api(file_id), cover_image.read_bytes())
 

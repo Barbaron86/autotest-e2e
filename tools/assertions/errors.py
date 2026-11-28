@@ -1,5 +1,7 @@
 from typing import Any
 
+import allure
+
 from clients.base_schema import BaseSchema
 from clients.error_schema import InternalErrorResponseSchema, ValidationErrorResponseSchema, ValidationErrorSchema
 from tools.assertions.base import assert_equal, assert_lens
@@ -31,12 +33,40 @@ def assert_validation_error(actual: ValidationErrorSchema, expected: ValidationE
         AssertionError: Если хотя бы один проверяемый признак ошибки не совпадает.
     """
     assert_equal(actual.type, expected.type, name="type")
-    assert_equal(actual.input, expected.input, name="input")
+    with allure.step("Check validation error input"):
+        assert _values_match(actual.input, expected.input), "Incorrect value or type for validation error input."
     if "context" in expected.model_fields_set:
-        assert_equal(actual.context, expected.context, name="context")
+        with allure.step("Check validation error context"):
+            assert _values_match(actual.context, expected.context), (
+                "Incorrect value or type for validation error context."
+            )
     if expected.message is not None:
         assert_equal(actual.message, expected.message, name="message")
     assert_equal(actual.location, expected.location, name="location")
+
+
+def _values_match(actual: Any, expected: Any) -> bool:
+    """Сравнивает вложенные коллекции и различает типы int, float и bool."""
+    if type(expected) in (int, float, bool):
+        return type(actual) is type(expected) and actual == expected
+    if isinstance(expected, dict):
+        return (
+            isinstance(actual, dict)
+            and actual.keys() == expected.keys()
+            and all((_values_match(actual[key], value) for key, value in expected.items()))
+        )
+    if isinstance(expected, list):
+        return (
+            isinstance(actual, list)
+            and len(actual) == len(expected)
+            and all(
+                (
+                    _values_match(actual_value, expected_value)
+                    for actual_value, expected_value in zip(actual, expected, strict=True)
+                )
+            )
+        )
+    return bool(actual == expected)
 
 
 def assert_validation_error_response(
