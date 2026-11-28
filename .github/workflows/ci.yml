@@ -1,0 +1,241 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.12"
+  POETRY_VERSION: "2.4.3"
+
+jobs:
+  checks:
+    name: Ruff, mypy and unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout tests
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install "poetry==$POETRY_VERSION"
+          poetry check --lock --strict
+          poetry sync --no-interaction
+
+      - name: Check formatting
+        run: poetry run ruff format --check .
+
+      - name: Check lint
+        run: poetry run ruff check --output-format=github .
+
+      - name: Check types
+        run: poetry run mypy .
+
+      - name: Run unit tests
+        run: poetry run pytest tests/unit -m unit --noconftest --disable-plugin-autoload
+
+  tests:
+    name: Application tests
+    needs: checks
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: qa-course-e2e
+    outputs:
+      allure-available: ${{ steps.allure.outputs.available }}
+      diagnostics-artifact-id: ${{ steps.diagnostics.outputs.artifact-id }}
+    defaults:
+      run:
+        working-directory: autotest-e2e
+    env:
+      COMPOSE_PROJECT_NAME: qa-course-e2e-${{ github.run_id }}-${{ github.run_attempt }}
+      UI_BASE_URL: http://127.0.0.1:3000
+      API_BASE_URL: http://127.0.0.1:8000
+
+    steps:
+      - name: Checkout tests
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: autotest-e2e
+          persist-credentials: false
+
+      - name: Checkout QA Course App
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Barbaron86/qa-course-app
+          ref: b50cbed128c2b72e07f039fe0c909c31fddadbc0
+          path: qa-course-app
+          token: ${{ secrets.QA_COURSE_APP_TOKEN }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies and Chromium
+        run: |
+          python -m pip install "poetry==$POETRY_VERSION"
+          poetry sync --no-interaction
+          poetry run playwright install --with-deps chromium
+
+      - name: Start QA Course App
+        id: stand
+        working-directory: qa-course-app
+        run: docker compose up -d --build --wait --wait-timeout 120
+
+      - name: Run E2E tests
+        run: |
+          poetry run pytest tests/e2e -m e2e --browser chromium \
+            --alluredir=allure-results --output=test-results --junitxml=e2e.xml
+
+      - name: Check for Allure results
+        id: allure
+        if: "!cancelled()"
+        run: |
+          if compgen -G 'allure-results/*-result.json' > /dev/null; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Collect Compose logs on failure
+        if: failure() && (steps.stand.outcome == 'success' || steps.stand.outcome == 'failure')
+        working-directory: qa-course-app
+        run: docker compose logs --no-color --timestamps > ../autotest-e2e/compose.log
+
+      - name: Stop QA Course App
+        if: always() && steps.stand.outcome != '' && steps.stand.outcome != 'skipped'
+        working-directory: qa-course-app
+        run: docker compose down --volumes
+
+      - name: Upload E2E diagnostics
+        id: diagnostics
+        if: always() && steps.stand.outcome != '' && steps.stand.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-diagnostics-${{ github.run_attempt }}
+          path: |
+            autotest-e2e/allure-results/
+            autotest-e2e/test-results/
+            autotest-e2e/e2e.xml
+            autotest-e2e/compose.log
+          retention-days: 14
+
+  reports:
+    name: Publish Allure report
+    needs: tests
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/main' &&
+          needs.tests.outputs.allure-available == 'true' &&
+          needs.tests.outputs.diagnostics-artifact-id != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages-${{ github.repository }}
+      queue: max
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      ALLURE_VERSION: "2.44.0"
+      ALLURE_SHA256: "7021a90828c00cd6ec992027cce48e8a94bd87fad43d0c2dcac4795cadc178d7"
+
+    steps:
+      - name: Checkout report script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: tests-source
+          persist-credentials: false
+
+      - name: Download test diagnostics
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.tests.outputs.diagnostics-artifact-id }}
+          path: diagnostics
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+
+      - name: Check for previous reports
+        id: history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          exists=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/heads/gh-pages" \
+            --jq 'any(.[]; .ref == "refs/heads/gh-pages")')
+          echo "exists=$exists" >> "$GITHUB_OUTPUT"
+
+      - name: Restore previous reports
+        if: steps.history.outputs.exists == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: previous-site
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Allure CLI
+        run: |
+          archive="$RUNNER_TEMP/allure-$ALLURE_VERSION.tgz"
+          curl --fail --location --retry 3 --output "$archive" \
+            "https://repo.maven.apache.org/maven2/io/qameta/allure/allure-commandline/$ALLURE_VERSION/allure-commandline-$ALLURE_VERSION.tgz"
+          printf '%s  %s\n' "$ALLURE_SHA256" "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP"
+          printf '%s\n' "$RUNNER_TEMP/allure-$ALLURE_VERSION/bin" >> "$GITHUB_PATH"
+
+      - name: Generate Allure report and history
+        id: report
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+          RESULTS_ARTIFACT_ID: ${{ needs.tests.outputs.diagnostics-artifact-id }}
+        run: bash tests-source/.github/scripts/generate-allure-report.sh
+
+      - name: Upload Pages site
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: site
+
+      - name: Save reports for future runs
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
+        with:
+          github_token: ${{ github.token }}
+          publish_branch: gh-pages
+          publish_dir: site
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+      - name: Link Allure report
+        env:
+          REPORT_URL: ${{ steps.report.outputs.url }}
+        run: printf '[Open the Allure report](%s)\n' "$REPORT_URL" >> "$GITHUB_STEP_SUMMARY"

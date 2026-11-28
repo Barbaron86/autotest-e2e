@@ -51,3 +51,25 @@ cookies и сетевые данные.
 ```sh
 poetry run pytest tests/unit -m unit --noconftest --disable-plugin-autoload
 ```
+
+## GitHub Actions
+
+`checks` запускает Ruff, mypy и unit-тесты последовательно на PR в `main`,
+при push в `main` и при ручном запуске. После успешных проверок `tests`
+поднимает стенд на зафиксированной ревизии `qa-course-app`, ждёт готовности
+сервисов и прогоняет сквозные тесты в Chromium. Сквозной этап запускается
+при push в `main` и при ручном запуске с этой ветки.
+
+Для доступа к приватному стенду создайте GitHub Environment
+`qa-course-e2e`, в настройках разрешённых веток укажите `main` и добавьте
+секрет `QA_COURSE_APP_TOKEN`. Токену достаточно доступа `Contents: Read-only`
+только к репозиторию `qa-course-app`. Чтобы сменить версию стенда, обновите
+SHA в шаге `Checkout QA Course App` в [workflow](.github/workflows/ci.yml).
+
+Артефакт `e2e-diagnostics-*` хранится 14 дней и содержит результаты Allure,
+JUnit XML и оригинальные артефакты Playwright. При падении добавляются логи
+Compose. В стенде используются учётные данные, созданные тестами.
+
+Job `reports` публикует Allure через GitHub Pages. Для этого в настройках
+Pages выберите **GitHub Actions**. История переносится через ветку `gh-pages`,
+а на сайте доступны HTML-отчёты последних 20 записей тренда.
