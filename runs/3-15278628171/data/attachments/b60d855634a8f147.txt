@@ -1,0 +1,53 @@
+20:01:17.995 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+20:01:18.272 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+20:01:18.289 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+20:01:18.564 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+20:01:18.565 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='1037b2e2-d529-40bc-ac71-402e76ed2c4a', email='e2e-23a5a9da29d246f1ba7180216f3dece2@example.com', last_name='Орлов', first_name='Лука', middle_name='Егорович'))
+20:01:18.846 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-124bda4841bf4c4a977d0f35b9e4a92a.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+20:01:18.849 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+20:01:18.856 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+20:01:18.857 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-124bda4841bf4c4a977d0f35b9e4a92a.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+20:01:18.857 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='5831e60b-344e-4d38-87d2-63f39c2e817d', filename='cover-124bda4841bf4c4a977d0f35b9e4a92a.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/5831e60b-344e-4d38-87d2-63f39c2e817d/content')))
+20:01:18.857 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Полностью угодный поставить появление близко желание привлекать.', max_score=77, min_score=0, description='Решение предоставить доставать прощение. Терапия житель невыносимый смеяться освободить ответить. Привлекать сравнение оборот освободить издали намерение непривычный.', estimated_time='5 weeks', preview_file_id='5831e60b-344e-4d38-87d2-63f39c2e817d', created_by_user_id='1037b2e2-d529-40bc-ac71-402e76ed2c4a')
+20:01:18.858 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+20:01:18.865 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+20:01:18.866 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Полностью угодный поставить появление близко желание привлекать.', max_score=77, min_score=0, description='Решение предоставить доставать прощение. Терапия житель невыносимый смеяться освободить ответить. Привлекать сравнение оборот освободить издали намерение непривычный.', estimated_time='5 weeks', preview_file_id='5831e60b-344e-4d38-87d2-63f39c2e817d', created_by_user_id='1037b2e2-d529-40bc-ac71-402e76ed2c4a')
+20:01:18.866 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='f0156932-210b-48de-9e5e-7ecf9548ff38', title='Полностью угодный поставить появление близко желание привлекать.', max_score=77, min_score=0, description='Решение предоставить доставать прощение. Терапия житель невыносимый смеяться освободить ответить. Привлекать сравнение оборот освободить издали намерение непривычный.', estimated_time='5 weeks', preview_file=FileSchema(id='5831e60b-344e-4d38-87d2-63f39c2e817d', filename='cover-124bda4841bf4c4a977d0f35b9e4a92a.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/5831e60b-344e-4d38-87d2-63f39c2e817d/content')), created_by_user=UserSchema(id='1037b2e2-d529-40bc-ac71-402e76ed2c4a', email='e2e-23a5a9da29d246f1ba7180216f3dece2@example.com', last_name='Орлов', first_name='Лука', middle_name='Егорович')))
+20:01:18.867 | main | 🐛 DEBUG    | MODELS         | Create exercise request | CreateExerciseRequestSchema(title='Термин шлем печатать трясти.', description='Костер достоинство угодный художественный новый функция появление социалистический.', course_id='f0156932-210b-48de-9e5e-7ecf9548ff38', max_score=57, min_score=16, order_index=0, estimated_time='8 weeks')
+20:01:18.868 | main | 💡 INFO     | HTTP           | → POST /api/v1/exercises
+20:01:18.874 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/exercises
+20:01:18.874 | main | 🐛 DEBUG    | MODELS         | Create exercise response | CreateExerciseResponseSchema(exercise=ExerciseSchema(id='c0ace74e-0123-4d15-9c33-e974478d88f2', title='Термин шлем печатать трясти.', description='Костер достоинство угодный художественный новый функция появление социалистический.', course_id='f0156932-210b-48de-9e5e-7ecf9548ff38', max_score=57, min_score=16, order_index=0, estimated_time='8 weeks'))
+20:01:18.874 | main | 🐛 DEBUG    | MODELS         | Exercises query | GetExercisesRequestSchema(course_id='f0156932-210b-48de-9e5e-7ecf9548ff38')
+20:01:18.875 | main | 💡 INFO     | HTTP           | → GET /api/v1/exercises
+20:01:18.879 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/exercises
+20:01:18.879 | main | 🐛 DEBUG    | MODELS         | Get exercises response | GetExercisesResponseSchema(exercises=[ExerciseSchema(id='c0ace74e-0123-4d15-9c33-e974478d88f2', title='Термин шлем печатать трясти.', description='Костер достоинство угодный художественный новый функция появление социалистический.', course_id='f0156932-210b-48de-9e5e-7ecf9548ff38', max_score=57, min_score=16, order_index=0, estimated_time='8 weeks')])
+20:01:18.879 | main | 💡 INFO     | E2E            | Check that exercise c0ace74e-0123-4d15-9c33-e974478d88f2 belongs to course f0156932-210b-48de-9e5e-7ecf9548ff38
+20:01:18.880 | main | 🐛 DEBUG    | UI             | Open CoursesListPage
+20:01:18.972 | main | 💡 INFO     | E2E            | Check rendered course fields and image for f0156932-210b-48de-9e5e-7ecf9548ff38
+20:01:19.081 | main | 🐛 DEBUG    | UI             | Check image loaded [course-preview-image]
+20:01:19.124 | main | 🐛 DEBUG    | UI             | Check visibility [course-widget-title-text]
+20:01:19.129 | main | 🐛 DEBUG    | UI             | Check text [course-widget-title-text]
+20:01:19.138 | main | 🐛 DEBUG    | UI             | Check visibility [course-max-score-info-row-view-text]
+20:01:19.142 | main | 🐛 DEBUG    | UI             | Check text [course-max-score-info-row-view-text]
+20:01:19.147 | main | 🐛 DEBUG    | UI             | Check visibility [course-min-score-info-row-view-text]
+20:01:19.151 | main | 🐛 DEBUG    | UI             | Check text [course-min-score-info-row-view-text]
+20:01:19.156 | main | 🐛 DEBUG    | UI             | Check visibility [course-estimated-time-info-row-view-text]
+20:01:19.161 | main | 🐛 DEBUG    | UI             | Check text [course-estimated-time-info-row-view-text]
+20:01:19.165 | main | 🐛 DEBUG    | UI             | Click [course-view-menu-button]
+20:01:19.226 | main | 🐛 DEBUG    | UI             | Click [course-view-delete-menu-item]
+20:01:19.506 | main | 💡 INFO     | E2E            | Check the delete confirmation dialog is visible
+20:01:19.514 | main | 🐛 DEBUG    | UI             | Click [modal-confirm-button]
+20:01:19.575 | main | 💡 INFO     | E2E            | Check the delete response and disappearance of course f0156932-210b-48de-9e5e-7ecf9548ff38
+20:01:19.590 | main | 💡 INFO     | HTTP           | → GET /api/v1/courses/f0156932-210b-48de-9e5e-7ecf9548ff38
+20:01:19.599 | main | 💡 INFO     | HTTP           | ← 404 Not Found GET /api/v1/courses/f0156932-210b-48de-9e5e-7ecf9548ff38
+20:01:19.600 | main | 💡 INFO     | HTTP           | → GET /api/v1/files/5831e60b-344e-4d38-87d2-63f39c2e817d/content
+20:01:19.604 | main | 💡 INFO     | HTTP           | ← 404 Not Found GET /api/v1/files/5831e60b-344e-4d38-87d2-63f39c2e817d/content
+20:01:19.605 | main | 💡 INFO     | HTTP           | → GET /api/v1/exercises/c0ace74e-0123-4d15-9c33-e974478d88f2
+20:01:19.610 | main | 💡 INFO     | HTTP           | ← 404 Not Found GET /api/v1/exercises/c0ace74e-0123-4d15-9c33-e974478d88f2
+20:01:19.610 | main | 💡 INFO     | E2E            | Check independent GET responses for the deleted course, its cover and exercise
+20:01:19.612 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/f0156932-210b-48de-9e5e-7ecf9548ff38
+20:01:19.616 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/courses/f0156932-210b-48de-9e5e-7ecf9548ff38
+20:01:19.618 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/5831e60b-344e-4d38-87d2-63f39c2e817d
+20:01:19.621 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/5831e60b-344e-4d38-87d2-63f39c2e817d
+20:01:19.625 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/1037b2e2-d529-40bc-ac71-402e76ed2c4a
+20:01:19.631 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/1037b2e2-d529-40bc-ac71-402e76ed2c4a

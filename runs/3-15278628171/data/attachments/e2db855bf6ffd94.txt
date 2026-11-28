@@ -1,0 +1,9 @@
+curl --request GET \
+  'http://127.0.0.1:8000/api/v1/exercises?courseId=f0156932-210b-48de-9e5e-7ecf9548ff38' \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDM3YjJlMi1kNTI5LTQwYmMtYWM3MS00MDJlNzZlZDJjNGEiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk1ODk2MDc4LCJleHAiOjE3OTU4OTc4NzgsImp0aSI6IjVmN2NiY2M5LWYwOTEtNDI1NS04ZWM0LTc5NGUwYmYzZWNlZiJ9.f2eYaZGN7FFJ0oASSccze6mvJOGwGE331dpuJbPnKVQ'

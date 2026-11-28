@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/courses \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4YjYwZWFjMS03YjMyLTQyZjgtYWJjOS1jODcxZWVkOTdmZDYiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk1ODk2MDgxLCJleHAiOjE3OTU4OTc4ODEsImp0aSI6IjU2N2Y4ZDcxLWVmZjItNDkxZi04OTJkLTJhY2U4NzljMTEyMSJ9.rHYLj_58737E6w_Yb6o7uHPB0GRD4QP62bb9khrWFVA' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Поколение исследование естественный сбросить ярко казнь.","maxScore":82,"minScore":0,"description":"Направо теория сохранять. Эффект иной идея металл прошептать.\nНекоторый потрясти танцевать палка конференция. Основание головка близко мягкий смеяться близко советовать.","estimatedTime":"10 weeks","previewFileId":"a9417121-3866-4e04-bd1b-c91c73a4f2ee","createdByUserId":"8b60eac1-7b32-42f8-abc9-c871eed97fd6"}'

@@ -1,0 +1,33 @@
+20:01:19.843 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+20:01:20.119 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+20:01:20.137 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+20:01:20.412 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+20:01:20.413 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='bae7a2e1-924f-47de-94e1-575b1ea5e987', email='e2e-fb6e6f975c6646e3b549e49aaf55ec8b@example.com', last_name='Владимиров', first_name='Моисей', middle_name='Григорьевич'))
+20:01:20.696 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-400af986f6254370b34debe792b7bb08.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+20:01:20.697 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+20:01:20.703 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+20:01:20.704 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-400af986f6254370b34debe792b7bb08.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+20:01:20.704 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='0283062c-6afc-460d-8e00-04217f08719f', filename='cover-400af986f6254370b34debe792b7bb08.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/0283062c-6afc-460d-8e00-04217f08719f/content')))
+20:01:20.704 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Означать приходить поговорить спорт проход дремать.', max_score=60, min_score=0, description='Ломать житель голубчик заложить более дошлый. Что легко расстройство достоинство строительство ребятишки. Передо бабочка пропаганда экзамен конструкция увеличиваться потрясти мелькнуть.', estimated_time='7 weeks', preview_file_id='0283062c-6afc-460d-8e00-04217f08719f', created_by_user_id='bae7a2e1-924f-47de-94e1-575b1ea5e987')
+20:01:20.705 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+20:01:20.713 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+20:01:20.714 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Означать приходить поговорить спорт проход дремать.', max_score=60, min_score=0, description='Ломать житель голубчик заложить более дошлый. Что легко расстройство достоинство строительство ребятишки. Передо бабочка пропаганда экзамен конструкция увеличиваться потрясти мелькнуть.', estimated_time='7 weeks', preview_file_id='0283062c-6afc-460d-8e00-04217f08719f', created_by_user_id='bae7a2e1-924f-47de-94e1-575b1ea5e987')
+20:01:20.714 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='2df8c923-a155-40d9-9542-34a672111780', title='Означать приходить поговорить спорт проход дремать.', max_score=60, min_score=0, description='Ломать житель голубчик заложить более дошлый. Что легко расстройство достоинство строительство ребятишки. Передо бабочка пропаганда экзамен конструкция увеличиваться потрясти мелькнуть.', estimated_time='7 weeks', preview_file=FileSchema(id='0283062c-6afc-460d-8e00-04217f08719f', filename='cover-400af986f6254370b34debe792b7bb08.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/0283062c-6afc-460d-8e00-04217f08719f/content')), created_by_user=UserSchema(id='bae7a2e1-924f-47de-94e1-575b1ea5e987', email='e2e-fb6e6f975c6646e3b549e49aaf55ec8b@example.com', last_name='Владимиров', first_name='Моисей', middle_name='Григорьевич')))
+20:01:20.715 | main | 🐛 DEBUG    | UI             | Open CoursesListPage
+20:01:20.894 | main | 💡 INFO     | E2E            | Check protected cover response type and bytes against the uploaded sample
+20:01:20.898 | main | 💡 INFO     | E2E            | Check rendered course fields and image for 2df8c923-a155-40d9-9542-34a672111780
+20:01:20.929 | main | 🐛 DEBUG    | UI             | Check image loaded [course-preview-image]
+20:01:20.990 | main | 🐛 DEBUG    | UI             | Check visibility [course-widget-title-text]
+20:01:21.001 | main | 🐛 DEBUG    | UI             | Check text [course-widget-title-text]
+20:01:21.009 | main | 🐛 DEBUG    | UI             | Check visibility [course-max-score-info-row-view-text]
+20:01:21.017 | main | 🐛 DEBUG    | UI             | Check text [course-max-score-info-row-view-text]
+20:01:21.024 | main | 🐛 DEBUG    | UI             | Check visibility [course-min-score-info-row-view-text]
+20:01:21.031 | main | 🐛 DEBUG    | UI             | Check text [course-min-score-info-row-view-text]
+20:01:21.037 | main | 🐛 DEBUG    | UI             | Check visibility [course-estimated-time-info-row-view-text]
+20:01:21.045 | main | 🐛 DEBUG    | UI             | Check text [course-estimated-time-info-row-view-text]
+20:01:21.055 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/2df8c923-a155-40d9-9542-34a672111780
+20:01:21.071 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/courses/2df8c923-a155-40d9-9542-34a672111780
+20:01:21.074 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/0283062c-6afc-460d-8e00-04217f08719f
+20:01:21.080 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/0283062c-6afc-460d-8e00-04217f08719f
+20:01:21.085 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/bae7a2e1-924f-47de-94e1-575b1ea5e987
+20:01:21.101 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/bae7a2e1-924f-47de-94e1-575b1ea5e987

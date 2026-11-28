@@ -1,0 +1,10 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/users \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'content-type: application/json' \
+  --data-raw '{"email":"e2e-fb6e6f975c6646e3b549e49aaf55ec8b@example.com","password":"1!R_r+ND72d_5&Uf^CX%PNK4","lastName":"Владимиров","firstName":"Моисей","middleName":"Григорьевич"}'

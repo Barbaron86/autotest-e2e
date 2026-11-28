@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/courses \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiYWU3YTJlMS05MjRmLTQ3ZGUtOTRlMS01NzViMWVhNWU5ODciLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk1ODk2MDgwLCJleHAiOjE3OTU4OTc4ODAsImp0aSI6Ijk0ZTE3ZDc0LWZmMGMtNDY3OC1iNjE1LTM4MGIwNWExZDkxZiJ9.nMzRULe6zwyscU3PgvmCnfE0TbKRscdNovRZf-1IOUQ' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Означать приходить поговорить спорт проход дремать.","maxScore":60,"minScore":0,"description":"Ломать житель голубчик заложить более дошлый. Что легко расстройство достоинство строительство ребятишки. Передо бабочка пропаганда экзамен конструкция увеличиваться потрясти мелькнуть.","estimatedTime":"7 weeks","previewFileId":"0283062c-6afc-460d-8e00-04217f08719f","createdByUserId":"bae7a2e1-924f-47de-94e1-575b1ea5e987"}'
