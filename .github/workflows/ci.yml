@@ -54,7 +54,9 @@ jobs:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 25
-    environment: qa-course-e2e
+    environment:
+      name: qa-course-e2e
+      deployment: false
     outputs:
       allure-available: ${{ steps.allure.outputs.available }}
       diagnostics-artifact-id: ${{ steps.diagnostics.outputs.artifact-id }}
