@@ -1,0 +1,9 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"Сверяет карточку курса из API и байты обложки, полученные браузером.","297","Show an API-created course and its cover to the owner","tests.e2e.courses","2026-11-28","passed","2026-11-28","TestCourseVisibility","test_course_visibility","",""
+"Проверяет исчезновение курса, его обложки и упражнения после удаления в UI.","756","Delete a course and its dependent resources from the courses list","tests.e2e.courses","2026-11-28","passed","2026-11-28","TestCourseDeletion","test_course_deletion","",""
+"Проверяет через API и перезагрузку редактора курс, созданный в UI.","932","Create a course with its cover through UI and verify API persistence","tests.e2e.courses","2026-11-28","passed","2026-11-28","","test_course_creation","",""
+"Проверяет, что правки упражнения требуют отдельного сохранения.
+
+    Сценарий подтверждает через API, что до первого сохранения существует
+    только черновик и что сохранение курса не применяет правки упражнения.
+    ","1267","Save an exercise independently of course details","tests.e2e.courses","2026-11-28","passed","2026-11-28","","test_exercise_save","",""

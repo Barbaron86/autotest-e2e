@@ -1,0 +1,53 @@
+17:49:10.558 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+17:49:10.835 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+17:49:10.852 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+17:49:11.126 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+17:49:11.127 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='f5864f30-d7ec-4490-9443-e92a643c8c51', email='e2e-b90fad7974a24373871122fec8fc9dca@example.com', last_name='Уварова', first_name='Евфросиния', middle_name='Тимофеевна'))
+17:49:11.405 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-011506a22ce74a22933d84882951087f.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+17:49:11.408 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+17:49:11.415 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+17:49:11.415 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-011506a22ce74a22933d84882951087f.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+17:49:11.416 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='d7979479-d596-49fa-a72e-289dad72173b', filename='cover-011506a22ce74a22933d84882951087f.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/d7979479-d596-49fa-a72e-289dad72173b/content')))
+17:49:11.416 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Командир присесть построить ремень.', max_score=56, min_score=0, description='Налево витрина выгнать казнь растеряться бровь.', estimated_time='7 weeks', preview_file_id='d7979479-d596-49fa-a72e-289dad72173b', created_by_user_id='f5864f30-d7ec-4490-9443-e92a643c8c51')
+17:49:11.417 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+17:49:11.424 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+17:49:11.424 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Командир присесть построить ремень.', max_score=56, min_score=0, description='Налево витрина выгнать казнь растеряться бровь.', estimated_time='7 weeks', preview_file_id='d7979479-d596-49fa-a72e-289dad72173b', created_by_user_id='f5864f30-d7ec-4490-9443-e92a643c8c51')
+17:49:11.424 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='cb5d17a0-305e-410f-ba8a-9bfdb2dfebc4', title='Командир присесть построить ремень.', max_score=56, min_score=0, description='Налево витрина выгнать казнь растеряться бровь.', estimated_time='7 weeks', preview_file=FileSchema(id='d7979479-d596-49fa-a72e-289dad72173b', filename='cover-011506a22ce74a22933d84882951087f.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/d7979479-d596-49fa-a72e-289dad72173b/content')), created_by_user=UserSchema(id='f5864f30-d7ec-4490-9443-e92a643c8c51', email='e2e-b90fad7974a24373871122fec8fc9dca@example.com', last_name='Уварова', first_name='Евфросиния', middle_name='Тимофеевна')))
+17:49:11.426 | main | 🐛 DEBUG    | MODELS         | Create exercise request | CreateExerciseRequestSchema(title='Рассуждение даль смеяться цепочка роса.', description='Уничтожение вчера витрина ведь исследование.', course_id='cb5d17a0-305e-410f-ba8a-9bfdb2dfebc4', max_score=67, min_score=14, order_index=0, estimated_time='5 weeks')
+17:49:11.426 | main | 💡 INFO     | HTTP           | → POST /api/v1/exercises
+17:49:11.432 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/exercises
+17:49:11.432 | main | 🐛 DEBUG    | MODELS         | Create exercise response | CreateExerciseResponseSchema(exercise=ExerciseSchema(id='9d4ab3bb-e516-4561-a08c-99d34dd9cb28', title='Рассуждение даль смеяться цепочка роса.', description='Уничтожение вчера витрина ведь исследование.', course_id='cb5d17a0-305e-410f-ba8a-9bfdb2dfebc4', max_score=67, min_score=14, order_index=0, estimated_time='5 weeks'))
+17:49:11.432 | main | 🐛 DEBUG    | MODELS         | Exercises query | GetExercisesRequestSchema(course_id='cb5d17a0-305e-410f-ba8a-9bfdb2dfebc4')
+17:49:11.433 | main | 💡 INFO     | HTTP           | → GET /api/v1/exercises
+17:49:11.436 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/exercises
+17:49:11.437 | main | 🐛 DEBUG    | MODELS         | Get exercises response | GetExercisesResponseSchema(exercises=[ExerciseSchema(id='9d4ab3bb-e516-4561-a08c-99d34dd9cb28', title='Рассуждение даль смеяться цепочка роса.', description='Уничтожение вчера витрина ведь исследование.', course_id='cb5d17a0-305e-410f-ba8a-9bfdb2dfebc4', max_score=67, min_score=14, order_index=0, estimated_time='5 weeks')])
+17:49:11.437 | main | 💡 INFO     | E2E            | Check that exercise 9d4ab3bb-e516-4561-a08c-99d34dd9cb28 belongs to course cb5d17a0-305e-410f-ba8a-9bfdb2dfebc4
+17:49:11.437 | main | 🐛 DEBUG    | UI             | Open CoursesListPage
+17:49:11.527 | main | 💡 INFO     | E2E            | Check rendered course fields and image for cb5d17a0-305e-410f-ba8a-9bfdb2dfebc4
+17:49:11.632 | main | 🐛 DEBUG    | UI             | Check image loaded [course-preview-image]
+17:49:11.679 | main | 🐛 DEBUG    | UI             | Check visibility [course-widget-title-text]
+17:49:11.685 | main | 🐛 DEBUG    | UI             | Check text [course-widget-title-text]
+17:49:11.691 | main | 🐛 DEBUG    | UI             | Check visibility [course-max-score-info-row-view-text]
+17:49:11.694 | main | 🐛 DEBUG    | UI             | Check text [course-max-score-info-row-view-text]
+17:49:11.699 | main | 🐛 DEBUG    | UI             | Check visibility [course-min-score-info-row-view-text]
+17:49:11.707 | main | 🐛 DEBUG    | UI             | Check text [course-min-score-info-row-view-text]
+17:49:11.710 | main | 🐛 DEBUG    | UI             | Check visibility [course-estimated-time-info-row-view-text]
+17:49:11.715 | main | 🐛 DEBUG    | UI             | Check text [course-estimated-time-info-row-view-text]
+17:49:11.719 | main | 🐛 DEBUG    | UI             | Click [course-view-menu-button]
+17:49:11.785 | main | 🐛 DEBUG    | UI             | Click [course-view-delete-menu-item]
+17:49:12.068 | main | 💡 INFO     | E2E            | Check the delete confirmation dialog is visible
+17:49:12.079 | main | 🐛 DEBUG    | UI             | Click [modal-confirm-button]
+17:49:12.147 | main | 💡 INFO     | E2E            | Check the delete response and disappearance of course cb5d17a0-305e-410f-ba8a-9bfdb2dfebc4
+17:49:12.164 | main | 💡 INFO     | HTTP           | → GET /api/v1/courses/cb5d17a0-305e-410f-ba8a-9bfdb2dfebc4
+17:49:12.171 | main | 💡 INFO     | HTTP           | ← 404 Not Found GET /api/v1/courses/cb5d17a0-305e-410f-ba8a-9bfdb2dfebc4
+17:49:12.172 | main | 💡 INFO     | HTTP           | → GET /api/v1/files/d7979479-d596-49fa-a72e-289dad72173b/content
+17:49:12.176 | main | 💡 INFO     | HTTP           | ← 404 Not Found GET /api/v1/files/d7979479-d596-49fa-a72e-289dad72173b/content
+17:49:12.176 | main | 💡 INFO     | HTTP           | → GET /api/v1/exercises/9d4ab3bb-e516-4561-a08c-99d34dd9cb28
+17:49:12.181 | main | 💡 INFO     | HTTP           | ← 404 Not Found GET /api/v1/exercises/9d4ab3bb-e516-4561-a08c-99d34dd9cb28
+17:49:12.181 | main | 💡 INFO     | E2E            | Check independent GET responses for the deleted course, its cover and exercise
+17:49:12.183 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/cb5d17a0-305e-410f-ba8a-9bfdb2dfebc4
+17:49:12.187 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/courses/cb5d17a0-305e-410f-ba8a-9bfdb2dfebc4
+17:49:12.189 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/d7979479-d596-49fa-a72e-289dad72173b
+17:49:12.192 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/d7979479-d596-49fa-a72e-289dad72173b
+17:49:12.195 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/f5864f30-d7ec-4490-9443-e92a643c8c51
+17:49:12.202 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/f5864f30-d7ec-4490-9443-e92a643c8c51

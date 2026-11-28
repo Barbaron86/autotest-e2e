@@ -1,0 +1,33 @@
+17:49:12.415 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+17:49:12.694 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+17:49:12.719 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+17:49:12.995 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+17:49:12.996 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='c8c4aee6-2dcc-45c2-83a2-63ccadc87061', email='e2e-f7df424e331246e68f2215edb9024c0b@example.com', last_name='Ершова', first_name='Жанна', middle_name='Авдеевич'))
+17:49:13.275 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-d05e487b3283406ca8eef89f87b7d8c1.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+17:49:13.276 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+17:49:13.282 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+17:49:13.283 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-d05e487b3283406ca8eef89f87b7d8c1.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+17:49:13.283 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='2db5e5b8-c98d-4ad5-8411-ed03cc71fd0b', filename='cover-d05e487b3283406ca8eef89f87b7d8c1.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/2db5e5b8-c98d-4ad5-8411-ed03cc71fd0b/content')))
+17:49:13.283 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Прежде ответить видимо вздрагивать остановить мера понятный мгновение.', max_score=83, min_score=0, description='Запустить плавно опасность выразить протягивать дыхание. Торопливый важный помимо запретить бетонный увеличиваться.\nГорький космос лететь о столетие. Бегать жить функция анализ роскошный.', estimated_time='3 weeks', preview_file_id='2db5e5b8-c98d-4ad5-8411-ed03cc71fd0b', created_by_user_id='c8c4aee6-2dcc-45c2-83a2-63ccadc87061')
+17:49:13.284 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+17:49:13.291 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+17:49:13.292 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Прежде ответить видимо вздрагивать остановить мера понятный мгновение.', max_score=83, min_score=0, description='Запустить плавно опасность выразить протягивать дыхание. Торопливый важный помимо запретить бетонный увеличиваться.\nГорький космос лететь о столетие. Бегать жить функция анализ роскошный.', estimated_time='3 weeks', preview_file_id='2db5e5b8-c98d-4ad5-8411-ed03cc71fd0b', created_by_user_id='c8c4aee6-2dcc-45c2-83a2-63ccadc87061')
+17:49:13.292 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='e3482da6-2b70-4910-b254-756283b1afb5', title='Прежде ответить видимо вздрагивать остановить мера понятный мгновение.', max_score=83, min_score=0, description='Запустить плавно опасность выразить протягивать дыхание. Торопливый важный помимо запретить бетонный увеличиваться.\nГорький космос лететь о столетие. Бегать жить функция анализ роскошный.', estimated_time='3 weeks', preview_file=FileSchema(id='2db5e5b8-c98d-4ad5-8411-ed03cc71fd0b', filename='cover-d05e487b3283406ca8eef89f87b7d8c1.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/2db5e5b8-c98d-4ad5-8411-ed03cc71fd0b/content')), created_by_user=UserSchema(id='c8c4aee6-2dcc-45c2-83a2-63ccadc87061', email='e2e-f7df424e331246e68f2215edb9024c0b@example.com', last_name='Ершова', first_name='Жанна', middle_name='Авдеевич')))
+17:49:13.293 | main | 🐛 DEBUG    | UI             | Open CoursesListPage
+17:49:13.475 | main | 💡 INFO     | E2E            | Check protected cover response type and bytes against the uploaded sample
+17:49:13.479 | main | 💡 INFO     | E2E            | Check rendered course fields and image for e3482da6-2b70-4910-b254-756283b1afb5
+17:49:13.508 | main | 🐛 DEBUG    | UI             | Check image loaded [course-preview-image]
+17:49:13.552 | main | 🐛 DEBUG    | UI             | Check visibility [course-widget-title-text]
+17:49:13.558 | main | 🐛 DEBUG    | UI             | Check text [course-widget-title-text]
+17:49:13.564 | main | 🐛 DEBUG    | UI             | Check visibility [course-max-score-info-row-view-text]
+17:49:13.569 | main | 🐛 DEBUG    | UI             | Check text [course-max-score-info-row-view-text]
+17:49:13.573 | main | 🐛 DEBUG    | UI             | Check visibility [course-min-score-info-row-view-text]
+17:49:13.576 | main | 🐛 DEBUG    | UI             | Check text [course-min-score-info-row-view-text]
+17:49:13.581 | main | 🐛 DEBUG    | UI             | Check visibility [course-estimated-time-info-row-view-text]
+17:49:13.585 | main | 🐛 DEBUG    | UI             | Check text [course-estimated-time-info-row-view-text]
+17:49:13.590 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/e3482da6-2b70-4910-b254-756283b1afb5
+17:49:13.601 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/courses/e3482da6-2b70-4910-b254-756283b1afb5
+17:49:13.602 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/2db5e5b8-c98d-4ad5-8411-ed03cc71fd0b
+17:49:13.607 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/2db5e5b8-c98d-4ad5-8411-ed03cc71fd0b
+17:49:13.611 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/c8c4aee6-2dcc-45c2-83a2-63ccadc87061
+17:49:13.619 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/c8c4aee6-2dcc-45c2-83a2-63ccadc87061
