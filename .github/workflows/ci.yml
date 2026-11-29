@@ -206,7 +206,7 @@ jobs:
         run: |
           archive="$RUNNER_TEMP/allure-$ALLURE_VERSION.tgz"
           curl --fail --location --retry 3 --output "$archive" \
-            "https://repo.maven.apache.org/maven2/io/qameta/allure/allure-commandline/$ALLURE_VERSION/allure-commandline-$ALLURE_VERSION.tgz"
+            "https://github.com/allure-framework/allure2/releases/download/$ALLURE_VERSION/allure-$ALLURE_VERSION.tgz"
           printf '%s  %s\n' "$ALLURE_SHA256" "$archive" | sha256sum --check
           tar -xzf "$archive" -C "$RUNNER_TEMP"
           printf '%s\n' "$RUNNER_TEMP/allure-$ALLURE_VERSION/bin" >> "$GITHUB_PATH"
