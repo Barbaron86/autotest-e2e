@@ -5,14 +5,14 @@ from urllib.parse import urlsplit
 
 import allure
 import pytest
-from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import Page
 from pytest import FixtureRequest
 
 from config import settings
 from fixtures.users import AuthenticatedAccount
 from tools.allure.artifacts import BROWSER_ARTIFACTS_PATH
-from tools.assertions.base import assert_equal, assert_status_code
+from tools.assertions.authentication_ui import assert_browser_session_cookies
+from tools.assertions.base import assert_status_code
 from tools.routes import APIRoutes
 
 
@@ -65,28 +65,24 @@ def authenticated_page(
         Та же страница в контексте с авторизованной cookie-сессией.
 
     Raises:
-        RuntimeError: Браузерный API-клиент не смог выполнить вход.
-        AssertionError: Ответ входа отличается от HTTP 204 с пустым телом.
+        AssertionError: Вход вернул статус, отличный от HTTP 204,
+            или в браузерном контексте отсутствует непустая cookie сессии.
     """
     ui_url = urlsplit(str(browser_context_args["base_url"]))
     origin = f"{ui_url.scheme}://{ui_url.netloc}"
     credentials = authenticated_account.user.authentication_user
     with allure.step("Authenticate browser user"):
+        response = page.context.request.post(
+            f"{origin}{APIRoutes.AUTHENTICATION}/login",
+            data={"email": str(credentials.email), "password": credentials.password},
+            headers={"Origin": origin},
+            timeout=settings.api_timeout * 1000,
+            max_redirects=0,
+        )
         try:
-            response = page.context.request.post(
-                f"{origin}{APIRoutes.AUTHENTICATION}/login",
-                data={"email": str(credentials.email), "password": credentials.password},
-                headers={"Origin": origin},
-                timeout=settings.api_timeout * 1000,
-                max_redirects=0,
-            )
-            try:
-                status = response.status
-                body_size = len(response.body())
-            finally:
-                response.dispose()
-        except PlaywrightError:
-            raise RuntimeError("Не удалось выполнить браузерный API-вход тестового пользователя.") from None
-        assert_status_code(status, HTTPStatus.NO_CONTENT)
-        assert_equal(body_size, 0, "browser login response body size")
+            assert_status_code(response.status, HTTPStatus.NO_CONTENT)
+        finally:
+            response.dispose()
+
+        assert_browser_session_cookies(page.context)
     return page
