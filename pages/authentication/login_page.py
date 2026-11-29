@@ -1,12 +1,13 @@
 import allure
-from playwright.sync_api import Page
+from playwright.sync_api import Page, Response
 
 from components.authentication.login_form_component import LoginFormComponent
 from elements.button import Button
 from elements.link import Link
 from elements.text import Text
 from pages.base_page import BasePage
-from tools.routes import AppRoute
+from tools.browser_responses import matches_api_response
+from tools.routes import APIRoutes, AppRoute
 
 
 class LoginPage(BasePage):
@@ -25,6 +26,21 @@ class LoginPage(BasePage):
     def click_login_button(self) -> None:
         """Отправляет заполненную форму входа."""
         self.login_button.click()
+
+    @allure.step("Log in through the browser")
+    def submit_login(self) -> tuple[Response, Response]:
+        """Входит через форму и получает ответ чтения профиля браузером.
+
+        Returns:
+            Ответ login и следующий ответ GET профиля текущего пользователя.
+        """
+        with self.page.expect_response(
+            lambda response: matches_api_response(response, "GET", f"{APIRoutes.USERS}/me")
+        ) as profile_received:
+            login_response = self._wait_for_api_response(
+                "POST", f"{APIRoutes.AUTHENTICATION}/login", self.click_login_button
+            )
+        return login_response, profile_received.value
 
     @allure.step("Open registration page")
     def click_registration_link(self) -> None:

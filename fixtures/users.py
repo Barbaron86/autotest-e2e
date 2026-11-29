@@ -1,4 +1,4 @@
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 
 import pytest
@@ -9,7 +9,10 @@ from clients.users.private_users_client import PrivateUsersClient
 from clients.users.public_users_client import PublicUsersClient
 from clients.users.user_schema import CreateUserRequestSchema, CreateUserResponseSchema
 from fixtures.resources import CreatedUserId, delete_owned_resource
+from pages.authentication.registration_page import RegistrationPage
+from pages.courses.courses_list_page import CoursesListPage
 from testdata.factories import generate_user_request
+from tools.assertions.authentication_ui import assert_authenticated_courses_page, assert_browser_registration_response
 from tools.assertions.users import assert_create_user_response
 
 
@@ -77,3 +80,39 @@ def function_user(authenticated_account: AuthenticatedAccount) -> UserFixture:
 def authenticated_http_client(authenticated_account: AuthenticatedAccount) -> Client:
     """Предоставляет доменным клиентам теста общий транспорт с Cookie Jar."""
     return authenticated_account.client
+
+
+@pytest.fixture
+def register_user_through_ui(
+    registration_page: RegistrationPage, authentication_courses_page: CoursesListPage
+) -> Iterator[Callable[[CreateUserRequestSchema], AuthenticatedAccount]]:
+    """Регистрирует аккаунт через UI и управляет независимой API-сессией.
+
+    После POST сохраняет UUID до подробных проверок и автоматического входа.
+    При завершении удаляет аккаунт даже при ошибке последующего login в UI.
+    """
+    user_id: str | None = None
+    credentials: AuthenticationUserSchema | None = None
+    client: Client | None = None
+
+    def register(request: CreateUserRequestSchema) -> AuthenticatedAccount:
+        """Отправляет подготовленную форму и проверяет вход в созданный аккаунт."""
+        nonlocal user_id, credentials, client
+        credentials = AuthenticationUserSchema(email=request.email, password=request.password)
+        registration_response = registration_page.submit_registration()
+        if registration_response.ok:
+            user_id = CreatedUserId.model_validate_json(registration_response.body()).id
+        response_data = assert_browser_registration_response(registration_response, request)
+        assert_authenticated_courses_page(authentication_courses_page, request)
+        client = get_private_http_client(credentials)
+        return AuthenticatedAccount(UserFixture(request, response_data), client)
+
+    try:
+        yield register
+    finally:
+        if user_id is not None and credentials is not None:
+            cleanup_client = get_private_http_client(credentials) if client is None else client
+            try:
+                delete_owned_resource(user_id, PrivateUsersClient(cleanup_client).delete_user_api)
+            finally:
+                cleanup_client.close()

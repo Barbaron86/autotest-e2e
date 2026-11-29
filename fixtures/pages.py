@@ -43,3 +43,9 @@ def dashboard_page(authenticated_page: Page) -> DashboardPage:
 def profile_page(authenticated_page: Page) -> ProfilePage:
     """Предоставляет редактор профиля в сессии тестового аккаунта."""
     return ProfilePage(authenticated_page)
+
+
+@pytest.fixture
+def authentication_courses_page(page: Page) -> CoursesListPage:
+    """Предоставляет список курсов для входа через UI в самом сценарии."""
+    return CoursesListPage(page)

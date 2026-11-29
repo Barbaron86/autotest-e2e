@@ -90,6 +90,33 @@ class CreateCoursePage(BasePage):
             "PATCH", f"{APIRoutes.COURSES}/{course_id}", self.toolbar.click_create_course_button
         )
 
+    def save_course_with_cover(
+        self, course_id: str, on_cover_uploaded: Callable[[Response], None]
+    ) -> tuple[Response, Response]:
+        """Сохраняет изменения курса и выбранную новую обложку.
+
+        Args:
+            course_id: UUID редактируемого курса.
+            on_cover_uploaded: Обработчик загрузки для немедленной регистрации очистки файла.
+
+        Returns:
+            Ответы загрузки обложки и PATCH курса без проверки статусов.
+        """
+        with ui_step("Save course changes and replace its cover"):
+            with self.page.expect_response(
+                lambda response: matches_api_response(response, "PATCH", f"{APIRoutes.COURSES}/{course_id}")
+            ) as course_updated:
+                cover_response = self._wait_for_api_response(
+                    "POST", APIRoutes.FILES, self.toolbar.click_create_course_button
+                )
+                on_cover_uploaded(cover_response)
+            return cover_response, course_updated.value
+
+    @allure.step("Reload course editor and receive cover {file_id}")
+    def reload_with_cover(self, file_id: str) -> Response:
+        """Перезагружает редактор и перехватывает GET содержимого выбранной обложки."""
+        return self._wait_for_api_response("GET", f"{APIRoutes.FILES}/{file_id}/content", self.reload)
+
     def save_new_exercise(self, draft_index: int) -> Response:
         """Сохраняет выбранный черновик упражнения и ждёт его POST.
 
@@ -116,6 +143,14 @@ class CreateCoursePage(BasePage):
             "PATCH",
             f"{APIRoutes.EXERCISES}/{exercise_id}",
             self.exercises.saved(exercise_id).click_save_button,
+        )
+
+    def delete_existing_exercise(self, exercise_id: str) -> Response:
+        """Удаляет выбранное по UUID упражнение и ждёт браузерный ответ DELETE."""
+        return self._wait_for_api_response(
+            "DELETE",
+            f"{APIRoutes.EXERCISES}/{exercise_id}",
+            self.exercises.saved(exercise_id).click_delete_button,
         )
 
     @allure.step("Check exercises list is empty")

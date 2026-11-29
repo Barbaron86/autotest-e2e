@@ -1,12 +1,12 @@
 import allure
-from playwright.sync_api import Page
+from playwright.sync_api import Page, Response
 
 from components.authentication.registration_form_component import RegistrationFormComponent
 from elements.button import Button
 from elements.link import Link
 from elements.text import Text
 from pages.base_page import BasePage
-from tools.routes import AppRoute
+from tools.routes import APIRoutes, AppRoute
 
 
 class RegistrationPage(BasePage):
@@ -24,6 +24,11 @@ class RegistrationPage(BasePage):
     def click_registration_button(self) -> None:
         """Отправляет заполненную форму регистрации."""
         self.registration_button.click()
+
+    @allure.step("Register user through the browser")
+    def submit_registration(self) -> Response:
+        """Отправляет форму и возвращает ответ создания пользователя."""
+        return self._wait_for_api_response("POST", APIRoutes.USERS, self.click_registration_button)
 
     @allure.step("Open login page")
     def click_login_link(self) -> None:

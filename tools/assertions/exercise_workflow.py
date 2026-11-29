@@ -1,3 +1,5 @@
+from http import HTTPStatus
+
 import allure
 from loguru import logger
 from playwright.sync_api import Response as BrowserResponse
@@ -9,6 +11,7 @@ from clients.courses.courses_schema import (
     UpdateCourseRequestSchema,
     UpdateCourseResponseSchema,
 )
+from clients.error_schema import InternalErrorResponseSchema
 from clients.exercises.exercises_client import ExercisesClient
 from clients.exercises.exercises_schema import (
     CreateExerciseRequestSchema,
@@ -20,7 +23,11 @@ from components.courses.create_course_exercise_form_component import CreateCours
 from pages.courses.create_course_page import CreateCoursePage
 from tools.assertions.base import assert_equal, assert_status_code
 from tools.assertions.courses import assert_course, assert_update_course_response
-from tools.assertions.exercises import assert_create_exercise_response, assert_exercise
+from tools.assertions.exercises import (
+    assert_create_exercise_response,
+    assert_exercise,
+    assert_exercise_not_found_response,
+)
 
 logger = logger.bind(component="EXERCISE_WORKFLOW", diagnostic_safe=True)
 
@@ -142,3 +149,74 @@ def assert_reloaded_exercise_editor(
         position=1,
     )
     assert_exercise_save_status(exercise, "Saved")
+
+
+@allure.step("Check saved exercises in the course editor")
+def assert_course_exercises_editor(page: CreateCoursePage, course_title: str, expected: list[ExerciseSchema]) -> None:
+    """Сверяет состав, порядок и все поля сохранённых упражнений курса.
+
+    Args:
+        page: Открытый редактор курса.
+        course_title: Название курса до действия удаления.
+        expected: Ожидаемые упражнения в порядке отображения.
+    """
+    logger.debug("Checking saved exercise editors and their course")
+    page.form.title_input.check_have_value(course_title)
+    page.exercises.check_saved_count(len(expected))
+    for position, expected_exercise in enumerate(expected, start=1):
+        exercise = page.exercises.saved(expected_exercise.id)
+        exercise.check_visible(
+            title=expected_exercise.title,
+            description=expected_exercise.description,
+            estimated_time=expected_exercise.estimated_time or "",
+            min_score="" if expected_exercise.min_score is None else str(expected_exercise.min_score),
+            max_score="" if expected_exercise.max_score is None else str(expected_exercise.max_score),
+            position=position,
+        )
+        assert_exercise_save_status(exercise, "Saved")
+
+
+def assert_exercise_deleted_in_editor(page: CreateCoursePage, exercise_id: str, response: BrowserResponse) -> None:
+    """Проверяет успешный DELETE и исчезновение редактора выбранного упражнения."""
+    with allure.step("Check exercise deletion in the course editor"):
+        logger.debug("Checking deleted exercise {} disappears from its editor", exercise_id)
+        assert_status_code(response.status, HTTPStatus.OK)
+        page.exercises.saved(exercise_id).check_hidden()
+        page.exercises.error_alert.check_hidden()
+
+
+@allure.step("Check deleted exercise is absent and its course and sibling are unchanged")
+def assert_only_expected_exercise_remains(
+    courses_client: CoursesClient,
+    exercises_client: ExercisesClient,
+    original_course: CourseSchema,
+    deleted_exercise_id: str,
+    expected: ExerciseSchema,
+) -> None:
+    """Через API проверяет удаление выбранного упражнения и сохранность остальных данных.
+
+    Args:
+        courses_client: Независимый от браузера клиент владельца курса.
+        exercises_client: Клиент упражнений того же владельца.
+        original_course: Курс до удаления упражнения.
+        deleted_exercise_id: UUID упражнения, удалённого через UI.
+        expected: Полные данные второго упражнения до удаления.
+    """
+    logger.debug("Checking course {} and surviving exercise {} through API", original_course.id, expected.id)
+    deleted_response = exercises_client.get_exercise_api(deleted_exercise_id)
+    assert_status_code(deleted_response.status_code, HTTPStatus.NOT_FOUND)
+    deleted_response_data = InternalErrorResponseSchema.model_validate_json(deleted_response.content)
+    assert_exercise_not_found_response(deleted_response_data)
+
+    exercises_response_data = exercises_client.get_exercises(GetExercisesRequestSchema(course_id=original_course.id))
+    assert_equal(
+        [exercise.id for exercise in exercises_response_data.exercises], [expected.id], "remaining exercise IDs"
+    )
+    assert_exercise(exercises_response_data.exercises[0], expected)
+    get_exercise_response_data = exercises_client.get_exercise(expected.id)
+    assert_exercise(get_exercise_response_data.exercise, expected)
+
+    course_response = courses_client.get_course_api(original_course.id)
+    assert_status_code(course_response.status_code, HTTPStatus.OK)
+    course_response_data = GetCourseResponseSchema.model_validate_json(course_response.content)
+    assert_course(course_response_data.course, original_course)

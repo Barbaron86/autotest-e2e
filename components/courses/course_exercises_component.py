@@ -1,4 +1,5 @@
-from playwright.sync_api import Page
+import allure
+from playwright.sync_api import Page, expect
 
 from components.base_component import BaseComponent
 from components.courses.create_course_exercise_form_component import (
@@ -26,6 +27,11 @@ class CourseExercisesComponent(BaseComponent):
     def saved(self, exercise_id: str) -> CreateCourseExerciseFormComponent:
         """Возвращает редактор сохранённого упражнения, выбранного по UUID."""
         return CreateCourseExerciseFormComponent(self.root.get_by_test_id(f"exercise-{exercise_id}"))
+
+    @allure.step("Check saved exercise editors count equals {count}")
+    def check_saved_count(self, count: int) -> None:
+        """Ожидает указанное количество сохранённых упражнений в редакторе."""
+        expect(self.root.locator("[data-exercise-id]")).to_have_count(count)
 
     def draft(self, index: int) -> CreateCourseExerciseFormComponent:
         """Возвращает редактор несохранённого упражнения по индексу черновика.

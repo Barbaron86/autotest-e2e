@@ -29,6 +29,11 @@ class ProfileFormComponent(BaseComponent):
         self.middle_name_input.fill(middle_name)
         self.email_input.fill(email)
 
+    @allure.step("Fill profile first name")
+    def fill_first_name(self, first_name: str) -> None:
+        """Вводит новое имя пользователя в редакторе профиля."""
+        self.first_name_input.fill(first_name)
+
     @allure.step("Check profile form values")
     def check_values(self, first_name: str, last_name: str, middle_name: str, email: str) -> None:
         """Сверяет введённые ФИО и email в форме профиля."""

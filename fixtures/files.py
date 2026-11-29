@@ -24,6 +24,12 @@ def cover_image() -> Path:
 
 
 @pytest.fixture
+def replacement_cover_image() -> Path:
+    """Возвращает второе PNG с отличающимся содержимым для замены обложки."""
+    return Path(__file__).resolve().parents[1] / "testdata" / "files" / "replacement-cover.png"
+
+
+@pytest.fixture
 def function_file(files_client: FilesClient, cover_image: Path) -> Iterator[FileFixture]:
     """Загружает PNG под уникальным именем в тестовом аккаунте.
 
