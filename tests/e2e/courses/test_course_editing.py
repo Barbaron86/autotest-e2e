@@ -25,6 +25,9 @@ pytestmark = [pytest.mark.e2e, pytest.mark.courses]
 
 @allure.epic("QA Course App")
 @allure.feature("Courses")
+@allure.parent_suite("E2E")
+@allure.suite("Courses")
+@allure.sub_suite("Course editor")
 class TestCourseEditing:
     @allure.title("Edit a course and replace its cover")
     def test_edit_course_and_replace_cover(

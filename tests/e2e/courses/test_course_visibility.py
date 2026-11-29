@@ -11,6 +11,9 @@ pytestmark = [pytest.mark.e2e, pytest.mark.courses]
 
 @allure.epic("QA Course App")
 @allure.feature("Courses")
+@allure.parent_suite("E2E")
+@allure.suite("Courses")
+@allure.sub_suite("Course list")
 class TestCourseVisibility:
     @allure.title("Show an API-created course and its cover to the owner")
     def test_api_created_course_is_visible_in_ui(

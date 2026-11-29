@@ -25,6 +25,9 @@ pytestmark = [pytest.mark.e2e, pytest.mark.courses]
 
 @allure.epic("QA Course App")
 @allure.feature("Courses")
+@allure.parent_suite("E2E")
+@allure.suite("Courses")
+@allure.sub_suite("Course editor")
 @allure.title("Create a course with its cover through UI and verify API persistence")
 def test_create_course_with_cover_through_ui(
     create_course_page: CreateCoursePage,

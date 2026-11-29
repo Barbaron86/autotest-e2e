@@ -23,6 +23,9 @@ pytestmark = pytest.mark.e2e
 
 @allure.epic("QA Course App")
 @allure.feature("Authentication")
+@allure.parent_suite("E2E")
+@allure.suite("Authentication")
+@allure.sub_suite("Registration and sign-in")
 class TestRegistration:
     @allure.title("Register through UI, sign out and log in to the same account")
     def test_registered_user_can_log_in_again(

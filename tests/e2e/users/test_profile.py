@@ -13,6 +13,9 @@ pytestmark = pytest.mark.e2e
 
 @allure.epic("QA Course App")
 @allure.feature("Profile")
+@allure.parent_suite("E2E")
+@allure.suite("Profile")
+@allure.sub_suite("Personal details")
 class TestProfile:
     @allure.title("Update first name through the profile and keep it after reload")
     def test_update_first_name(

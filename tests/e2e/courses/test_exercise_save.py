@@ -22,6 +22,9 @@ from tools.fakers import different_sentence, estimated_time, max_score
 @pytest.mark.courses
 @allure.epic("QA Course App")
 @allure.feature("Exercises")
+@allure.parent_suite("E2E")
+@allure.suite("Exercises")
+@allure.sub_suite("Exercise editor")
 @allure.title("Save an exercise independently of course details")
 def test_exercise_is_saved_separately_from_course_details(
     function_course: CourseFixture,

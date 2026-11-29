@@ -22,6 +22,9 @@ pytestmark = [pytest.mark.e2e, pytest.mark.courses]
 
 @allure.epic("QA Course App")
 @allure.feature("Courses")
+@allure.parent_suite("E2E")
+@allure.suite("Courses")
+@allure.sub_suite("Course list")
 class TestCourseDeletion:
     @allure.title("Delete a course and its dependent resources from the courses list")
     def test_delete_course_in_ui_cascades_to_cover_and_exercise(

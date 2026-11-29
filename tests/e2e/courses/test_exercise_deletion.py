@@ -17,6 +17,9 @@ pytestmark = [pytest.mark.e2e, pytest.mark.courses]
 
 @allure.epic("QA Course App")
 @allure.feature("Exercises")
+@allure.parent_suite("E2E")
+@allure.suite("Exercises")
+@allure.sub_suite("Exercise editor")
 class TestExerciseDeletion:
     @allure.title("Delete one exercise and keep the course and its other exercise")
     def test_delete_exercise_preserves_course_and_other_exercise(
