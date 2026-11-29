@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/courses \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NzJiYzBmYi0xNDQyLTQ5M2YtOGU1Ny0xNjFiZWFmYmFkM2UiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk1OTUyOTE1LCJleHAiOjE3OTU5NTQ3MTUsImp0aSI6ImU1M2VmNTFlLWU2OTMtNGQ3NS05NWNjLTVjNDE3MWI2ZjU1YyJ9.3R-NJoSoDUqaa-nBP_idfSOBXeYpEyBuGtQbbc7ScSY' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Факультет вариант запеть.","maxScore":68,"minScore":0,"description":"Беспомощный понятный выбирать ломать.\nПриходить ответить куча цель. Космос анализ хозяйка вчера.\nГоспожа сутки поздравлять инвалид кузнец жестокий мрачно.","estimatedTime":"1 weeks","previewFileId":"2b1eb8f8-46f6-4ac3-9b01-27a06bbd7e45","createdByUserId":"872bc0fb-1442-493f-8e57-161beafbad3e"}'

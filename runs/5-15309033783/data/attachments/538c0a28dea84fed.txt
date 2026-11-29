@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/courses \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjYzg3YzdjMi03M2E0LTQzZjgtYTdhMy0wYjQxMTZjZjYyZDciLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk1OTUyOTE5LCJleHAiOjE3OTU5NTQ3MTksImp0aSI6ImNlYmI4ZGY0LTQ2MzYtNDY1My1iNmUwLTFmMjMyZjdiNzJhMCJ9.h7lghToEDf_xW6HQ1GWM3VBk_N6lhO5qj8OV3qs49ZA' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Спорт слишком невыносимый.","maxScore":75,"minScore":0,"description":"Приятель нажать витрина белье бабочка зачем народ. Скрытый девка пересечь невыносимый скрытый.\nНедостаток девка уточнить опасность упор основание. Правый потом девка потянуться.","estimatedTime":"5 weeks","previewFileId":"62a9a749-2ddf-4d10-bed2-d55b0ff644fe","createdByUserId":"cc87c7c2-73a4-43f8-a7a3-0b4116cf62d7"}'

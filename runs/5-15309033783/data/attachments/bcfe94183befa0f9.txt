@@ -1,0 +1,53 @@
+11:48:35.491 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+11:48:35.694 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+11:48:35.706 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+11:48:35.910 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+11:48:35.911 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='872bc0fb-1442-493f-8e57-161beafbad3e', email='e2e-b2b2fb07911543ed8b1ce4eb64adce1f@example.com', last_name='Веселова', first_name='Евлампий', middle_name='Яковлевич'))
+11:48:36.120 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-41db712f6a3e48e58c71eee586b832ff.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+11:48:36.124 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+11:48:36.129 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+11:48:36.129 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-41db712f6a3e48e58c71eee586b832ff.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+11:48:36.129 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='2b1eb8f8-46f6-4ac3-9b01-27a06bbd7e45', filename='cover-41db712f6a3e48e58c71eee586b832ff.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/2b1eb8f8-46f6-4ac3-9b01-27a06bbd7e45/content')))
+11:48:36.130 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Факультет вариант запеть.', max_score=68, min_score=0, description='Беспомощный понятный выбирать ломать.\nПриходить ответить куча цель. Космос анализ хозяйка вчера.\nГоспожа сутки поздравлять инвалид кузнец жестокий мрачно.', estimated_time='1 weeks', preview_file_id='2b1eb8f8-46f6-4ac3-9b01-27a06bbd7e45', created_by_user_id='872bc0fb-1442-493f-8e57-161beafbad3e')
+11:48:36.130 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+11:48:36.135 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+11:48:36.135 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Факультет вариант запеть.', max_score=68, min_score=0, description='Беспомощный понятный выбирать ломать.\nПриходить ответить куча цель. Космос анализ хозяйка вчера.\nГоспожа сутки поздравлять инвалид кузнец жестокий мрачно.', estimated_time='1 weeks', preview_file_id='2b1eb8f8-46f6-4ac3-9b01-27a06bbd7e45', created_by_user_id='872bc0fb-1442-493f-8e57-161beafbad3e')
+11:48:36.135 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='760a34f4-cf92-46b8-9f4e-82bce49a8158', title='Факультет вариант запеть.', max_score=68, min_score=0, description='Беспомощный понятный выбирать ломать.\nПриходить ответить куча цель. Космос анализ хозяйка вчера.\nГоспожа сутки поздравлять инвалид кузнец жестокий мрачно.', estimated_time='1 weeks', preview_file=FileSchema(id='2b1eb8f8-46f6-4ac3-9b01-27a06bbd7e45', filename='cover-41db712f6a3e48e58c71eee586b832ff.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/2b1eb8f8-46f6-4ac3-9b01-27a06bbd7e45/content')), created_by_user=UserSchema(id='872bc0fb-1442-493f-8e57-161beafbad3e', email='e2e-b2b2fb07911543ed8b1ce4eb64adce1f@example.com', last_name='Веселова', first_name='Евлампий', middle_name='Яковлевич')))
+11:48:36.136 | main | 🐛 DEBUG    | MODELS         | Create exercise request | CreateExerciseRequestSchema(title='Коммунизм монета равнодушный кпсс роса райком дрогнуть.', description='Избегать плод горький смелый пространство жидкий мотоцикл наткнуться провинция опасность порог освободить.', course_id='760a34f4-cf92-46b8-9f4e-82bce49a8158', max_score=58, min_score=8, order_index=0, estimated_time='2 weeks')
+11:48:36.137 | main | 💡 INFO     | HTTP           | → POST /api/v1/exercises
+11:48:36.141 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/exercises
+11:48:36.141 | main | 🐛 DEBUG    | MODELS         | Create exercise response | CreateExerciseResponseSchema(exercise=ExerciseSchema(id='4ddd17e4-78e8-4feb-bc6e-cb8b09e4e64c', title='Коммунизм монета равнодушный кпсс роса райком дрогнуть.', description='Избегать плод горький смелый пространство жидкий мотоцикл наткнуться провинция опасность порог освободить.', course_id='760a34f4-cf92-46b8-9f4e-82bce49a8158', max_score=58, min_score=8, order_index=0, estimated_time='2 weeks'))
+11:48:36.141 | main | 🐛 DEBUG    | MODELS         | Exercises query | GetExercisesRequestSchema(course_id='760a34f4-cf92-46b8-9f4e-82bce49a8158')
+11:48:36.142 | main | 💡 INFO     | HTTP           | → GET /api/v1/exercises
+11:48:36.145 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/exercises
+11:48:36.145 | main | 🐛 DEBUG    | MODELS         | Get exercises response | GetExercisesResponseSchema(exercises=[ExerciseSchema(id='4ddd17e4-78e8-4feb-bc6e-cb8b09e4e64c', title='Коммунизм монета равнодушный кпсс роса райком дрогнуть.', description='Избегать плод горький смелый пространство жидкий мотоцикл наткнуться провинция опасность порог освободить.', course_id='760a34f4-cf92-46b8-9f4e-82bce49a8158', max_score=58, min_score=8, order_index=0, estimated_time='2 weeks')])
+11:48:36.145 | main | 💡 INFO     | E2E            | Check that exercise 4ddd17e4-78e8-4feb-bc6e-cb8b09e4e64c belongs to course 760a34f4-cf92-46b8-9f4e-82bce49a8158
+11:48:36.145 | main | 🐛 DEBUG    | UI             | Open CoursesListPage
+11:48:36.212 | main | 💡 INFO     | E2E            | Check rendered course fields and image for 760a34f4-cf92-46b8-9f4e-82bce49a8158
+11:48:36.293 | main | 🐛 DEBUG    | UI             | Check image loaded [course-preview-image]
+11:48:36.325 | main | 🐛 DEBUG    | UI             | Check visibility [course-widget-title-text]
+11:48:36.330 | main | 🐛 DEBUG    | UI             | Check text [course-widget-title-text]
+11:48:36.334 | main | 🐛 DEBUG    | UI             | Check visibility [course-max-score-info-row-view-text]
+11:48:36.338 | main | 🐛 DEBUG    | UI             | Check text [course-max-score-info-row-view-text]
+11:48:36.341 | main | 🐛 DEBUG    | UI             | Check visibility [course-min-score-info-row-view-text]
+11:48:36.344 | main | 🐛 DEBUG    | UI             | Check text [course-min-score-info-row-view-text]
+11:48:36.346 | main | 🐛 DEBUG    | UI             | Check visibility [course-estimated-time-info-row-view-text]
+11:48:36.350 | main | 🐛 DEBUG    | UI             | Check text [course-estimated-time-info-row-view-text]
+11:48:36.353 | main | 🐛 DEBUG    | UI             | Click [course-view-menu-button]
+11:48:36.400 | main | 🐛 DEBUG    | UI             | Click [course-view-delete-menu-item]
+11:48:36.662 | main | 💡 INFO     | E2E            | Check the delete confirmation dialog is visible
+11:48:36.669 | main | 🐛 DEBUG    | UI             | Click [modal-confirm-button]
+11:48:36.713 | main | 💡 INFO     | E2E            | Check the delete response and disappearance of course 760a34f4-cf92-46b8-9f4e-82bce49a8158
+11:48:36.724 | main | 💡 INFO     | HTTP           | → GET /api/v1/courses/760a34f4-cf92-46b8-9f4e-82bce49a8158
+11:48:36.729 | main | 💡 INFO     | HTTP           | ← 404 Not Found GET /api/v1/courses/760a34f4-cf92-46b8-9f4e-82bce49a8158
+11:48:36.730 | main | 💡 INFO     | HTTP           | → GET /api/v1/files/2b1eb8f8-46f6-4ac3-9b01-27a06bbd7e45/content
+11:48:36.734 | main | 💡 INFO     | HTTP           | ← 404 Not Found GET /api/v1/files/2b1eb8f8-46f6-4ac3-9b01-27a06bbd7e45/content
+11:48:36.735 | main | 💡 INFO     | HTTP           | → GET /api/v1/exercises/4ddd17e4-78e8-4feb-bc6e-cb8b09e4e64c
+11:48:36.739 | main | 💡 INFO     | HTTP           | ← 404 Not Found GET /api/v1/exercises/4ddd17e4-78e8-4feb-bc6e-cb8b09e4e64c
+11:48:36.740 | main | 💡 INFO     | E2E            | Check independent GET responses for the deleted course, its cover and exercise
+11:48:36.742 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/760a34f4-cf92-46b8-9f4e-82bce49a8158
+11:48:36.745 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/courses/760a34f4-cf92-46b8-9f4e-82bce49a8158
+11:48:36.746 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/2b1eb8f8-46f6-4ac3-9b01-27a06bbd7e45
+11:48:36.749 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/2b1eb8f8-46f6-4ac3-9b01-27a06bbd7e45
+11:48:36.752 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/872bc0fb-1442-493f-8e57-161beafbad3e
+11:48:36.756 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/872bc0fb-1442-493f-8e57-161beafbad3e

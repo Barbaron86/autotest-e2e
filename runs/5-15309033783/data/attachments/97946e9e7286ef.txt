@@ -1,0 +1,96 @@
+11:48:36.851 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+11:48:37.052 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+11:48:37.063 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+11:48:37.266 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+11:48:37.267 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='5b4699ab-b390-4218-99a0-b165e61ec4d8', email='e2e-429add89a152414a8cdc82bba6c72088@example.com', last_name='Медведева', first_name='Юлия', middle_name='Федоровна'))
+11:48:37.268 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-af85ac0690a64e2aa2c277d51e1d6280.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+11:48:37.269 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+11:48:37.274 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+11:48:37.274 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-af85ac0690a64e2aa2c277d51e1d6280.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+11:48:37.274 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='1460e697-0562-45fb-82c4-4c186fb17c2c', filename='cover-af85ac0690a64e2aa2c277d51e1d6280.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/1460e697-0562-45fb-82c4-4c186fb17c2c/content')))
+11:48:37.275 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Торговля непривычный металл угроза.', max_score=80, min_score=0, description='Табак командир скрытый необычный. Приятель развернуться выразить монета академик вздрагивать термин. Разнообразный другой витрина горький. Похороны природа рис.', estimated_time='4 weeks', preview_file_id='1460e697-0562-45fb-82c4-4c186fb17c2c', created_by_user_id='5b4699ab-b390-4218-99a0-b165e61ec4d8')
+11:48:37.275 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+11:48:37.281 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+11:48:37.281 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Торговля непривычный металл угроза.', max_score=80, min_score=0, description='Табак командир скрытый необычный. Приятель развернуться выразить монета академик вздрагивать термин. Разнообразный другой витрина горький. Похороны природа рис.', estimated_time='4 weeks', preview_file_id='1460e697-0562-45fb-82c4-4c186fb17c2c', created_by_user_id='5b4699ab-b390-4218-99a0-b165e61ec4d8')
+11:48:37.281 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='09a686fb-fb09-47ca-b89e-0791b2990487', title='Торговля непривычный металл угроза.', max_score=80, min_score=0, description='Табак командир скрытый необычный. Приятель развернуться выразить монета академик вздрагивать термин. Разнообразный другой витрина горький. Похороны природа рис.', estimated_time='4 weeks', preview_file=FileSchema(id='1460e697-0562-45fb-82c4-4c186fb17c2c', filename='cover-af85ac0690a64e2aa2c277d51e1d6280.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/1460e697-0562-45fb-82c4-4c186fb17c2c/content')), created_by_user=UserSchema(id='5b4699ab-b390-4218-99a0-b165e61ec4d8', email='e2e-429add89a152414a8cdc82bba6c72088@example.com', last_name='Медведева', first_name='Юлия', middle_name='Федоровна')))
+11:48:37.520 | main | 🐛 DEBUG    | UI             | Open CreateCoursePage
+11:48:37.583 | main | 💡 INFO     | E2E            | Check form fields and loaded cover after reloading course 09a686fb-fb09-47ca-b89e-0791b2990487
+11:48:37.584 | main | 💡 INFO     | E2E            | Check that the editor opens for course 09a686fb-fb09-47ca-b89e-0791b2990487
+11:48:37.584 | main | 🐛 DEBUG    | UI             | Check URL for CreateCoursePage
+11:48:37.618 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-title-input]
+11:48:37.703 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-title-input]
+11:48:37.713 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-estimated-time-input]
+11:48:37.718 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-estimated-time-input]
+11:48:37.722 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-description-input]
+11:48:37.725 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-description-input]
+11:48:37.728 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-max-score-input]
+11:48:37.731 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-max-score-input]
+11:48:37.733 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-min-score-input]
+11:48:37.736 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-min-score-input]
+11:48:37.739 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-preview-image-upload-widget-info-icon]
+11:48:37.741 | main | 🐛 DEBUG    | UI             | Check text [create-course-preview-image-upload-widget-info-title-text]
+11:48:37.743 | main | 🐛 DEBUG    | UI             | Check text [create-course-preview-image-upload-widget-info-description-text]
+11:48:37.746 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-preview-image-upload-widget-upload-button]
+11:48:37.748 | main | 🐛 DEBUG    | UI             | Check image loaded [create-course-preview-image-upload-widget-preview-image]
+11:48:37.770 | main | 🐛 DEBUG    | UI             | Check hidden [create-course-preview-image-upload-widget-remove-button]
+11:48:37.773 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-title-input]
+11:48:37.789 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-title-input]
+11:48:37.795 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-estimated-time-input]
+11:48:37.810 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-estimated-time-input]
+11:48:37.813 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-description-input]
+11:48:37.829 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-description-input]
+11:48:37.833 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-max-score-input]
+11:48:37.849 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-max-score-input]
+11:48:37.854 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-min-score-input]
+11:48:37.865 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-min-score-input]
+11:48:37.870 | main | 🐛 DEBUG    | UI             | Select file [create-course-preview-image-upload-widget-input]
+11:48:37.886 | main | 🐛 DEBUG    | UI             | Check image loaded [create-course-preview-image-upload-widget-preview-image]
+11:48:37.906 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-preview-image-upload-widget-remove-button]
+11:48:37.909 | main | 🐛 DEBUG    | UI             | Save course changes and replace its cover
+11:48:37.910 | main | 🐛 DEBUG    | UI             | Click [create-course-toolbar-create-course-button]
+11:48:37.970 | main | 💡 INFO     | E2E            | Check that the cover upload can proceed to course creation
+11:48:37.993 | main | 🐛 DEBUG    | COURSE_EDITING | Checking UI update of course 09a686fb-fb09-47ca-b89e-0791b2990487
+11:48:37.998 | main | 🐛 DEBUG    | MODELS         | Expected course update | UpdateCourseRequestSchema(title='Экзамен зато сверкающий валюта карман прелесть невыносимый очутиться.', description='Спасть идея факультет угроза.', max_score=81, min_score=1, estimated_time='11 weeks', preview_file_id='3eb140af-aa2a-450f-9097-f9493dd276ef')
+11:48:37.998 | main | 🐛 DEBUG    | MODELS         | Actual update course response | UpdateCourseResponseSchema(course=CourseSchema(id='09a686fb-fb09-47ca-b89e-0791b2990487', title='Экзамен зато сверкающий валюта карман прелесть невыносимый очутиться.', max_score=81, min_score=1, description='Спасть идея факультет угроза.', estimated_time='11 weeks', preview_file=FileSchema(id='3eb140af-aa2a-450f-9097-f9493dd276ef', filename='replacement-cover.png', directory='previews', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/3eb140af-aa2a-450f-9097-f9493dd276ef/content')), created_by_user=UserSchema(id='5b4699ab-b390-4218-99a0-b165e61ec4d8', email='e2e-429add89a152414a8cdc82bba6c72088@example.com', last_name='Медведева', first_name='Юлия', middle_name='Федоровна')))
+11:48:37.999 | main | 🐛 DEBUG    | MODELS         | Actual user | UserSchema(id='5b4699ab-b390-4218-99a0-b165e61ec4d8', email='e2e-429add89a152414a8cdc82bba6c72088@example.com', last_name='Медведева', first_name='Юлия', middle_name='Федоровна')
+11:48:37.999 | main | 🐛 DEBUG    | MODELS         | Expected user | UserSchema(id='5b4699ab-b390-4218-99a0-b165e61ec4d8', email='e2e-429add89a152414a8cdc82bba6c72088@example.com', last_name='Медведева', first_name='Юлия', middle_name='Федоровна')
+11:48:38.000 | main | 💡 INFO     | HTTP           | → GET /api/v1/courses/09a686fb-fb09-47ca-b89e-0791b2990487
+11:48:38.006 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/courses/09a686fb-fb09-47ca-b89e-0791b2990487
+11:48:38.006 | main | 🐛 DEBUG    | COURSE_EDITING | Checking persisted changes of course 09a686fb-fb09-47ca-b89e-0791b2990487
+11:48:38.007 | main | 🐛 DEBUG    | MODELS         | Expected course update | UpdateCourseRequestSchema(title='Экзамен зато сверкающий валюта карман прелесть невыносимый очутиться.', description='Спасть идея факультет угроза.', max_score=81, min_score=1, estimated_time='11 weeks', preview_file_id='3eb140af-aa2a-450f-9097-f9493dd276ef')
+11:48:38.007 | main | 🐛 DEBUG    | MODELS         | Actual update course response | UpdateCourseResponseSchema(course=CourseSchema(id='09a686fb-fb09-47ca-b89e-0791b2990487', title='Экзамен зато сверкающий валюта карман прелесть невыносимый очутиться.', max_score=81, min_score=1, description='Спасть идея факультет угроза.', estimated_time='11 weeks', preview_file=FileSchema(id='3eb140af-aa2a-450f-9097-f9493dd276ef', filename='replacement-cover.png', directory='previews', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/3eb140af-aa2a-450f-9097-f9493dd276ef/content')), created_by_user=UserSchema(id='5b4699ab-b390-4218-99a0-b165e61ec4d8', email='e2e-429add89a152414a8cdc82bba6c72088@example.com', last_name='Медведева', first_name='Юлия', middle_name='Федоровна')))
+11:48:38.007 | main | 🐛 DEBUG    | MODELS         | Actual user | UserSchema(id='5b4699ab-b390-4218-99a0-b165e61ec4d8', email='e2e-429add89a152414a8cdc82bba6c72088@example.com', last_name='Медведева', first_name='Юлия', middle_name='Федоровна')
+11:48:38.007 | main | 🐛 DEBUG    | MODELS         | Expected user | UserSchema(id='5b4699ab-b390-4218-99a0-b165e61ec4d8', email='e2e-429add89a152414a8cdc82bba6c72088@example.com', last_name='Медведева', first_name='Юлия', middle_name='Федоровна')
+11:48:38.008 | main | 💡 INFO     | HTTP           | → GET /api/v1/files/3eb140af-aa2a-450f-9097-f9493dd276ef/content
+11:48:38.013 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/files/3eb140af-aa2a-450f-9097-f9493dd276ef/content
+11:48:38.014 | main | 💡 INFO     | E2E            | Check stored cover content type and bytes
+11:48:38.015 | main | 🐛 DEBUG    | UI             | Reload CreateCoursePage
+11:48:38.120 | main | 💡 INFO     | E2E            | Check protected cover response type and bytes against the uploaded sample
+11:48:38.131 | main | 🐛 DEBUG    | COURSE_EDITING | Checking reloaded course editor 09a686fb-fb09-47ca-b89e-0791b2990487
+11:48:38.131 | main | 🐛 DEBUG    | UI             | Check URL for CreateCoursePage
+11:48:38.151 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-title-input]
+11:48:38.155 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-title-input]
+11:48:38.158 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-estimated-time-input]
+11:48:38.162 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-estimated-time-input]
+11:48:38.165 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-description-input]
+11:48:38.168 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-description-input]
+11:48:38.170 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-max-score-input]
+11:48:38.173 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-max-score-input]
+11:48:38.175 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-min-score-input]
+11:48:38.177 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-min-score-input]
+11:48:38.180 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-preview-image-upload-widget-info-icon]
+11:48:38.182 | main | 🐛 DEBUG    | UI             | Check text [create-course-preview-image-upload-widget-info-title-text]
+11:48:38.184 | main | 🐛 DEBUG    | UI             | Check text [create-course-preview-image-upload-widget-info-description-text]
+11:48:38.186 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-preview-image-upload-widget-upload-button]
+11:48:38.188 | main | 🐛 DEBUG    | UI             | Check image loaded [create-course-preview-image-upload-widget-preview-image]
+11:48:38.210 | main | 🐛 DEBUG    | UI             | Check hidden [create-course-preview-image-upload-widget-remove-button]
+11:48:38.213 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/09a686fb-fb09-47ca-b89e-0791b2990487
+11:48:38.226 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/courses/09a686fb-fb09-47ca-b89e-0791b2990487
+11:48:38.227 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/3eb140af-aa2a-450f-9097-f9493dd276ef
+11:48:38.232 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/3eb140af-aa2a-450f-9097-f9493dd276ef
+11:48:38.368 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/09a686fb-fb09-47ca-b89e-0791b2990487
+11:48:38.377 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/courses/09a686fb-fb09-47ca-b89e-0791b2990487
+11:48:38.379 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/1460e697-0562-45fb-82c4-4c186fb17c2c
+11:48:38.383 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/1460e697-0562-45fb-82c4-4c186fb17c2c
+11:48:38.385 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/5b4699ab-b390-4218-99a0-b165e61ec4d8
+11:48:38.390 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/5b4699ab-b390-4218-99a0-b165e61ec4d8

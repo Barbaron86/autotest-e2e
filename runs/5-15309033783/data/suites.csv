@@ -1,0 +1,13 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"Проверяет через API и перезагрузку редактора курс, созданный в UI.","747","Create a course with its cover through UI and verify API persistence","tests.e2e.courses","2026-11-29","passed","2026-11-29","","test_course_creation","",""
+"Сверяет карточку курса из API и байты обложки, полученные браузером.","205","Show an API-created course and its cover to the owner","tests.e2e.courses","2026-11-29","passed","2026-11-29","TestCourseVisibility","test_course_visibility","",""
+"Проверяет, что правки упражнения требуют отдельного сохранения.
+
+    Сценарий подтверждает через API, что до первого сохранения существует
+    только черновик и что сохранение курса не применяет правки упражнения.
+    ","934","Save an exercise independently of course details","tests.e2e.courses","2026-11-29","passed","2026-11-29","","test_exercise_save","",""
+"Меняет поля и обложку через UI, проверяет GET и повторное открытие редактора.","692","Edit a course and replace its cover","tests.e2e.courses","2026-11-29","passed","2026-11-29","TestCourseEditing","test_course_editing","",""
+"Удаляет одно из двух упражнений и проверяет сохранность второго после обновления страницы.","603","Delete one exercise and keep the course and its other exercise","tests.e2e.courses","2026-11-29","passed","2026-11-29","TestExerciseDeletion","test_exercise_deletion","",""
+"Проверяет регистрацию, сохранение сессии и повторный вход через формы UI.","1757","Register through UI, sign out and log in to the same account","tests.e2e.authentication","2026-11-29","passed","2026-11-29","TestRegistration","test_registration","",""
+"Проверяет исчезновение курса, его обложки и упражнения после удаления в UI.","604","Delete a course and its dependent resources from the courses list","tests.e2e.courses","2026-11-29","passed","2026-11-29","TestCourseDeletion","test_course_deletion","",""
+"Проверяет обновление имени в профиле, шапке приложения и API.","507","Update first name through the profile and keep it after reload","tests.e2e.users","2026-11-29","passed","2026-11-29","TestProfile","test_profile","",""
