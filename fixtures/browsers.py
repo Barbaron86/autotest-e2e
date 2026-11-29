@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from http import HTTPStatus
 from pathlib import Path
 from typing import Any
@@ -5,7 +6,7 @@ from urllib.parse import urlsplit
 
 import allure
 import pytest
-from playwright.sync_api import Page
+from playwright.sync_api import Page, Route
 from pytest import FixtureRequest
 
 from config import settings
@@ -86,3 +87,27 @@ def authenticated_page(
 
         assert_browser_session_cookies(page.context)
     return page
+
+
+@pytest.fixture
+def fail_next_api_request(page: Page) -> Callable[[str, str, str], None]:
+    """Возвращает функцию одноразовой подмены браузерного запроса на HTTP 500."""
+
+    def fail_next(method: str, target: str, detail: str) -> None:
+        """Перехватывает заданный метод и путь API вместе со строкой запроса."""
+        error_sent = False
+
+        def handle(route: Route) -> None:
+            """Отдаёт HTTP 500 на первое совпадение по методу."""
+            nonlocal error_sent
+            if error_sent or route.request.method != method:
+                route.fallback()
+                return
+            error_sent = True
+            route.fulfill(status=HTTPStatus.INTERNAL_SERVER_ERROR, json={"detail": detail})
+            page.unroute(target, handle)
+
+        with allure.step(f"Intercept the next {method} {target} with HTTP 500"):
+            page.route(target, handle)
+
+    return fail_next

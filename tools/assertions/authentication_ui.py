@@ -9,6 +9,7 @@ from clients.users.user_schema import CreateUserRequestSchema, CreateUserRespons
 from pages.authentication.login_page import LoginPage
 from pages.courses.courses_list_page import CoursesListPage
 from tools.assertions.base import assert_equal, assert_status_code
+from tools.assertions.errors import assert_browser_server_error
 from tools.assertions.users import assert_create_user_response
 from tools.logger import log_model
 from tools.routes import AppRoute
@@ -80,3 +81,18 @@ def assert_registered_user_persisted(response: ApiResponse, expected: CreateUser
         log_model("Persisted registered user", response_data)
         assert_equal(response_data.user.id, user_id, "persisted user ID")
         assert_create_user_response(expected, CreateUserResponseSchema(user=response_data.user))
+
+
+def assert_login_server_error(page: LoginPage, response: Response, expected_email: str, expected_detail: str) -> None:
+    """Проверяет ошибку 500 и готовность повторить вход с сохранённым email."""
+    with allure.step("Check login can be retried after the intercepted server error"):
+        authentication_logger.info("Check HTTP 500 leaves the login form available for another attempt")
+        assert_browser_server_error(response, expected_detail)
+        page.check_current_url(AppRoute.LOGIN)
+        page.error_alert.check_have_text(expected_detail)
+        page.wrong_email_or_password_alert.check_hidden()
+        page.session_expired_alert.check_hidden()
+        page.pending_status.check_hidden()
+        page.login_form.check_visible()
+        page.login_form.email_input.check_have_value(expected_email)
+        page.login_button.check_enabled()

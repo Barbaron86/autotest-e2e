@@ -1,10 +1,12 @@
+from http import HTTPStatus
 from typing import Any
 
 import allure
+from playwright.sync_api import Response as BrowserResponse
 
 from clients.base_schema import BaseSchema
 from clients.error_schema import InternalErrorResponseSchema, ValidationErrorResponseSchema, ValidationErrorSchema
-from tools.assertions.base import assert_equal, assert_lens
+from tools.assertions.base import assert_equal, assert_lens, assert_status_code
 from tools.error_types import ValidationErrorType
 
 
@@ -97,6 +99,14 @@ def assert_internal_error_response(actual: InternalErrorResponseSchema, expected
         AssertionError: Если сообщения об ошибке не совпадают.
     """
     assert_equal(actual.detail, expected.detail, name="detail")
+
+
+def assert_browser_server_error(response: BrowserResponse, expected_detail: str) -> None:
+    """Проверяет статус и сообщение подменённой ошибки сервера из браузера."""
+    with allure.step("Check the simulated HTTP 500 response"):
+        assert_status_code(response.status, HTTPStatus.INTERNAL_SERVER_ERROR)
+        response_data = InternalErrorResponseSchema.model_validate_json(response.body())
+        assert_internal_error_response(response_data, InternalErrorResponseSchema(detail=expected_detail))
 
 
 def assert_invalid_uuid_response(

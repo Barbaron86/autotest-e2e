@@ -1,4 +1,4 @@
-"""Ожидаемые сообщения об ошибках тестируемого API."""
+"""Ожидаемые сообщения API и данные для подмены ответов."""
 
 from enum import StrEnum
 
@@ -25,3 +25,9 @@ class ApiErrorPattern(StrEnum):
     """Статичные шаблоны бизнес-причин с переменными данными ответа."""
 
     USER_ALREADY_EXISTS = "User with this email already exists"
+
+
+class MockErrorMessage(StrEnum):
+    """Сообщения, которые тесты возвращают в подменённых ответах."""
+
+    SERVER_ERROR = "Temporary server error. Try again."

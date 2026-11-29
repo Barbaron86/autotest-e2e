@@ -1,5 +1,6 @@
 from http import HTTPStatus
 from pathlib import Path
+from re import compile, escape
 
 import allure
 from httpx import Response
@@ -11,6 +12,7 @@ from clients.exercises.exercises_schema import GetExercisesResponseSchema
 from components.courses.delete_course_dialog_component import DeleteCourseDialogComponent
 from pages.courses.courses_list_page import CoursesListPage
 from tools.assertions.base import assert_equal, assert_status_code
+from tools.assertions.errors import assert_browser_server_error
 
 e2e_logger = logger.bind(component="E2E", diagnostic_safe=True)
 
@@ -84,3 +86,32 @@ def assert_course_cascade_deleted(course: Response, cover: Response, exercise: R
     assert_status_code(course.status_code, HTTPStatus.NOT_FOUND)
     assert_status_code(cover.status_code, HTTPStatus.NOT_FOUND)
     assert_status_code(exercise.status_code, HTTPStatus.NOT_FOUND)
+
+
+def assert_course_list_loading_failed(
+    page: CoursesListPage, response: BrowserResponse, course_id: str, error_detail: str
+) -> None:
+    """Проверяет HTTP 500, сообщение ошибки и доступность повторной загрузки."""
+    with allure.step("Check courses load error and available Retry"):
+        e2e_logger.info("Check controlled HTTP 500 prevents displaying the prepared course")
+        assert_browser_server_error(response, error_detail)
+        page.loading.check_hidden()
+        page.error_alert.check_visible()
+        page.error_alert.check_have_text(compile(escape(error_detail)))
+        page.retry_button.check_visible()
+        page.retry_button.check_enabled()
+        page.results.check_hidden()
+        page.course(course_id).check_hidden()
+
+
+def assert_course_list_recovered(
+    page: CoursesListPage, response: BrowserResponse, course_id: str, expected: CreateCourseRequestSchema
+) -> None:
+    """Сверяет успешный ответ повтора, исчезновение ошибки и конкретную карточку."""
+    with allure.step("Check Retry restored the prepared course"):
+        e2e_logger.info("Check real course-list response restores course {}", course_id)
+        assert_status_code(response.status, HTTPStatus.OK)
+        page.loading.check_hidden()
+        page.error_alert.check_hidden()
+        page.retry_button.check_hidden()
+        assert_course_card_visible(page, course_id, expected)

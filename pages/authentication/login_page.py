@@ -27,6 +27,11 @@ class LoginPage(BasePage):
         """Отправляет заполненную форму входа."""
         self.login_button.click()
 
+    @allure.step("Send login request through the browser")
+    def submit_login_request(self) -> Response:
+        """Отправляет форму и возвращает ответ login, включая ошибочный."""
+        return self._wait_for_api_response("POST", f"{APIRoutes.AUTHENTICATION}/login", self.click_login_button)
+
     @allure.step("Log in through the browser")
     def submit_login(self) -> tuple[Response, Response]:
         """Входит через форму и получает ответ чтения профиля браузером.
@@ -37,9 +42,7 @@ class LoginPage(BasePage):
         with self.page.expect_response(
             lambda response: matches_api_response(response, "GET", f"{APIRoutes.USERS}/me")
         ) as profile_received:
-            login_response = self._wait_for_api_response(
-                "POST", f"{APIRoutes.AUTHENTICATION}/login", self.click_login_button
-            )
+            login_response = self.submit_login_request()
         return login_response, profile_received.value
 
     @allure.step("Open registration page")

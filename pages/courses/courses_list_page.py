@@ -1,3 +1,6 @@
+from collections.abc import Callable
+from urllib.parse import urlencode
+
 import allure
 from playwright.sync_api import Page, Response
 
@@ -14,6 +17,7 @@ from components.views.empty_view_component import EmptyViewComponent
 from elements.base_element import BaseElement
 from elements.button import Button
 from pages.base_page import BasePage
+from tools.browser_responses import matches_api_response
 from tools.routes import APIRoutes, AppRoute
 
 
@@ -51,6 +55,27 @@ class CoursesListPage(BasePage):
             f"{APIRoutes.FILES}/{file_id}/content",
             lambda: self.visit(AppRoute.COURSES),
         )
+
+    @allure.step("Open courses and wait for the owner's list")
+    def visit_with_list_response(self, user_id: str) -> Response:
+        """Открывает список и ожидает GET курсов указанного владельца."""
+        return self._wait_for_course_list(user_id, lambda: self.visit(AppRoute.COURSES))
+
+    @allure.step("Retry loading the owner's courses")
+    def retry_loading(self, user_id: str) -> Response:
+        """Нажимает Retry и ожидает новый GET списка курсов владельца."""
+        return self._wait_for_course_list(user_id, self.retry_button.click)
+
+    def _wait_for_course_list(self, user_id: str, action: Callable[[], None]) -> Response:
+        """Дожидается GET списка с точным параметром владельца после действия."""
+        query = urlencode({"userId": user_id})
+        with self.page.expect_response(
+            lambda response: (
+                matches_api_response(response, "GET", APIRoutes.COURSES) and response.request.url.endswith(f"?{query}")
+            )
+        ) as received:
+            action()
+        return received.value
 
     @allure.step("Confirm deletion of course {course_id}")
     def confirm_course_deletion(self, course_id: str) -> Response:
