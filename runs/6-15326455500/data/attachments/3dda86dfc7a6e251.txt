@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/courses \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlM2NjYWJkNC1mNGM2LTQwODAtYmY0Yi02NDFjYmRlMDQwNWMiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk1OTgwNzA4LCJleHAiOjE3OTU5ODI1MDgsImp0aSI6ImEzOGZkNTgxLTk1NTYtNGMxOC05ZDQ0LWY4ZTc5NWFhY2FkMCJ9.ChSQp5QaFJxFgFqfeNJMoU34zPr-0RTugjqdU7rKyf8' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Вздрогнуть четко выгнать видимо.","maxScore":87,"minScore":0,"description":"Висеть назначить призыв скрытый функция цепочка налево. Лапа обида витрина слишком сопровождаться чем.\nИзменение дальний услать возбуждение крыса хлеб пространство.","estimatedTime":"6 weeks","previewFileId":"c8e2aca5-2372-48e0-ae9a-181137c856a6","createdByUserId":"e3ccabd4-f4c6-4080-bf4b-641cbde0405c"}'

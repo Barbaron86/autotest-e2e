@@ -1,0 +1,64 @@
+19:31:41.837 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+19:31:42.115 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+19:31:42.133 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+19:31:42.408 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+19:31:42.409 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='aae7d926-c923-424c-8ad7-b2990ef9548e', email='e2e-b4459a9ba6144a52b34f303ce27fa524@example.com', last_name='Зайцева', first_name='Андрон', middle_name='Тарасович'))
+19:31:42.700 | main | 💡 INFO     | AUTH           | Check non-empty access and refresh cookies in the browser context
+19:31:42.704 | main | 🐛 DEBUG    | UI             | Open CreateCoursePage
+19:31:42.809 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-title-input]
+19:31:42.978 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-title-input]
+19:31:42.990 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-estimated-time-input]
+19:31:43.027 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-estimated-time-input]
+19:31:43.033 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-description-input]
+19:31:43.079 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-description-input]
+19:31:43.087 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-max-score-input]
+19:31:43.111 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-max-score-input]
+19:31:43.118 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-min-score-input]
+19:31:43.141 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-min-score-input]
+19:31:43.148 | main | 🐛 DEBUG    | UI             | Select file [create-course-preview-image-upload-widget-input]
+19:31:43.168 | main | 🐛 DEBUG    | UI             | Check image loaded [create-course-preview-image-upload-widget-preview-image]
+19:31:43.227 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-preview-image-upload-widget-remove-button]
+19:31:43.232 | main | 🐛 DEBUG    | UI             | Save new course with cover
+19:31:43.233 | main | 🐛 DEBUG    | UI             | Click [create-course-toolbar-create-course-button]
+19:31:43.316 | main | 💡 INFO     | E2E            | Check that the cover upload can proceed to course creation
+19:31:43.340 | main | 💡 INFO     | E2E            | Check the browser responses for uploading a cover and creating a course
+19:31:43.360 | main | 💡 INFO     | E2E            | Check that the browser sent the expected course fields, owner and cover
+19:31:43.360 | main | 🐛 DEBUG    | MODELS         | Actual browser course request | CreateCourseRequestSchema(title='Штаб мусор более табак бригада лапа команда.', max_score=52, min_score=0, description='Висеть правление дурацкий лиловый пересечь уничтожение. Дьявол выраженный сынок вскинуть рассуждение товар. Падаль помолчать стакан.', estimated_time='8 weeks', preview_file_id='1bb492fd-f0eb-42f8-9c36-9da1f908a105', created_by_user_id='aae7d926-c923-424c-8ad7-b2990ef9548e')
+19:31:43.360 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Штаб мусор более табак бригада лапа команда.', max_score=52, min_score=0, description='Висеть правление дурацкий лиловый пересечь уничтожение. Дьявол выраженный сынок вскинуть рассуждение товар. Падаль помолчать стакан.', estimated_time='8 weeks', preview_file_id='1bb492fd-f0eb-42f8-9c36-9da1f908a105', created_by_user_id='aae7d926-c923-424c-8ad7-b2990ef9548e')
+19:31:43.360 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='fbbed9da-ca20-4ff7-aeec-4db5ebfe22f8', title='Штаб мусор более табак бригада лапа команда.', max_score=52, min_score=0, description='Висеть правление дурацкий лиловый пересечь уничтожение. Дьявол выраженный сынок вскинуть рассуждение товар. Падаль помолчать стакан.', estimated_time='8 weeks', preview_file=FileSchema(id='1bb492fd-f0eb-42f8-9c36-9da1f908a105', filename='cover.png', directory='previews', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/1bb492fd-f0eb-42f8-9c36-9da1f908a105/content')), created_by_user=UserSchema(id='aae7d926-c923-424c-8ad7-b2990ef9548e', email='e2e-b4459a9ba6144a52b34f303ce27fa524@example.com', last_name='Зайцева', first_name='Андрон', middle_name='Тарасович')))
+19:31:43.362 | main | 💡 INFO     | HTTP           | → GET /api/v1/courses/fbbed9da-ca20-4ff7-aeec-4db5ebfe22f8
+19:31:43.378 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/courses/fbbed9da-ca20-4ff7-aeec-4db5ebfe22f8
+19:31:43.378 | main | 💡 INFO     | E2E            | Check persisted course fbbed9da-ca20-4ff7-aeec-4db5ebfe22f8 and its owner
+19:31:43.379 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Штаб мусор более табак бригада лапа команда.', max_score=52, min_score=0, description='Висеть правление дурацкий лиловый пересечь уничтожение. Дьявол выраженный сынок вскинуть рассуждение товар. Падаль помолчать стакан.', estimated_time='8 weeks', preview_file_id='1bb492fd-f0eb-42f8-9c36-9da1f908a105', created_by_user_id='aae7d926-c923-424c-8ad7-b2990ef9548e')
+19:31:43.379 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='fbbed9da-ca20-4ff7-aeec-4db5ebfe22f8', title='Штаб мусор более табак бригада лапа команда.', max_score=52, min_score=0, description='Висеть правление дурацкий лиловый пересечь уничтожение. Дьявол выраженный сынок вскинуть рассуждение товар. Падаль помолчать стакан.', estimated_time='8 weeks', preview_file=FileSchema(id='1bb492fd-f0eb-42f8-9c36-9da1f908a105', filename='cover.png', directory='previews', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/1bb492fd-f0eb-42f8-9c36-9da1f908a105/content')), created_by_user=UserSchema(id='aae7d926-c923-424c-8ad7-b2990ef9548e', email='e2e-b4459a9ba6144a52b34f303ce27fa524@example.com', last_name='Зайцева', first_name='Андрон', middle_name='Тарасович')))
+19:31:43.381 | main | 💡 INFO     | HTTP           | → GET /api/v1/files/1bb492fd-f0eb-42f8-9c36-9da1f908a105/content
+19:31:43.391 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/files/1bb492fd-f0eb-42f8-9c36-9da1f908a105/content
+19:31:43.391 | main | 💡 INFO     | E2E            | Check stored cover content type and bytes
+19:31:43.392 | main | 💡 INFO     | E2E            | Check that the editor opens for course fbbed9da-ca20-4ff7-aeec-4db5ebfe22f8
+19:31:43.392 | main | 🐛 DEBUG    | UI             | Check URL for CreateCoursePage
+19:31:43.414 | main | 🐛 DEBUG    | UI             | Reload CreateCoursePage
+19:31:43.463 | main | 💡 INFO     | E2E            | Check form fields and loaded cover after reloading course fbbed9da-ca20-4ff7-aeec-4db5ebfe22f8
+19:31:43.464 | main | 💡 INFO     | E2E            | Check that the editor opens for course fbbed9da-ca20-4ff7-aeec-4db5ebfe22f8
+19:31:43.464 | main | 🐛 DEBUG    | UI             | Check URL for CreateCoursePage
+19:31:43.509 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-title-input]
+19:31:43.545 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-title-input]
+19:31:43.552 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-estimated-time-input]
+19:31:43.574 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-estimated-time-input]
+19:31:43.590 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-description-input]
+19:31:43.598 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-description-input]
+19:31:43.607 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-max-score-input]
+19:31:43.611 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-max-score-input]
+19:31:43.615 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-min-score-input]
+19:31:43.619 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-min-score-input]
+19:31:43.623 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-preview-image-upload-widget-info-icon]
+19:31:43.626 | main | 🐛 DEBUG    | UI             | Check text [create-course-preview-image-upload-widget-info-title-text]
+19:31:43.630 | main | 🐛 DEBUG    | UI             | Check text [create-course-preview-image-upload-widget-info-description-text]
+19:31:43.634 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-preview-image-upload-widget-upload-button]
+19:31:43.638 | main | 🐛 DEBUG    | UI             | Check image loaded [create-course-preview-image-upload-widget-preview-image]
+19:31:43.669 | main | 🐛 DEBUG    | UI             | Check hidden [create-course-preview-image-upload-widget-remove-button]
+19:31:43.674 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/fbbed9da-ca20-4ff7-aeec-4db5ebfe22f8
+19:31:43.684 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/courses/fbbed9da-ca20-4ff7-aeec-4db5ebfe22f8
+19:31:43.685 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/1bb492fd-f0eb-42f8-9c36-9da1f908a105
+19:31:43.689 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/1bb492fd-f0eb-42f8-9c36-9da1f908a105
+19:31:43.693 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/aae7d926-c923-424c-8ad7-b2990ef9548e
+19:31:43.699 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/aae7d926-c923-424c-8ad7-b2990ef9548e

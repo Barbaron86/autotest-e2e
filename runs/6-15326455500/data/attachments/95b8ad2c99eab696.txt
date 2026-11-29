@@ -1,0 +1,34 @@
+19:31:49.370 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+19:31:49.651 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+19:31:49.669 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+19:31:49.946 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+19:31:49.947 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='95a8a377-3704-4a4c-9dbf-1e6ebe62230a', email='e2e-f230d48026444b5da0239bfe889eb85e@example.com', last_name='Моисеева', first_name='Марк', middle_name='Валерьевич'))
+19:31:50.225 | main | 💡 INFO     | AUTH           | Check non-empty access and refresh cookies in the browser context
+19:31:50.228 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-6880eac32a294becad0e8debdc738186.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+19:31:50.228 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+19:31:50.236 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+19:31:50.236 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-6880eac32a294becad0e8debdc738186.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+19:31:50.236 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='7e901634-2fd4-424f-9deb-a48b70ccef43', filename='cover-6880eac32a294becad0e8debdc738186.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/7e901634-2fd4-424f-9deb-a48b70ccef43/content')))
+19:31:50.237 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Художественный возможно левый сомнительный господь подземный умолять.', max_score=88, min_score=0, description='Страсть одиннадцать дьявол коробка смертельный актриса. Угроза горький трубка салон кпсс белье.\nСпорт поколение нервно. Заработать расстегнуть скользить полностью боец штаб мучительно.', estimated_time='3 weeks', preview_file_id='7e901634-2fd4-424f-9deb-a48b70ccef43', created_by_user_id='95a8a377-3704-4a4c-9dbf-1e6ebe62230a')
+19:31:50.238 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+19:31:50.246 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+19:31:50.246 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Художественный возможно левый сомнительный господь подземный умолять.', max_score=88, min_score=0, description='Страсть одиннадцать дьявол коробка смертельный актриса. Угроза горький трубка салон кпсс белье.\nСпорт поколение нервно. Заработать расстегнуть скользить полностью боец штаб мучительно.', estimated_time='3 weeks', preview_file_id='7e901634-2fd4-424f-9deb-a48b70ccef43', created_by_user_id='95a8a377-3704-4a4c-9dbf-1e6ebe62230a')
+19:31:50.246 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='352c5340-831b-4db1-aa8e-fa40e3e6f33e', title='Художественный возможно левый сомнительный господь подземный умолять.', max_score=88, min_score=0, description='Страсть одиннадцать дьявол коробка смертельный актриса. Угроза горький трубка салон кпсс белье.\nСпорт поколение нервно. Заработать расстегнуть скользить полностью боец штаб мучительно.', estimated_time='3 weeks', preview_file=FileSchema(id='7e901634-2fd4-424f-9deb-a48b70ccef43', filename='cover-6880eac32a294becad0e8debdc738186.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/7e901634-2fd4-424f-9deb-a48b70ccef43/content')), created_by_user=UserSchema(id='95a8a377-3704-4a4c-9dbf-1e6ebe62230a', email='e2e-f230d48026444b5da0239bfe889eb85e@example.com', last_name='Моисеева', first_name='Марк', middle_name='Валерьевич')))
+19:31:50.248 | main | 🐛 DEBUG    | UI             | Open CoursesListPage
+19:31:50.424 | main | 💡 INFO     | E2E            | Check protected cover response type and bytes against the uploaded sample
+19:31:50.430 | main | 💡 INFO     | E2E            | Check rendered course fields and image for 352c5340-831b-4db1-aa8e-fa40e3e6f33e
+19:31:50.463 | main | 🐛 DEBUG    | UI             | Check image loaded [course-preview-image]
+19:31:50.501 | main | 🐛 DEBUG    | UI             | Check visibility [course-widget-title-text]
+19:31:50.508 | main | 🐛 DEBUG    | UI             | Check text [course-widget-title-text]
+19:31:50.513 | main | 🐛 DEBUG    | UI             | Check visibility [course-max-score-info-row-view-text]
+19:31:50.518 | main | 🐛 DEBUG    | UI             | Check text [course-max-score-info-row-view-text]
+19:31:50.522 | main | 🐛 DEBUG    | UI             | Check visibility [course-min-score-info-row-view-text]
+19:31:50.526 | main | 🐛 DEBUG    | UI             | Check text [course-min-score-info-row-view-text]
+19:31:50.530 | main | 🐛 DEBUG    | UI             | Check visibility [course-estimated-time-info-row-view-text]
+19:31:50.534 | main | 🐛 DEBUG    | UI             | Check text [course-estimated-time-info-row-view-text]
+19:31:50.540 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/352c5340-831b-4db1-aa8e-fa40e3e6f33e
+19:31:50.549 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/courses/352c5340-831b-4db1-aa8e-fa40e3e6f33e
+19:31:50.551 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/7e901634-2fd4-424f-9deb-a48b70ccef43
+19:31:50.557 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/7e901634-2fd4-424f-9deb-a48b70ccef43
+19:31:50.561 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/95a8a377-3704-4a4c-9dbf-1e6ebe62230a
+19:31:50.570 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/95a8a377-3704-4a4c-9dbf-1e6ebe62230a

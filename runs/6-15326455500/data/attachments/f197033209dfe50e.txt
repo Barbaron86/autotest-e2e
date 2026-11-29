@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/exercises \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyYjcyNzFjNi1hYTFhLTQ5ZTItYWZjYS0yNWVmOTMyMmFlZmUiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk1OTgwNzExLCJleHAiOjE3OTU5ODI1MTEsImp0aSI6IjNkMzVmNzE0LTliOTUtNGMwNS1iMWZmLWUzZDk4NjZjYzlmZiJ9.6ZgYS2udobvOMnoVOT29XAMOdUSnEj6OwgryG3Xe4Zw' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Руководитель волк изучить поздравлять.","description":"Через жидкий ложиться отдел сверкать угодный дремать горький.","courseId":"d5927b0e-e83d-48e4-993a-a8966a8f5e24","maxScore":55,"minScore":5,"orderIndex":1,"estimatedTime":"10 weeks"}'

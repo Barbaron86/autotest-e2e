@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/courses \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjYjNmZWI1Yi02NzNlLTQ4NGYtOWI4Mi00NWMzYzc4NjAxZjIiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk1OTgwNzA2LCJleHAiOjE3OTU5ODI1MDYsImp0aSI6ImMyYjc4YzNlLThiYzktNGE3OC1iMWYxLWEyYjNiMTExNDFhNSJ9.FjnamqHqNo9neZ8Op0TYL5V__zboRw4UXu-QyCAasbM' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Покидать ягода понятный терапия прошептать отметить крыса.","maxScore":98,"minScore":0,"description":"Точно неправда рота указанный спалить госпожа функция. Пересечь страсть бровь. Расстройство художественный торопливый.","estimatedTime":"6 weeks","previewFileId":"816cd9c8-cc5e-4019-9798-b1dab8550c4d","createdByUserId":"cb3feb5b-673e-484f-9b82-45c3c78601f2"}'

@@ -1,0 +1,45 @@
+19:31:47.875 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+19:31:48.150 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+19:31:48.173 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+19:31:48.450 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+19:31:48.451 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='e3ccabd4-f4c6-4080-bf4b-641cbde0405c', email='e2e-d07ca7b5b5a6403c9c7d8fc7a6adcd6d@example.com', last_name='Гаврилов', first_name='Кирилл', middle_name='Артурович'))
+19:31:48.730 | main | 💡 INFO     | AUTH           | Check non-empty access and refresh cookies in the browser context
+19:31:48.732 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-696be6317bfc43559b6101653d5afdca.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+19:31:48.733 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+19:31:48.742 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+19:31:48.742 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-696be6317bfc43559b6101653d5afdca.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+19:31:48.742 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='c8e2aca5-2372-48e0-ae9a-181137c856a6', filename='cover-696be6317bfc43559b6101653d5afdca.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/c8e2aca5-2372-48e0-ae9a-181137c856a6/content')))
+19:31:48.743 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Вздрогнуть четко выгнать видимо.', max_score=87, min_score=0, description='Висеть назначить призыв скрытый функция цепочка налево. Лапа обида витрина слишком сопровождаться чем.\nИзменение дальний услать возбуждение крыса хлеб пространство.', estimated_time='6 weeks', preview_file_id='c8e2aca5-2372-48e0-ae9a-181137c856a6', created_by_user_id='e3ccabd4-f4c6-4080-bf4b-641cbde0405c')
+19:31:48.744 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+19:31:48.752 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+19:31:48.753 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Вздрогнуть четко выгнать видимо.', max_score=87, min_score=0, description='Висеть назначить призыв скрытый функция цепочка налево. Лапа обида витрина слишком сопровождаться чем.\nИзменение дальний услать возбуждение крыса хлеб пространство.', estimated_time='6 weeks', preview_file_id='c8e2aca5-2372-48e0-ae9a-181137c856a6', created_by_user_id='e3ccabd4-f4c6-4080-bf4b-641cbde0405c')
+19:31:48.753 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='b316f044-8f3b-4a8c-900a-f43adea1abcc', title='Вздрогнуть четко выгнать видимо.', max_score=87, min_score=0, description='Висеть назначить призыв скрытый функция цепочка налево. Лапа обида витрина слишком сопровождаться чем.\nИзменение дальний услать возбуждение крыса хлеб пространство.', estimated_time='6 weeks', preview_file=FileSchema(id='c8e2aca5-2372-48e0-ae9a-181137c856a6', filename='cover-696be6317bfc43559b6101653d5afdca.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/c8e2aca5-2372-48e0-ae9a-181137c856a6/content')), created_by_user=UserSchema(id='e3ccabd4-f4c6-4080-bf4b-641cbde0405c', email='e2e-d07ca7b5b5a6403c9c7d8fc7a6adcd6d@example.com', last_name='Гаврилов', first_name='Кирилл', middle_name='Артурович')))
+19:31:48.757 | main | 🐛 DEBUG    | UI             | Open CoursesListPage
+19:31:48.914 | main | 💡 INFO     | E2E            | Check controlled HTTP 500 prevents displaying the prepared course
+19:31:48.918 | main | 🐛 DEBUG    | UI             | Check hidden [courses-list-loading]
+19:31:48.950 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-error-alert]
+19:31:48.955 | main | 🐛 DEBUG    | UI             | Check text [courses-list-error-alert]
+19:31:48.963 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-retry-button]
+19:31:48.971 | main | 🐛 DEBUG    | UI             | Check enabled [courses-list-retry-button]
+19:31:48.976 | main | 🐛 DEBUG    | UI             | Check hidden [courses-list-results]
+19:31:48.986 | main | 🐛 DEBUG    | UI             | Click [courses-list-retry-button]
+19:31:49.039 | main | 💡 INFO     | E2E            | Check real course-list response restores course b316f044-8f3b-4a8c-900a-f43adea1abcc
+19:31:49.039 | main | 🐛 DEBUG    | UI             | Check hidden [courses-list-loading]
+19:31:49.059 | main | 🐛 DEBUG    | UI             | Check hidden [courses-list-error-alert]
+19:31:49.067 | main | 🐛 DEBUG    | UI             | Check hidden [courses-list-retry-button]
+19:31:49.075 | main | 💡 INFO     | E2E            | Check rendered course fields and image for b316f044-8f3b-4a8c-900a-f43adea1abcc
+19:31:49.081 | main | 🐛 DEBUG    | UI             | Check image loaded [course-preview-image]
+19:31:49.125 | main | 🐛 DEBUG    | UI             | Check visibility [course-widget-title-text]
+19:31:49.130 | main | 🐛 DEBUG    | UI             | Check text [course-widget-title-text]
+19:31:49.135 | main | 🐛 DEBUG    | UI             | Check visibility [course-max-score-info-row-view-text]
+19:31:49.139 | main | 🐛 DEBUG    | UI             | Check text [course-max-score-info-row-view-text]
+19:31:49.145 | main | 🐛 DEBUG    | UI             | Check visibility [course-min-score-info-row-view-text]
+19:31:49.149 | main | 🐛 DEBUG    | UI             | Check text [course-min-score-info-row-view-text]
+19:31:49.153 | main | 🐛 DEBUG    | UI             | Check visibility [course-estimated-time-info-row-view-text]
+19:31:49.156 | main | 🐛 DEBUG    | UI             | Check text [course-estimated-time-info-row-view-text]
+19:31:49.161 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/b316f044-8f3b-4a8c-900a-f43adea1abcc
+19:31:49.170 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/courses/b316f044-8f3b-4a8c-900a-f43adea1abcc
+19:31:49.172 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/c8e2aca5-2372-48e0-ae9a-181137c856a6
+19:31:49.176 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/c8e2aca5-2372-48e0-ae9a-181137c856a6
+19:31:49.180 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/e3ccabd4-f4c6-4080-bf4b-641cbde0405c
+19:31:49.186 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/e3ccabd4-f4c6-4080-bf4b-641cbde0405c

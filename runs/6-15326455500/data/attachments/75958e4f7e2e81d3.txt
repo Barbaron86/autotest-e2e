@@ -1,0 +1,75 @@
+19:31:59.044 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+19:31:59.319 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+19:31:59.337 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+19:31:59.614 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+19:31:59.615 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='625fcb76-9a2e-46c3-aa36-780b2db6b7aa', email='e2e-12dc970ac18d4f039c076405efdc97d5@example.com', last_name='Зиновьева', first_name='Казимир', middle_name='Гавриилович'))
+19:31:59.898 | main | 💡 INFO     | AUTH           | Check non-empty access and refresh cookies in the browser context
+19:31:59.900 | main | 🐛 DEBUG    | UI             | Open ProfilePage
+19:31:59.997 | main | 🐛 DEBUG    | MODELS         | Expected displayed profile | UserSchema(id='625fcb76-9a2e-46c3-aa36-780b2db6b7aa', email='e2e-12dc970ac18d4f039c076405efdc97d5@example.com', last_name='Зиновьева', first_name='Казимир', middle_name='Гавриилович')
+19:31:59.997 | main | 🐛 DEBUG    | UI             | Check hidden [profile-load-error-alert]
+19:32:00.046 | main | 🐛 DEBUG    | UI             | Check hidden [profile-retry-button]
+19:32:00.068 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-first-name-input]
+19:32:00.100 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-last-name-input]
+19:32:00.107 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-middle-name-input]
+19:32:00.114 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-email-input]
+19:32:00.120 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-app-title-text]
+19:32:00.126 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-app-title-text]
+19:32:00.131 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-welcome-title-text]
+19:32:00.135 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-welcome-title-text]
+19:32:00.139 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-profile-button]
+19:32:00.143 | main | 🐛 DEBUG    | UI             | Fill input [profile-form-first-name-input]
+19:32:00.163 | main | 🐛 DEBUG    | UI             | Click [profile-save-button]
+19:32:00.228 | main | 🐛 DEBUG    | MODELS         | Expected retained profile draft | UserSchema(id='625fcb76-9a2e-46c3-aa36-780b2db6b7aa', email='e2e-12dc970ac18d4f039c076405efdc97d5@example.com', last_name='Зиновьева', first_name='Казимир Элеонора', middle_name='Гавриилович')
+19:32:00.228 | main | 🐛 DEBUG    | UI             | Check text [profile-save-error-alert]
+19:32:00.236 | main | 🐛 DEBUG    | UI             | Check hidden [profile-saved-alert]
+19:32:00.241 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-first-name-input]
+19:32:00.247 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-last-name-input]
+19:32:00.255 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-middle-name-input]
+19:32:00.261 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-email-input]
+19:32:00.266 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-app-title-text]
+19:32:00.270 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-app-title-text]
+19:32:00.274 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-welcome-title-text]
+19:32:00.279 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-welcome-title-text]
+19:32:00.286 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-profile-button]
+19:32:00.290 | main | 🐛 DEBUG    | UI             | Check hidden [profile-saving-status]
+19:32:00.295 | main | 🐛 DEBUG    | UI             | Check enabled [profile-save-button]
+19:32:00.302 | main | 💡 INFO     | HTTP           | → GET /api/v1/users/me
+19:32:00.305 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/users/me
+19:32:00.306 | main | 🐛 DEBUG    | MODELS         | Actual user | UserSchema(id='625fcb76-9a2e-46c3-aa36-780b2db6b7aa', email='e2e-12dc970ac18d4f039c076405efdc97d5@example.com', last_name='Зиновьева', first_name='Казимир', middle_name='Гавриилович')
+19:32:00.306 | main | 🐛 DEBUG    | MODELS         | Expected user | UserSchema(id='625fcb76-9a2e-46c3-aa36-780b2db6b7aa', email='e2e-12dc970ac18d4f039c076405efdc97d5@example.com', last_name='Зиновьева', first_name='Казимир', middle_name='Гавриилович')
+19:32:00.307 | main | 🐛 DEBUG    | UI             | Click [profile-save-button]
+19:32:00.410 | main | 🐛 DEBUG    | MODELS         | Actual user | UserSchema(id='625fcb76-9a2e-46c3-aa36-780b2db6b7aa', email='e2e-12dc970ac18d4f039c076405efdc97d5@example.com', last_name='Зиновьева', first_name='Казимир Элеонора', middle_name='Гавриилович')
+19:32:00.410 | main | 🐛 DEBUG    | MODELS         | Expected user | UserSchema(id='625fcb76-9a2e-46c3-aa36-780b2db6b7aa', email='e2e-12dc970ac18d4f039c076405efdc97d5@example.com', last_name='Зиновьева', first_name='Казимир Элеонора', middle_name='Гавриилович')
+19:32:00.411 | main | 🐛 DEBUG    | UI             | Check text [profile-saved-alert]
+19:32:00.423 | main | 🐛 DEBUG    | UI             | Check hidden [profile-save-error-alert]
+19:32:00.431 | main | 🐛 DEBUG    | MODELS         | Expected displayed profile | UserSchema(id='625fcb76-9a2e-46c3-aa36-780b2db6b7aa', email='e2e-12dc970ac18d4f039c076405efdc97d5@example.com', last_name='Зиновьева', first_name='Казимир Элеонора', middle_name='Гавриилович')
+19:32:00.431 | main | 🐛 DEBUG    | UI             | Check hidden [profile-load-error-alert]
+19:32:00.438 | main | 🐛 DEBUG    | UI             | Check hidden [profile-retry-button]
+19:32:00.443 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-first-name-input]
+19:32:00.448 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-last-name-input]
+19:32:00.453 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-middle-name-input]
+19:32:00.457 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-email-input]
+19:32:00.464 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-app-title-text]
+19:32:00.468 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-app-title-text]
+19:32:00.472 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-welcome-title-text]
+19:32:00.477 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-welcome-title-text]
+19:32:00.482 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-profile-button]
+19:32:00.487 | main | 💡 INFO     | HTTP           | → GET /api/v1/users/me
+19:32:00.490 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/users/me
+19:32:00.491 | main | 🐛 DEBUG    | MODELS         | Actual user | UserSchema(id='625fcb76-9a2e-46c3-aa36-780b2db6b7aa', email='e2e-12dc970ac18d4f039c076405efdc97d5@example.com', last_name='Зиновьева', first_name='Казимир Элеонора', middle_name='Гавриилович')
+19:32:00.491 | main | 🐛 DEBUG    | MODELS         | Expected user | UserSchema(id='625fcb76-9a2e-46c3-aa36-780b2db6b7aa', email='e2e-12dc970ac18d4f039c076405efdc97d5@example.com', last_name='Зиновьева', first_name='Казимир Элеонора', middle_name='Гавриилович')
+19:32:00.492 | main | 🐛 DEBUG    | UI             | Reload ProfilePage
+19:32:00.541 | main | 🐛 DEBUG    | MODELS         | Expected displayed profile | UserSchema(id='625fcb76-9a2e-46c3-aa36-780b2db6b7aa', email='e2e-12dc970ac18d4f039c076405efdc97d5@example.com', last_name='Зиновьева', first_name='Казимир Элеонора', middle_name='Гавриилович')
+19:32:00.541 | main | 🐛 DEBUG    | UI             | Check hidden [profile-load-error-alert]
+19:32:00.578 | main | 🐛 DEBUG    | UI             | Check hidden [profile-retry-button]
+19:32:00.598 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-first-name-input]
+19:32:00.606 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-last-name-input]
+19:32:00.614 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-middle-name-input]
+19:32:00.620 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-email-input]
+19:32:00.626 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-app-title-text]
+19:32:00.631 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-app-title-text]
+19:32:00.636 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-welcome-title-text]
+19:32:00.640 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-welcome-title-text]
+19:32:00.644 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-profile-button]
+19:32:00.651 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/625fcb76-9a2e-46c3-aa36-780b2db6b7aa
+19:32:00.658 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/625fcb76-9a2e-46c3-aa36-780b2db6b7aa

@@ -1,0 +1,54 @@
+19:31:43.921 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+19:31:44.197 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+19:31:44.215 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+19:31:44.489 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+19:31:44.490 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='adf49594-a57a-48fc-8461-fd0735cee30a', email='e2e-134a980b58a0452d8ca49c6bf6e2d649@example.com', last_name='Сергеева', first_name='Анастасия', middle_name='Ааронович'))
+19:31:44.769 | main | 💡 INFO     | AUTH           | Check non-empty access and refresh cookies in the browser context
+19:31:44.772 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-bab7035347fa4b07962a0cf579623ed6.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+19:31:44.775 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+19:31:44.782 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+19:31:44.782 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-bab7035347fa4b07962a0cf579623ed6.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+19:31:44.783 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='3743fd8a-899c-4e42-ad12-767c1b4e3a0c', filename='cover-bab7035347fa4b07962a0cf579623ed6.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/3743fd8a-899c-4e42-ad12-767c1b4e3a0c/content')))
+19:31:44.783 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Труп виднеться госпожа бетонный.', max_score=51, min_score=0, description='Каюта совещание выражаться помолчать. Издали основание жидкий эпоха. Очко соответствие пятеро миг.', estimated_time='4 weeks', preview_file_id='3743fd8a-899c-4e42-ad12-767c1b4e3a0c', created_by_user_id='adf49594-a57a-48fc-8461-fd0735cee30a')
+19:31:44.784 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+19:31:44.792 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+19:31:44.792 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Труп виднеться госпожа бетонный.', max_score=51, min_score=0, description='Каюта совещание выражаться помолчать. Издали основание жидкий эпоха. Очко соответствие пятеро миг.', estimated_time='4 weeks', preview_file_id='3743fd8a-899c-4e42-ad12-767c1b4e3a0c', created_by_user_id='adf49594-a57a-48fc-8461-fd0735cee30a')
+19:31:44.793 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='75e40e05-c4b4-4d08-9675-e9067d521d98', title='Труп виднеться госпожа бетонный.', max_score=51, min_score=0, description='Каюта совещание выражаться помолчать. Издали основание жидкий эпоха. Очко соответствие пятеро миг.', estimated_time='4 weeks', preview_file=FileSchema(id='3743fd8a-899c-4e42-ad12-767c1b4e3a0c', filename='cover-bab7035347fa4b07962a0cf579623ed6.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/3743fd8a-899c-4e42-ad12-767c1b4e3a0c/content')), created_by_user=UserSchema(id='adf49594-a57a-48fc-8461-fd0735cee30a', email='e2e-134a980b58a0452d8ca49c6bf6e2d649@example.com', last_name='Сергеева', first_name='Анастасия', middle_name='Ааронович')))
+19:31:44.794 | main | 🐛 DEBUG    | MODELS         | Create exercise request | CreateExerciseRequestSchema(title='Лапа второй плод товар.', description='Запустить висеть триста горький функция ленинград невыносимый.', course_id='75e40e05-c4b4-4d08-9675-e9067d521d98', max_score=78, min_score=34, order_index=0, estimated_time='7 weeks')
+19:31:44.795 | main | 💡 INFO     | HTTP           | → POST /api/v1/exercises
+19:31:44.801 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/exercises
+19:31:44.802 | main | 🐛 DEBUG    | MODELS         | Create exercise response | CreateExerciseResponseSchema(exercise=ExerciseSchema(id='40e8395a-7c8b-4a2c-ab85-4ffa719b6a14', title='Лапа второй плод товар.', description='Запустить висеть триста горький функция ленинград невыносимый.', course_id='75e40e05-c4b4-4d08-9675-e9067d521d98', max_score=78, min_score=34, order_index=0, estimated_time='7 weeks'))
+19:31:44.802 | main | 🐛 DEBUG    | MODELS         | Exercises query | GetExercisesRequestSchema(course_id='75e40e05-c4b4-4d08-9675-e9067d521d98')
+19:31:44.803 | main | 💡 INFO     | HTTP           | → GET /api/v1/exercises
+19:31:44.809 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/exercises
+19:31:44.809 | main | 🐛 DEBUG    | MODELS         | Get exercises response | GetExercisesResponseSchema(exercises=[ExerciseSchema(id='40e8395a-7c8b-4a2c-ab85-4ffa719b6a14', title='Лапа второй плод товар.', description='Запустить висеть триста горький функция ленинград невыносимый.', course_id='75e40e05-c4b4-4d08-9675-e9067d521d98', max_score=78, min_score=34, order_index=0, estimated_time='7 weeks')])
+19:31:44.809 | main | 💡 INFO     | E2E            | Check that exercise 40e8395a-7c8b-4a2c-ab85-4ffa719b6a14 belongs to course 75e40e05-c4b4-4d08-9675-e9067d521d98
+19:31:44.809 | main | 🐛 DEBUG    | UI             | Open CoursesListPage
+19:31:44.908 | main | 💡 INFO     | E2E            | Check rendered course fields and image for 75e40e05-c4b4-4d08-9675-e9067d521d98
+19:31:45.018 | main | 🐛 DEBUG    | UI             | Check image loaded [course-preview-image]
+19:31:45.061 | main | 🐛 DEBUG    | UI             | Check visibility [course-widget-title-text]
+19:31:45.066 | main | 🐛 DEBUG    | UI             | Check text [course-widget-title-text]
+19:31:45.072 | main | 🐛 DEBUG    | UI             | Check visibility [course-max-score-info-row-view-text]
+19:31:45.076 | main | 🐛 DEBUG    | UI             | Check text [course-max-score-info-row-view-text]
+19:31:45.081 | main | 🐛 DEBUG    | UI             | Check visibility [course-min-score-info-row-view-text]
+19:31:45.086 | main | 🐛 DEBUG    | UI             | Check text [course-min-score-info-row-view-text]
+19:31:45.090 | main | 🐛 DEBUG    | UI             | Check visibility [course-estimated-time-info-row-view-text]
+19:31:45.094 | main | 🐛 DEBUG    | UI             | Check text [course-estimated-time-info-row-view-text]
+19:31:45.099 | main | 🐛 DEBUG    | UI             | Click [course-view-menu-button]
+19:31:45.176 | main | 🐛 DEBUG    | UI             | Click [course-view-delete-menu-item]
+19:31:45.442 | main | 💡 INFO     | E2E            | Check the delete confirmation dialog is visible
+19:31:45.450 | main | 🐛 DEBUG    | UI             | Click [modal-confirm-button]
+19:31:45.507 | main | 💡 INFO     | E2E            | Check the delete response and disappearance of course 75e40e05-c4b4-4d08-9675-e9067d521d98
+19:31:45.527 | main | 💡 INFO     | HTTP           | → GET /api/v1/courses/75e40e05-c4b4-4d08-9675-e9067d521d98
+19:31:45.533 | main | 💡 INFO     | HTTP           | ← 404 Not Found GET /api/v1/courses/75e40e05-c4b4-4d08-9675-e9067d521d98
+19:31:45.534 | main | 💡 INFO     | HTTP           | → GET /api/v1/files/3743fd8a-899c-4e42-ad12-767c1b4e3a0c/content
+19:31:45.539 | main | 💡 INFO     | HTTP           | ← 404 Not Found GET /api/v1/files/3743fd8a-899c-4e42-ad12-767c1b4e3a0c/content
+19:31:45.540 | main | 💡 INFO     | HTTP           | → GET /api/v1/exercises/40e8395a-7c8b-4a2c-ab85-4ffa719b6a14
+19:31:45.545 | main | 💡 INFO     | HTTP           | ← 404 Not Found GET /api/v1/exercises/40e8395a-7c8b-4a2c-ab85-4ffa719b6a14
+19:31:45.545 | main | 💡 INFO     | E2E            | Check independent GET responses for the deleted course, its cover and exercise
+19:31:45.547 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/75e40e05-c4b4-4d08-9675-e9067d521d98
+19:31:45.551 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/courses/75e40e05-c4b4-4d08-9675-e9067d521d98
+19:31:45.553 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/3743fd8a-899c-4e42-ad12-767c1b4e3a0c
+19:31:45.557 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/3743fd8a-899c-4e42-ad12-767c1b4e3a0c
+19:31:45.560 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/adf49594-a57a-48fc-8461-fd0735cee30a
+19:31:45.567 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/adf49594-a57a-48fc-8461-fd0735cee30a

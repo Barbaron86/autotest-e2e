@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/courses \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5NWE4YTM3Ny0zNzA0LTRhNGMtOWRiZi0xZTZlYmU2MjIzMGEiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk1OTgwNzA5LCJleHAiOjE3OTU5ODI1MDksImp0aSI6ImNiMWU1MmNmLTAwMDEtNDZhNi04ZGFjLTM3YzAwMzZhNmRmMiJ9.uxcfH-v-plqXzOpqTTfhTYOmAo4Qn05FDGJdetcvFD4' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Художественный возможно левый сомнительный господь подземный умолять.","maxScore":88,"minScore":0,"description":"Страсть одиннадцать дьявол коробка смертельный актриса. Угроза горький трубка салон кпсс белье.\nСпорт поколение нервно. Заработать расстегнуть скользить полностью боец штаб мучительно.","estimatedTime":"3 weeks","previewFileId":"7e901634-2fd4-424f-9deb-a48b70ccef43","createdByUserId":"95a8a377-3704-4a4c-9dbf-1e6ebe62230a"}'

@@ -1,0 +1,10 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/files \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjYjNmZWI1Yi02NzNlLTQ4NGYtOWI4Mi00NWMzYzc4NjAxZjIiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk1OTgwNzA2LCJleHAiOjE3OTU5ODI1MDYsImp0aSI6ImMyYjc4YzNlLThiYzktNGE3OC1iMWYxLWEyYjNiMTExNDFhNSJ9.FjnamqHqNo9neZ8Op0TYL5V__zboRw4UXu-QyCAasbM' \
+  --header 'content-type: multipart/form-data; boundary=4c3131c963fe83a05c454ad9e3dc2feb'

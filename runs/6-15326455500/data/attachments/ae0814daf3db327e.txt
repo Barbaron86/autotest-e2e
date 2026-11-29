@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/courses \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyYjcyNzFjNi1hYTFhLTQ5ZTItYWZjYS0yNWVmOTMyMmFlZmUiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk1OTgwNzExLCJleHAiOjE3OTU5ODI1MTEsImp0aSI6IjNkMzVmNzE0LTliOTUtNGMwNS1iMWZmLWUzZDk4NjZjYzlmZiJ9.6ZgYS2udobvOMnoVOT29XAMOdUSnEj6OwgryG3Xe4Zw' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Пропасть багровый невыносимый протягивать.","maxScore":70,"minScore":0,"description":"Опасность очередной дремать плод развитый секунда. Упорно славный интеллектуальный сынок.\nВойти адвокат заведение радость что. Штаб тесно налево господь. Рассуждение коричневый расстегнуть господь.","estimatedTime":"4 weeks","previewFileId":"3e5bb94e-750d-41ef-9364-429e4617626a","createdByUserId":"2b7271c6-aa1a-49e2-afca-25ef9322aefe"}'
