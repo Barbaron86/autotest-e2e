@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from http import HTTPStatus
 
 import allure
 import pytest
@@ -13,6 +13,7 @@ from tools.assertions.authentication_ui import (
 )
 from tools.error_messages import MockErrorMessage
 from tools.routes import APIRoutes, AppRoute
+from tools.routing import ApiMock
 
 pytestmark = pytest.mark.e2e
 
@@ -29,7 +30,7 @@ class TestLoginRecovery:
         login_page: LoginPage,
         authentication_courses_page: CoursesListPage,
         function_user: UserFixture,
-        fail_next_api_request: Callable[[str, str, str], None],
+        api_mock: ApiMock,
     ) -> None:
         """Повторяет UI-вход после подменённого HTTP 500 и проверяет аккаунт реального сервера."""
         user_request = function_user.request
@@ -37,7 +38,13 @@ class TestLoginRecovery:
         login_page.visit(AppRoute.LOGIN)
         login_page.login_form.fill(email=str(user_request.email), password=user_request.password)
 
-        fail_next_api_request("POST", f"{APIRoutes.AUTHENTICATION}/login", MockErrorMessage.SERVER_ERROR)
+        api_mock.fulfill(
+            method="POST",
+            target=f"{APIRoutes.AUTHENTICATION}/login",
+            status=HTTPStatus.INTERNAL_SERVER_ERROR,
+            body={"detail": MockErrorMessage.SERVER_ERROR},
+            times=1,
+        )
         failed_login_response = login_page.submit_login_request()
         assert_login_server_error(
             login_page, failed_login_response, str(user_request.email), MockErrorMessage.SERVER_ERROR
