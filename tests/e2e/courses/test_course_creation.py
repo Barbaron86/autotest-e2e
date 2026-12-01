@@ -50,16 +50,17 @@ def test_create_course_with_cover_through_ui(
     )
     create_course_page.image_upload_widget.upload_preview_image(cover_image)
 
-    result = save_course_with_cover()
-    course_id = result.created.course.id
-    file_id = result.uploaded.file.id
+    course_creation = save_course_with_cover()
+    create_course_response_data = course_creation.created
+    course_id = create_course_response_data.course.id
+    file_id = course_creation.uploaded.file.id
     expected = course_data.create_request(
         preview_file_id=file_id,
         created_by_user_id=function_user.response.user.id,
     )
 
-    assert_course_creation_request(result.request_body, expected)
-    assert_create_course_response(request=expected, response=result.created)
+    assert_course_creation_request(course_creation.request_body, expected)
+    assert_create_course_response(request=expected, response=create_course_response_data)
     assert_created_course_persisted(courses_client.get_course_api(course_id), course_id, expected)
     assert_created_cover_content(files_client.get_file_content_api(file_id), cover_image.read_bytes())
 

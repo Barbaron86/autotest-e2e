@@ -37,20 +37,24 @@ class TestCourseDeletion:
     ) -> None:
         """Проверяет исчезновение курса, его обложки и упражнения после удаления в UI."""
         course = function_course.response.course
-        exercise = exercises_client.create_exercise(generate_exercise_request(course.id)).exercise
-        assert_course_has_exercise(
-            exercises_client.get_exercises(GetExercisesRequestSchema(course_id=course.id)), course.id, exercise.id
-        )
+        create_exercise_request = generate_exercise_request(course.id)
+        create_exercise_response_data = exercises_client.create_exercise(create_exercise_request)
+        exercise = create_exercise_response_data.exercise
+        get_exercises_response_data = exercises_client.get_exercises(GetExercisesRequestSchema(course_id=course.id))
+        assert_course_has_exercise(get_exercises_response_data, course.id, exercise.id)
         courses_list_page.visit(AppRoute.COURSES)
         assert_course_card_visible(courses_list_page, course.id, function_course.request)
 
         courses_list_page.course(course.id).menu.click_delete()
         assert_delete_dialog_open(courses_list_page.delete_dialog)
-        delete_response = courses_list_page.confirm_course_deletion(course.id)
+        delete_course_response = courses_list_page.confirm_course_deletion(course.id)
 
-        assert_course_card_removed(courses_list_page, course.id, delete_response)
+        assert_course_card_removed(courses_list_page, course.id, delete_course_response)
+        get_course_response = courses_client.get_course_api(course.id)
+        get_cover_response = files_client.get_file_content_api(course.preview_file.id)
+        get_exercise_response = exercises_client.get_exercise_api(exercise.id)
         assert_course_cascade_deleted(
-            course=courses_client.get_course_api(course.id),
-            cover=files_client.get_file_content_api(course.preview_file.id),
-            exercise=exercises_client.get_exercise_api(exercise.id),
+            course=get_course_response,
+            cover=get_cover_response,
+            exercise=get_exercise_response,
         )

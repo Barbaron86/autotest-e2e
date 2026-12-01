@@ -65,11 +65,11 @@ def test_exercise_is_saved_separately_from_course_details(
     assert_exercise_save_status(draft, "Draft")
     assert_exercise_list_empty(exercises_client, course.id)
 
-    create_response = create_course_page.save_new_exercise(draft_index=0)
-    saved = assert_browser_exercise_saved(create_response, initial_exercise)
-    assert_persisted_exercise(exercises_client, saved.id, initial_exercise)
+    create_exercise_response = create_course_page.save_new_exercise(draft_index=0)
+    saved_exercise = assert_browser_exercise_saved(create_exercise_response, initial_exercise)
+    assert_persisted_exercise(exercises_client, saved_exercise.id, initial_exercise)
 
-    exercise = create_course_page.exercises.saved(saved.id)
+    exercise = create_course_page.exercises.saved(saved_exercise.id)
     assert_exercise_save_status(exercise, "Saved")
     exercise.fill_create_exercise_form(
         title=updated_exercise.title,
@@ -80,14 +80,14 @@ def test_exercise_is_saved_separately_from_course_details(
     )
     assert_exercise_save_status(exercise, "Unsaved changes")
     create_course_page.form.title_input.fill(updated_course_title)
-    course_response = create_course_page.save_course_details(course.id)
-    assert_course_title_persisted(course_response, courses_client, course, updated_course_title)
-    assert_persisted_exercise(exercises_client, saved.id, initial_exercise)
+    update_course_response = create_course_page.save_course_details(course.id)
+    assert_course_title_persisted(update_course_response, courses_client, course, updated_course_title)
+    assert_persisted_exercise(exercises_client, saved_exercise.id, initial_exercise)
     assert_exercise_save_status(exercise, "Unsaved changes")
 
-    update_response = create_course_page.save_existing_exercise(saved.id)
-    assert_browser_exercise_saved(update_response, updated_exercise, exercise_id=saved.id)
-    assert_persisted_exercise(exercises_client, saved.id, updated_exercise)
+    update_exercise_response = create_course_page.save_existing_exercise(saved_exercise.id)
+    assert_browser_exercise_saved(update_exercise_response, updated_exercise, exercise_id=saved_exercise.id)
+    assert_persisted_exercise(exercises_client, saved_exercise.id, updated_exercise)
 
     create_course_page.reload()
-    assert_reloaded_exercise_editor(create_course_page, updated_course_title, saved.id, updated_exercise)
+    assert_reloaded_exercise_editor(create_course_page, updated_course_title, saved_exercise.id, updated_exercise)
