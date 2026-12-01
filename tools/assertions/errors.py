@@ -52,22 +52,31 @@ def _values_match(actual: Any, expected: Any) -> bool:
     if type(expected) in (int, float, bool):
         return type(actual) is type(expected) and actual == expected
     if isinstance(expected, dict):
-        return (
-            isinstance(actual, dict)
-            and actual.keys() == expected.keys()
-            and all((_values_match(actual[key], value) for key, value in expected.items()))
-        )
+        if not isinstance(actual, dict):
+            return False
+
+        if actual.keys() != expected.keys():
+            return False
+
+        for key, value in expected.items():
+            if not _values_match(actual[key], value):
+                return False
+
+        return True
+
     if isinstance(expected, list):
-        return (
-            isinstance(actual, list)
-            and len(actual) == len(expected)
-            and all(
-                (
-                    _values_match(actual_value, expected_value)
-                    for actual_value, expected_value in zip(actual, expected, strict=True)
-                )
-            )
-        )
+        if not isinstance(actual, list):
+            return False
+
+        if len(actual) != len(expected):
+            return False
+
+        for actual_value, expected_value in zip(actual, expected, strict=True):
+            if not _values_match(actual_value, expected_value):
+                return False
+
+        return True
+
     return bool(actual == expected)
 
 
@@ -84,8 +93,8 @@ def assert_validation_error_response(
         AssertionError: Если количество, порядок или проверяемые признаки ошибок не совпадают.
     """
     assert_lens(actual.detail, expected, "details")
-    for index, detail in enumerate(expected):
-        assert_validation_error(actual=actual.detail[index], expected=detail)
+    for actual_value, expected_value in zip(actual.detail, expected):
+        assert_validation_error(actual=actual_value, expected=expected_value)
 
 
 def assert_internal_error_response(actual: InternalErrorResponseSchema, expected: InternalErrorResponseSchema) -> None:

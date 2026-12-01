@@ -120,18 +120,25 @@ def assert_update_course_response(
     """
     log_model("Expected course update", request)
     log_model("Actual update course response", response)
+    updated_course = response.course
     changes = request.model_dump(mode="json", exclude_unset=True, by_alias=False)
     for name, expected in changes.items():
-        actual = response.course.preview_file.id if name == "preview_file_id" else getattr(response.course, name)
+        if name == "preview_file_id":
+            actual = updated_course.preview_file.id
+        else:
+            actual = getattr(updated_course, name)
         assert_equal(actual, expected, name=name)
-    if original_course is not None:
-        assert_equal(response.course.id, original_course.id, name="id")
-        assert_user(actual=response.course.created_by_user, expected=original_course.created_by_user)
-        if "preview_file_id" not in changes:
-            assert_file(actual=response.course.preview_file, expected=original_course.preview_file)
-        for name in ("title", "description", "max_score", "min_score", "estimated_time"):
-            if name not in changes:
-                assert_equal(getattr(response.course, name), getattr(original_course, name), name=name)
+
+    if original_course is None:
+        return
+
+    assert_equal(updated_course.id, original_course.id, name="id")
+    assert_user(actual=updated_course.created_by_user, expected=original_course.created_by_user)
+    if "preview_file_id" not in changes:
+        assert_file(actual=updated_course.preview_file, expected=original_course.preview_file)
+    for name in ("title", "description", "max_score", "min_score", "estimated_time"):
+        if name not in changes:
+            assert_equal(getattr(updated_course, name), getattr(original_course, name), name=name)
 
 
 @allure.step("Check course")
