@@ -1,0 +1,34 @@
+21:01:16.297 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+21:01:16.538 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+21:01:16.552 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+21:01:16.794 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+21:01:16.795 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='9328e326-4b5b-42f6-8ba2-9132366e034f', email='e2e-22bba754fcba41be8030d2a966980a9b@example.com', last_name='Голубева', first_name='Эмиль', middle_name='Трофимович'))
+21:01:17.039 | main | 💡 INFO     | AUTH           | Check non-empty access and refresh cookies in the browser context
+21:01:17.041 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-5ea55a34fc244fa3bbbfa06702ccd32f.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+21:01:17.042 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+21:01:17.048 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+21:01:17.049 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-5ea55a34fc244fa3bbbfa06702ccd32f.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+21:01:17.049 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='dccfa27d-6721-49c0-aa67-2ce102a7a1ee', filename='cover-5ea55a34fc244fa3bbbfa06702ccd32f.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/dccfa27d-6721-49c0-aa67-2ce102a7a1ee/content')))
+21:01:17.050 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Единый остановить означать выразить командир инвалид.', max_score=74, min_score=0, description='Совет счастье уточнить другой избегать помимо передо. Цепочка оборот сохранять дошлый. Остановить триста палка.', estimated_time='10 weeks', preview_file_id='dccfa27d-6721-49c0-aa67-2ce102a7a1ee', created_by_user_id='9328e326-4b5b-42f6-8ba2-9132366e034f')
+21:01:17.050 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+21:01:17.057 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+21:01:17.058 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Единый остановить означать выразить командир инвалид.', max_score=74, min_score=0, description='Совет счастье уточнить другой избегать помимо передо. Цепочка оборот сохранять дошлый. Остановить триста палка.', estimated_time='10 weeks', preview_file_id='dccfa27d-6721-49c0-aa67-2ce102a7a1ee', created_by_user_id='9328e326-4b5b-42f6-8ba2-9132366e034f')
+21:01:17.058 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='ea937a75-683b-49ad-8bcb-6e027ad523fa', title='Единый остановить означать выразить командир инвалид.', max_score=74, min_score=0, description='Совет счастье уточнить другой избегать помимо передо. Цепочка оборот сохранять дошлый. Остановить триста палка.', estimated_time='10 weeks', preview_file=FileSchema(id='dccfa27d-6721-49c0-aa67-2ce102a7a1ee', filename='cover-5ea55a34fc244fa3bbbfa06702ccd32f.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/dccfa27d-6721-49c0-aa67-2ce102a7a1ee/content')), created_by_user=UserSchema(id='9328e326-4b5b-42f6-8ba2-9132366e034f', email='e2e-22bba754fcba41be8030d2a966980a9b@example.com', last_name='Голубева', first_name='Эмиль', middle_name='Трофимович')))
+21:01:17.060 | main | 🐛 DEBUG    | UI             | Open CoursesListPage
+21:01:17.226 | main | 💡 INFO     | E2E            | Check protected cover response type and bytes against the uploaded sample
+21:01:17.231 | main | 💡 INFO     | E2E            | Check rendered course fields and image for ea937a75-683b-49ad-8bcb-6e027ad523fa
+21:01:17.258 | main | 🐛 DEBUG    | UI             | Check image loaded [course-preview-image]
+21:01:17.297 | main | 🐛 DEBUG    | UI             | Check visibility [course-widget-title-text]
+21:01:17.304 | main | 🐛 DEBUG    | UI             | Check text [course-widget-title-text]
+21:01:17.311 | main | 🐛 DEBUG    | UI             | Check visibility [course-max-score-info-row-view-text]
+21:01:17.316 | main | 🐛 DEBUG    | UI             | Check text [course-max-score-info-row-view-text]
+21:01:17.320 | main | 🐛 DEBUG    | UI             | Check visibility [course-min-score-info-row-view-text]
+21:01:17.324 | main | 🐛 DEBUG    | UI             | Check text [course-min-score-info-row-view-text]
+21:01:17.330 | main | 🐛 DEBUG    | UI             | Check visibility [course-estimated-time-info-row-view-text]
+21:01:17.335 | main | 🐛 DEBUG    | UI             | Check text [course-estimated-time-info-row-view-text]
+21:01:17.341 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/ea937a75-683b-49ad-8bcb-6e027ad523fa
+21:01:17.351 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/courses/ea937a75-683b-49ad-8bcb-6e027ad523fa
+21:01:17.353 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/dccfa27d-6721-49c0-aa67-2ce102a7a1ee
+21:01:17.358 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/dccfa27d-6721-49c0-aa67-2ce102a7a1ee
+21:01:17.362 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/9328e326-4b5b-42f6-8ba2-9132366e034f
+21:01:17.370 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/9328e326-4b5b-42f6-8ba2-9132366e034f

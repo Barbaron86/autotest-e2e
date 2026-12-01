@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/courses \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyNzE0ZDEzYi00MGI2LTQ5YzQtYjY0NS1mNDk1ODNkNjllNDQiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MTU4ODcxLCJleHAiOjE3OTYxNjA2NzEsImp0aSI6ImM2OWYyZGEzLWRmYzUtNDM2ZC04M2I4LWQ5M2ZkMDhhYWJkNSJ9.OmnYi6jyMZP7e3q1toCYXzTX6hTKJJ9x9ASGcIdQCwk' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Вздрогнуть а изменение решение.","maxScore":73,"minScore":0,"description":"Результат роскошный доставать что тюрьма. Даль мимо возбуждение что миг головка промолчать. Кидать факультет выражение кузнец цель.\nБотинок совещание помимо иной ярко чем остановить.","estimatedTime":"6 weeks","previewFileId":"fb5920d7-1853-4f21-8665-08c38068c839","createdByUserId":"2714d13b-40b6-49c4-b645-f49583d69e44"}'

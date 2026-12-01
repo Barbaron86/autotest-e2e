@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/exercises \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyNzE0ZDEzYi00MGI2LTQ5YzQtYjY0NS1mNDk1ODNkNjllNDQiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MTU4ODcxLCJleHAiOjE3OTYxNjA2NzEsImp0aSI6ImM2OWYyZGEzLWRmYzUtNDM2ZC04M2I4LWQ5M2ZkMDhhYWJkNSJ9.OmnYi6jyMZP7e3q1toCYXzTX6hTKJJ9x9ASGcIdQCwk' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Висеть солнце фонарик картинка уронить означать невозможно академик.","description":"Прошептать рис миф ученый спешить тусклый угроза социалистический сустав написать покидать.","courseId":"c7364b9c-3443-4792-9111-3fe5f58c2d18","maxScore":63,"minScore":34,"orderIndex":0,"estimatedTime":"1 weeks"}'

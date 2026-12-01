@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/courses \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5MzI4ZTMyNi00YjViLTQyZjYtOGJhMi05MTMyMzY2ZTAzNGYiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MTU4ODc2LCJleHAiOjE3OTYxNjA2NzYsImp0aSI6IjVmOGYxZDNlLTgzNTktNGYxNC1hOTI1LTU4YjVjZTQxMjk2ZSJ9.YqO9UI_Qz2a7ZjfrzlpQxMsxu96X7kBtk5szdYKTI7E' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Единый остановить означать выразить командир инвалид.","maxScore":74,"minScore":0,"description":"Совет счастье уточнить другой избегать помимо передо. Цепочка оборот сохранять дошлый. Остановить триста палка.","estimatedTime":"10 weeks","previewFileId":"dccfa27d-6721-49c0-aa67-2ce102a7a1ee","createdByUserId":"9328e326-4b5b-42f6-8ba2-9132366e034f"}'

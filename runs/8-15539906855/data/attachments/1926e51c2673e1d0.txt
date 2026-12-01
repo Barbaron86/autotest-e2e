@@ -1,0 +1,64 @@
+21:01:09.629 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+21:01:09.874 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+21:01:09.887 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+21:01:10.128 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+21:01:10.129 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='b1db3a1f-5e17-4a82-990e-fd2f642b51bc', email='e2e-ee7ba0f895a34ea8a959d4c8e5cc55c4@example.com', last_name='Григорьева', first_name='Эмиль', middle_name='Олеговна'))
+21:01:10.380 | main | 💡 INFO     | AUTH           | Check non-empty access and refresh cookies in the browser context
+21:01:10.383 | main | 🐛 DEBUG    | UI             | Open CreateCoursePage
+21:01:10.464 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-title-input]
+21:01:10.581 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-title-input]
+21:01:10.588 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-estimated-time-input]
+21:01:10.612 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-estimated-time-input]
+21:01:10.619 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-description-input]
+21:01:10.641 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-description-input]
+21:01:10.646 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-max-score-input]
+21:01:10.667 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-max-score-input]
+21:01:10.674 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-min-score-input]
+21:01:10.695 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-min-score-input]
+21:01:10.700 | main | 🐛 DEBUG    | UI             | Select file [create-course-preview-image-upload-widget-input]
+21:01:10.717 | main | 🐛 DEBUG    | UI             | Check image loaded [create-course-preview-image-upload-widget-preview-image]
+21:01:10.772 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-preview-image-upload-widget-remove-button]
+21:01:10.781 | main | 🐛 DEBUG    | UI             | Save new course with cover
+21:01:10.782 | main | 🐛 DEBUG    | UI             | Click [create-course-toolbar-create-course-button]
+21:01:10.857 | main | 💡 INFO     | E2E            | Check that the cover upload can proceed to course creation
+21:01:10.879 | main | 💡 INFO     | E2E            | Check the browser responses for uploading a cover and creating a course
+21:01:10.882 | main | 💡 INFO     | E2E            | Check that the browser sent the expected course fields, owner and cover
+21:01:10.882 | main | 🐛 DEBUG    | MODELS         | Actual browser course request | CreateCourseRequestSchema(title='Вряд провинция анализ правый пространство штаб выраженный.', max_score=68, min_score=0, description='Даль находить тута услать отъезд триста потянуться смертельный. Лиловый ученый сохранять слать поставить через манера. Вряд дальний солнце эпоха крыса забирать.', estimated_time='3 weeks', preview_file_id='2092a7f4-8bd1-4d43-b40b-57ee2927c2c7', created_by_user_id='b1db3a1f-5e17-4a82-990e-fd2f642b51bc')
+21:01:10.883 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Вряд провинция анализ правый пространство штаб выраженный.', max_score=68, min_score=0, description='Даль находить тута услать отъезд триста потянуться смертельный. Лиловый ученый сохранять слать поставить через манера. Вряд дальний солнце эпоха крыса забирать.', estimated_time='3 weeks', preview_file_id='2092a7f4-8bd1-4d43-b40b-57ee2927c2c7', created_by_user_id='b1db3a1f-5e17-4a82-990e-fd2f642b51bc')
+21:01:10.883 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='4ac0feda-8f47-468f-b592-cde94953ea03', title='Вряд провинция анализ правый пространство штаб выраженный.', max_score=68, min_score=0, description='Даль находить тута услать отъезд триста потянуться смертельный. Лиловый ученый сохранять слать поставить через манера. Вряд дальний солнце эпоха крыса забирать.', estimated_time='3 weeks', preview_file=FileSchema(id='2092a7f4-8bd1-4d43-b40b-57ee2927c2c7', filename='cover.png', directory='previews', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/2092a7f4-8bd1-4d43-b40b-57ee2927c2c7/content')), created_by_user=UserSchema(id='b1db3a1f-5e17-4a82-990e-fd2f642b51bc', email='e2e-ee7ba0f895a34ea8a959d4c8e5cc55c4@example.com', last_name='Григорьева', first_name='Эмиль', middle_name='Олеговна')))
+21:01:10.885 | main | 💡 INFO     | HTTP           | → GET /api/v1/courses/4ac0feda-8f47-468f-b592-cde94953ea03
+21:01:10.890 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/courses/4ac0feda-8f47-468f-b592-cde94953ea03
+21:01:10.890 | main | 💡 INFO     | E2E            | Check persisted course 4ac0feda-8f47-468f-b592-cde94953ea03 and its owner
+21:01:10.891 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Вряд провинция анализ правый пространство штаб выраженный.', max_score=68, min_score=0, description='Даль находить тута услать отъезд триста потянуться смертельный. Лиловый ученый сохранять слать поставить через манера. Вряд дальний солнце эпоха крыса забирать.', estimated_time='3 weeks', preview_file_id='2092a7f4-8bd1-4d43-b40b-57ee2927c2c7', created_by_user_id='b1db3a1f-5e17-4a82-990e-fd2f642b51bc')
+21:01:10.891 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='4ac0feda-8f47-468f-b592-cde94953ea03', title='Вряд провинция анализ правый пространство штаб выраженный.', max_score=68, min_score=0, description='Даль находить тута услать отъезд триста потянуться смертельный. Лиловый ученый сохранять слать поставить через манера. Вряд дальний солнце эпоха крыса забирать.', estimated_time='3 weeks', preview_file=FileSchema(id='2092a7f4-8bd1-4d43-b40b-57ee2927c2c7', filename='cover.png', directory='previews', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/2092a7f4-8bd1-4d43-b40b-57ee2927c2c7/content')), created_by_user=UserSchema(id='b1db3a1f-5e17-4a82-990e-fd2f642b51bc', email='e2e-ee7ba0f895a34ea8a959d4c8e5cc55c4@example.com', last_name='Григорьева', first_name='Эмиль', middle_name='Олеговна')))
+21:01:10.892 | main | 💡 INFO     | HTTP           | → GET /api/v1/files/2092a7f4-8bd1-4d43-b40b-57ee2927c2c7/content
+21:01:10.899 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/files/2092a7f4-8bd1-4d43-b40b-57ee2927c2c7/content
+21:01:10.900 | main | 💡 INFO     | E2E            | Check stored cover content type and bytes
+21:01:10.900 | main | 💡 INFO     | E2E            | Check that the editor opens for course 4ac0feda-8f47-468f-b592-cde94953ea03
+21:01:10.900 | main | 🐛 DEBUG    | UI             | Check URL for CreateCoursePage
+21:01:10.931 | main | 🐛 DEBUG    | UI             | Reload CreateCoursePage
+21:01:10.980 | main | 💡 INFO     | E2E            | Check form fields and loaded cover after reloading course 4ac0feda-8f47-468f-b592-cde94953ea03
+21:01:10.981 | main | 💡 INFO     | E2E            | Check that the editor opens for course 4ac0feda-8f47-468f-b592-cde94953ea03
+21:01:10.981 | main | 🐛 DEBUG    | UI             | Check URL for CreateCoursePage
+21:01:11.019 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-title-input]
+21:01:11.062 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-title-input]
+21:01:11.087 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-estimated-time-input]
+21:01:11.096 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-estimated-time-input]
+21:01:11.101 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-description-input]
+21:01:11.107 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-description-input]
+21:01:11.112 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-max-score-input]
+21:01:11.117 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-max-score-input]
+21:01:11.120 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-min-score-input]
+21:01:11.124 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-min-score-input]
+21:01:11.127 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-preview-image-upload-widget-info-icon]
+21:01:11.130 | main | 🐛 DEBUG    | UI             | Check text [create-course-preview-image-upload-widget-info-title-text]
+21:01:11.133 | main | 🐛 DEBUG    | UI             | Check text [create-course-preview-image-upload-widget-info-description-text]
+21:01:11.137 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-preview-image-upload-widget-upload-button]
+21:01:11.140 | main | 🐛 DEBUG    | UI             | Check image loaded [create-course-preview-image-upload-widget-preview-image]
+21:01:11.167 | main | 🐛 DEBUG    | UI             | Check hidden [create-course-preview-image-upload-widget-remove-button]
+21:01:11.172 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/4ac0feda-8f47-468f-b592-cde94953ea03
+21:01:11.181 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/courses/4ac0feda-8f47-468f-b592-cde94953ea03
+21:01:11.182 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/2092a7f4-8bd1-4d43-b40b-57ee2927c2c7
+21:01:11.186 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/2092a7f4-8bd1-4d43-b40b-57ee2927c2c7
+21:01:11.189 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/b1db3a1f-5e17-4a82-990e-fd2f642b51bc
+21:01:11.194 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/b1db3a1f-5e17-4a82-990e-fd2f642b51bc

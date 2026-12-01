@@ -1,0 +1,46 @@
+21:01:14.966 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+21:01:15.207 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+21:01:15.221 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+21:01:15.461 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+21:01:15.462 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='a011a6d0-7f61-40ec-a9bc-ec0b4cf3d030', email='e2e-76fb91cbcc654f1ca3df2b61269dbde0@example.com', last_name='Сорокин', first_name='Любосмысл', middle_name='Андреевна'))
+21:01:15.707 | main | 💡 INFO     | AUTH           | Check non-empty access and refresh cookies in the browser context
+21:01:15.709 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-5af649f7f7fe41e4bc7952ee8b3375a4.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+21:01:15.710 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+21:01:15.716 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+21:01:15.716 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-5af649f7f7fe41e4bc7952ee8b3375a4.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+21:01:15.716 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='7238b97e-aa94-42f3-a09b-455a9b4aa285', filename='cover-5af649f7f7fe41e4bc7952ee8b3375a4.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/7238b97e-aa94-42f3-a09b-455a9b4aa285/content')))
+21:01:15.717 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Мучительно изредка передо оборот постоянный вывести достоинство посвятить.', max_score=93, min_score=0, description='Хлеб материя самостоятельно жить интернет тусклый. Госпожа заплакать прощение правление.', estimated_time='10 weeks', preview_file_id='7238b97e-aa94-42f3-a09b-455a9b4aa285', created_by_user_id='a011a6d0-7f61-40ec-a9bc-ec0b4cf3d030')
+21:01:15.717 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+21:01:15.724 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+21:01:15.725 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Мучительно изредка передо оборот постоянный вывести достоинство посвятить.', max_score=93, min_score=0, description='Хлеб материя самостоятельно жить интернет тусклый. Госпожа заплакать прощение правление.', estimated_time='10 weeks', preview_file_id='7238b97e-aa94-42f3-a09b-455a9b4aa285', created_by_user_id='a011a6d0-7f61-40ec-a9bc-ec0b4cf3d030')
+21:01:15.725 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='3ce5b854-1eb1-4a7c-b815-92d106ad21c6', title='Мучительно изредка передо оборот постоянный вывести достоинство посвятить.', max_score=93, min_score=0, description='Хлеб материя самостоятельно жить интернет тусклый. Госпожа заплакать прощение правление.', estimated_time='10 weeks', preview_file=FileSchema(id='7238b97e-aa94-42f3-a09b-455a9b4aa285', filename='cover-5af649f7f7fe41e4bc7952ee8b3375a4.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/7238b97e-aa94-42f3-a09b-455a9b4aa285/content')), created_by_user=UserSchema(id='a011a6d0-7f61-40ec-a9bc-ec0b4cf3d030', email='e2e-76fb91cbcc654f1ca3df2b61269dbde0@example.com', last_name='Сорокин', first_name='Любосмысл', middle_name='Андреевна')))
+21:01:15.726 | main | 🐛 DEBUG    | UI             | Intercept GET /api/v1/courses?userId=a011a6d0-7f61-40ec-a9bc-ec0b4cf3d030: respond with HTTP 500, times=1
+21:01:15.729 | main | 🐛 DEBUG    | UI             | Open CoursesListPage
+21:01:15.880 | main | 💡 INFO     | E2E            | Check controlled HTTP 500 prevents displaying the prepared course
+21:01:15.884 | main | 🐛 DEBUG    | UI             | Check hidden [courses-list-loading]
+21:01:15.909 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-error-alert]
+21:01:15.915 | main | 🐛 DEBUG    | UI             | Check text [courses-list-error-alert]
+21:01:15.920 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-retry-button]
+21:01:15.925 | main | 🐛 DEBUG    | UI             | Check enabled [courses-list-retry-button]
+21:01:15.929 | main | 🐛 DEBUG    | UI             | Check hidden [courses-list-results]
+21:01:15.938 | main | 🐛 DEBUG    | UI             | Click [courses-list-retry-button]
+21:01:15.993 | main | 💡 INFO     | E2E            | Check real course-list response restores course 3ce5b854-1eb1-4a7c-b815-92d106ad21c6
+21:01:15.993 | main | 🐛 DEBUG    | UI             | Check hidden [courses-list-loading]
+21:01:16.011 | main | 🐛 DEBUG    | UI             | Check hidden [courses-list-error-alert]
+21:01:16.019 | main | 🐛 DEBUG    | UI             | Check hidden [courses-list-retry-button]
+21:01:16.025 | main | 💡 INFO     | E2E            | Check rendered course fields and image for 3ce5b854-1eb1-4a7c-b815-92d106ad21c6
+21:01:16.030 | main | 🐛 DEBUG    | UI             | Check image loaded [course-preview-image]
+21:01:16.071 | main | 🐛 DEBUG    | UI             | Check visibility [course-widget-title-text]
+21:01:16.077 | main | 🐛 DEBUG    | UI             | Check text [course-widget-title-text]
+21:01:16.082 | main | 🐛 DEBUG    | UI             | Check visibility [course-max-score-info-row-view-text]
+21:01:16.085 | main | 🐛 DEBUG    | UI             | Check text [course-max-score-info-row-view-text]
+21:01:16.089 | main | 🐛 DEBUG    | UI             | Check visibility [course-min-score-info-row-view-text]
+21:01:16.094 | main | 🐛 DEBUG    | UI             | Check text [course-min-score-info-row-view-text]
+21:01:16.098 | main | 🐛 DEBUG    | UI             | Check visibility [course-estimated-time-info-row-view-text]
+21:01:16.102 | main | 🐛 DEBUG    | UI             | Check text [course-estimated-time-info-row-view-text]
+21:01:16.109 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/3ce5b854-1eb1-4a7c-b815-92d106ad21c6
+21:01:16.118 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/courses/3ce5b854-1eb1-4a7c-b815-92d106ad21c6
+21:01:16.121 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/7238b97e-aa94-42f3-a09b-455a9b4aa285
+21:01:16.126 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/7238b97e-aa94-42f3-a09b-455a9b4aa285
+21:01:16.130 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/a011a6d0-7f61-40ec-a9bc-ec0b4cf3d030
+21:01:16.137 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/a011a6d0-7f61-40ec-a9bc-ec0b4cf3d030

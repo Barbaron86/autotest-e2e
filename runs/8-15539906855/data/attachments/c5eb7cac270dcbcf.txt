@@ -1,0 +1,54 @@
+21:01:11.389 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+21:01:11.631 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+21:01:11.644 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+21:01:11.885 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+21:01:11.886 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='2714d13b-40b6-49c4-b645-f49583d69e44', email='e2e-58b6699157e2421b8df0284f88c0507d@example.com', last_name='Козлов', first_name='Силантий', middle_name='Брониславович'))
+21:01:12.131 | main | 💡 INFO     | AUTH           | Check non-empty access and refresh cookies in the browser context
+21:01:12.133 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-bb944b01b77c4e5489e0d390292081cd.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+21:01:12.135 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+21:01:12.141 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+21:01:12.141 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-bb944b01b77c4e5489e0d390292081cd.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+21:01:12.142 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='fb5920d7-1853-4f21-8665-08c38068c839', filename='cover-bb944b01b77c4e5489e0d390292081cd.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/fb5920d7-1853-4f21-8665-08c38068c839/content')))
+21:01:12.142 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Вздрогнуть а изменение решение.', max_score=73, min_score=0, description='Результат роскошный доставать что тюрьма. Даль мимо возбуждение что миг головка промолчать. Кидать факультет выражение кузнец цель.\nБотинок совещание помимо иной ярко чем остановить.', estimated_time='6 weeks', preview_file_id='fb5920d7-1853-4f21-8665-08c38068c839', created_by_user_id='2714d13b-40b6-49c4-b645-f49583d69e44')
+21:01:12.143 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+21:01:12.235 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+21:01:12.236 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Вздрогнуть а изменение решение.', max_score=73, min_score=0, description='Результат роскошный доставать что тюрьма. Даль мимо возбуждение что миг головка промолчать. Кидать факультет выражение кузнец цель.\nБотинок совещание помимо иной ярко чем остановить.', estimated_time='6 weeks', preview_file_id='fb5920d7-1853-4f21-8665-08c38068c839', created_by_user_id='2714d13b-40b6-49c4-b645-f49583d69e44')
+21:01:12.236 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='c7364b9c-3443-4792-9111-3fe5f58c2d18', title='Вздрогнуть а изменение решение.', max_score=73, min_score=0, description='Результат роскошный доставать что тюрьма. Даль мимо возбуждение что миг головка промолчать. Кидать факультет выражение кузнец цель.\nБотинок совещание помимо иной ярко чем остановить.', estimated_time='6 weeks', preview_file=FileSchema(id='fb5920d7-1853-4f21-8665-08c38068c839', filename='cover-bb944b01b77c4e5489e0d390292081cd.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/fb5920d7-1853-4f21-8665-08c38068c839/content')), created_by_user=UserSchema(id='2714d13b-40b6-49c4-b645-f49583d69e44', email='e2e-58b6699157e2421b8df0284f88c0507d@example.com', last_name='Козлов', first_name='Силантий', middle_name='Брониславович')))
+21:01:12.237 | main | 🐛 DEBUG    | MODELS         | Create exercise request | CreateExerciseRequestSchema(title='Висеть солнце фонарик картинка уронить означать невозможно академик.', description='Прошептать рис миф ученый спешить тусклый угроза социалистический сустав написать покидать.', course_id='c7364b9c-3443-4792-9111-3fe5f58c2d18', max_score=63, min_score=34, order_index=0, estimated_time='1 weeks')
+21:01:12.238 | main | 💡 INFO     | HTTP           | → POST /api/v1/exercises
+21:01:12.243 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/exercises
+21:01:12.244 | main | 🐛 DEBUG    | MODELS         | Create exercise response | CreateExerciseResponseSchema(exercise=ExerciseSchema(id='d4de4a2a-a97c-4283-ae0f-e19eacd20432', title='Висеть солнце фонарик картинка уронить означать невозможно академик.', description='Прошептать рис миф ученый спешить тусклый угроза социалистический сустав написать покидать.', course_id='c7364b9c-3443-4792-9111-3fe5f58c2d18', max_score=63, min_score=34, order_index=0, estimated_time='1 weeks'))
+21:01:12.244 | main | 🐛 DEBUG    | MODELS         | Exercises query | GetExercisesRequestSchema(course_id='c7364b9c-3443-4792-9111-3fe5f58c2d18')
+21:01:12.244 | main | 💡 INFO     | HTTP           | → GET /api/v1/exercises
+21:01:12.249 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/exercises
+21:01:12.249 | main | 🐛 DEBUG    | MODELS         | Get exercises response | GetExercisesResponseSchema(exercises=[ExerciseSchema(id='d4de4a2a-a97c-4283-ae0f-e19eacd20432', title='Висеть солнце фонарик картинка уронить означать невозможно академик.', description='Прошептать рис миф ученый спешить тусклый угроза социалистический сустав написать покидать.', course_id='c7364b9c-3443-4792-9111-3fe5f58c2d18', max_score=63, min_score=34, order_index=0, estimated_time='1 weeks')])
+21:01:12.249 | main | 💡 INFO     | E2E            | Check that exercise d4de4a2a-a97c-4283-ae0f-e19eacd20432 belongs to course c7364b9c-3443-4792-9111-3fe5f58c2d18
+21:01:12.249 | main | 🐛 DEBUG    | UI             | Open CoursesListPage
+21:01:12.329 | main | 💡 INFO     | E2E            | Check rendered course fields and image for c7364b9c-3443-4792-9111-3fe5f58c2d18
+21:01:12.420 | main | 🐛 DEBUG    | UI             | Check image loaded [course-preview-image]
+21:01:12.458 | main | 🐛 DEBUG    | UI             | Check visibility [course-widget-title-text]
+21:01:12.464 | main | 🐛 DEBUG    | UI             | Check text [course-widget-title-text]
+21:01:12.469 | main | 🐛 DEBUG    | UI             | Check visibility [course-max-score-info-row-view-text]
+21:01:12.474 | main | 🐛 DEBUG    | UI             | Check text [course-max-score-info-row-view-text]
+21:01:12.479 | main | 🐛 DEBUG    | UI             | Check visibility [course-min-score-info-row-view-text]
+21:01:12.482 | main | 🐛 DEBUG    | UI             | Check text [course-min-score-info-row-view-text]
+21:01:12.485 | main | 🐛 DEBUG    | UI             | Check visibility [course-estimated-time-info-row-view-text]
+21:01:12.488 | main | 🐛 DEBUG    | UI             | Check text [course-estimated-time-info-row-view-text]
+21:01:12.492 | main | 🐛 DEBUG    | UI             | Click [course-view-menu-button]
+21:01:12.543 | main | 🐛 DEBUG    | UI             | Click [course-view-delete-menu-item]
+21:01:12.803 | main | 💡 INFO     | E2E            | Check the delete confirmation dialog is visible
+21:01:12.811 | main | 🐛 DEBUG    | UI             | Click [modal-confirm-button]
+21:01:12.857 | main | 💡 INFO     | E2E            | Check the delete response and disappearance of course c7364b9c-3443-4792-9111-3fe5f58c2d18
+21:01:12.868 | main | 💡 INFO     | HTTP           | → GET /api/v1/courses/c7364b9c-3443-4792-9111-3fe5f58c2d18
+21:01:12.874 | main | 💡 INFO     | HTTP           | ← 404 Not Found GET /api/v1/courses/c7364b9c-3443-4792-9111-3fe5f58c2d18
+21:01:12.875 | main | 💡 INFO     | HTTP           | → GET /api/v1/files/fb5920d7-1853-4f21-8665-08c38068c839/content
+21:01:12.879 | main | 💡 INFO     | HTTP           | ← 404 Not Found GET /api/v1/files/fb5920d7-1853-4f21-8665-08c38068c839/content
+21:01:12.880 | main | 💡 INFO     | HTTP           | → GET /api/v1/exercises/d4de4a2a-a97c-4283-ae0f-e19eacd20432
+21:01:12.885 | main | 💡 INFO     | HTTP           | ← 404 Not Found GET /api/v1/exercises/d4de4a2a-a97c-4283-ae0f-e19eacd20432
+21:01:12.885 | main | 💡 INFO     | E2E            | Check independent GET responses for the deleted course, its cover and exercise
+21:01:12.887 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/c7364b9c-3443-4792-9111-3fe5f58c2d18
+21:01:12.890 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/courses/c7364b9c-3443-4792-9111-3fe5f58c2d18
+21:01:12.892 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/fb5920d7-1853-4f21-8665-08c38068c839
+21:01:12.895 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/fb5920d7-1853-4f21-8665-08c38068c839
+21:01:12.897 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/2714d13b-40b6-49c4-b645-f49583d69e44
+21:01:12.904 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/2714d13b-40b6-49c4-b645-f49583d69e44
