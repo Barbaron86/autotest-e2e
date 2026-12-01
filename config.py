@@ -22,22 +22,28 @@ class Settings(BaseSettings):
     @field_validator("api_base_url")
     @classmethod
     def validate_api_origin(cls, url: HttpUrl) -> HttpUrl:
-        """Проверяет, что адрес API указывает на корень сервера.
+        """Проверяет, что API_BASE_URL указывает на корень сервера.
 
-        Префикс API уже задан в маршрутах клиентов.
+        Адрес может содержать схему, хост, порт и завершающий `/`.
+        Префикс `/api/v1` уже задан в `APIRoutes`.
 
         Args:
-            url: Адрес из настройки API_BASE_URL.
+            url: Адрес API из настроек проекта.
 
         Returns:
-            Проверенный адрес сервера.
+            Проверенный адрес API.
 
         Raises:
-            ValueError: Если адрес содержит дополнительный путь, имя пользователя,
-                параметры запроса или фрагмент.
+            ValueError: Если адрес содержит дополнительный путь, учётные
+                данные, параметры запроса или фрагмент.
         """
-        if url.path not in (None, "/") or any(part is not None for part in (url.username, url.query, url.fragment)):
-            raise ValueError("API_BASE_URL must be the server origin; APIRoutes includes /api/v1")
+        has_extra_path = url.path not in (None, "/")
+        has_credentials = url.username is not None or url.password is not None
+        has_query_or_fragment = url.query is not None or url.fragment is not None
+
+        if has_extra_path or has_credentials or has_query_or_fragment:
+            raise ValueError("API_BASE_URL must be an origin such as http://127.0.0.1:8000")
+
         return url
 
 
