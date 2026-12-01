@@ -62,8 +62,9 @@ def authenticated_account(public_users_client: PublicUsersClient) -> Iterator[Au
         assert_create_user_response(create_request, user)
         yield AuthenticatedAccount(UserFixture(create_request, user), client)
     finally:
-        # При сбое начального входа создаём отдельную сессию для очистки аккаунта.
-        cleanup_client = get_private_http_client(credentials) if client is None else client
+        cleanup_client = client
+        if cleanup_client is None:
+            cleanup_client = get_private_http_client(credentials)
         try:
             delete_owned_resource(user_id, PrivateUsersClient(cleanup_client).delete_user_api)
         finally:
@@ -111,7 +112,9 @@ def register_user_through_ui(
         yield register
     finally:
         if user_id is not None and credentials is not None:
-            cleanup_client = get_private_http_client(credentials) if client is None else client
+            cleanup_client = client
+            if cleanup_client is None:
+                cleanup_client = get_private_http_client(credentials)
             try:
                 delete_owned_resource(user_id, PrivateUsersClient(cleanup_client).delete_user_api)
             finally:

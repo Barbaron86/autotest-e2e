@@ -22,22 +22,39 @@ pytest_plugins = (
 
 
 def pytest_configure(config: pytest.Config) -> None:
-    """Настраивает отчётность и браузерные артефакты предметного запуска."""
+    """Настраивает логирование, Allure и браузерные артефакты."""
     configure_logging()
-
     config.option.attach_capture = False
-    args = (*config.getini("addopts"), *shlex.split(os.getenv("PYTEST_ADDOPTS", "")), *config.invocation_params.args)
+
+    ini_args = config.getini("addopts")
+    env_args = shlex.split(os.getenv("PYTEST_ADDOPTS", ""))
+    cli_args = config.invocation_params.args
+
+    args = (*ini_args, *env_args, *cli_args)
     explicit_options = {arg.partition("=")[0] for arg in args}
-    browser_defaults = {"tracing": "on", "screenshot": "only-on-failure", "video": "retain-on-failure"}
+
+    browser_defaults = {
+        "tracing": "on",
+        "screenshot": "only-on-failure",
+        "video": "retain-on-failure",
+    }
+
     for name, default in browser_defaults.items():
-        if f"--{name}" not in explicit_options and config.getoption(name, default=None) == "off":
+        if f"--{name}" in explicit_options:
+            continue
+
+        current_value = config.getoption(name, default=None)
+        if current_value == "off":
             setattr(config.option, name, default)
 
 
 @pytest.hookimpl(trylast=True)
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
-    """Защищает Allure-отчёт от выбора unit-тестов после фильтрации маркеров."""
-    if config.getoption("allure_report_dir", default=None) and any(item.get_closest_marker("unit") for item in items):
+    """Запрещает включать unit-тесты в предметный Allure-отчёт."""
+    if not config.getoption("allure_report_dir", default=None):
+        return
+
+    if any(item.get_closest_marker("unit") for item in items):
         raise pytest.UsageError(
             "Запустите unit-тесты отдельно: pytest tests/unit -m unit --noconftest --disable-plugin-autoload"
         )

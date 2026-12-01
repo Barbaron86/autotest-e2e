@@ -14,7 +14,9 @@ def pytest_sessionfinish(session: pytest.Session) -> None:
     """
     config = session.config
     report_dir = config.getoption("allure_report_dir", default=None)
-    if not report_dir or config.option.collectonly or not session.testscollected or hasattr(config, "workerinput"):
+    if not report_dir or config.option.collectonly:
+        return
+    if not session.testscollected or hasattr(config, "workerinput"):
         return
 
     browsers = config.getoption("browser", default=[]) or ["chromium"]
