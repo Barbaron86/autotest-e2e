@@ -1,5 +1,3 @@
-from mimetypes import guess_type
-
 import allure
 from httpx import Response
 
@@ -16,7 +14,7 @@ class FilesClient(ApiClient):
         """Загружает локальный файл multipart-запросом.
 
         Файл открывается только на время отправки и закрывается перед возвратом.
-        MIME-тип определяется по имени, при неизвестном расширении используется
+        HTTPX определяет MIME-тип по имени файла, при неизвестном расширении используется
         application/octet-stream.
 
         Args:
@@ -29,12 +27,11 @@ class FilesClient(ApiClient):
             OSError: Локальный файл не удалось открыть или прочитать.
         """
         log_model("Create file request", request)
-        content_type = guess_type(request.upload_file.name)[0] or "application/octet-stream"
         with request.upload_file.open("rb") as upload_file:
             return self.post(
                 APIRoutes.FILES,
                 data={"filename": request.filename, "directory": request.directory},
-                files={"upload_file": (request.upload_file.name, upload_file, content_type)},
+                files={"upload_file": (request.upload_file.name, upload_file)},
             )
 
     @allure.step("Create file")
