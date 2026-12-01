@@ -11,7 +11,7 @@ def assert_status_code(actual: int, expected: int) -> None:
 
 
 def assert_equal(actual: Any, expected: Any, name: str) -> None:
-    """Проверяет равенство и показывает безопасные значения при расхождении.
+    """Сравнивает значения и показывает их в параметрах шага Allure.
 
     Args:
         actual: Фактическое значение без учётных данных.
@@ -21,13 +21,19 @@ def assert_equal(actual: Any, expected: Any, name: str) -> None:
     Raises:
         AssertionError: Если значения различаются. Для байтов выводит только размер.
     """
-    with allure.step(f"Check {name}"):
+    title = f"Check {name}".replace("{", "{{").replace("}", "}}")
+
+    @allure.step(title)
+    def check(actual: Any, expected: Any) -> None:
+        """Сравнивает исходные значения внутри отчётного шага."""
         if actual == expected:
             return
 
         actual_display = f"{len(actual)} bytes" if isinstance(actual, bytes) else repr(actual)
         expected_display = f"{len(expected)} bytes" if isinstance(expected, bytes) else repr(expected)
         raise AssertionError(f"Incorrect value for {name}. Expected {expected_display}, got {actual_display}.")
+
+    check(actual, expected)
 
 
 def assert_is_true(actual: Any, name: str) -> None:
