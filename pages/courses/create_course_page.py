@@ -71,9 +71,7 @@ class CreateCoursePage(BasePage):
             with self.page.expect_response(
                 lambda response: matches_api_response(response, "POST", APIRoutes.COURSES)
             ) as course_created:
-                cover_response = self._wait_for_api_response(
-                    "POST", APIRoutes.FILES, self.toolbar.click_create_course_button
-                )
+                cover_response = self._wait_for_api_response("POST", APIRoutes.FILES, self.toolbar.click_save_button)
                 on_cover_uploaded(cover_response)
             return cover_response, course_created.value
 
@@ -86,9 +84,7 @@ class CreateCoursePage(BasePage):
         Returns:
             Ответ PATCH курса без проверки статуса.
         """
-        return self._wait_for_api_response(
-            "PATCH", f"{APIRoutes.COURSES}/{course_id}", self.toolbar.click_create_course_button
-        )
+        return self._wait_for_api_response("PATCH", f"{APIRoutes.COURSES}/{course_id}", self.toolbar.click_save_button)
 
     def save_course_with_cover(
         self, course_id: str, on_cover_uploaded: Callable[[Response], None]
@@ -106,9 +102,7 @@ class CreateCoursePage(BasePage):
             with self.page.expect_response(
                 lambda response: matches_api_response(response, "PATCH", f"{APIRoutes.COURSES}/{course_id}")
             ) as course_updated:
-                cover_response = self._wait_for_api_response(
-                    "POST", APIRoutes.FILES, self.toolbar.click_create_course_button
-                )
+                cover_response = self._wait_for_api_response("POST", APIRoutes.FILES, self.toolbar.click_save_button)
                 on_cover_uploaded(cover_response)
             return cover_response, course_updated.value
 

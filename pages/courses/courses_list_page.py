@@ -69,11 +69,14 @@ class CoursesListPage(BasePage):
     def _wait_for_course_list(self, user_id: str, action: Callable[[], None]) -> Response:
         """Дожидается GET списка с точным параметром владельца после действия."""
         query = urlencode({"userId": user_id})
-        with self.page.expect_response(
-            lambda response: (
-                matches_api_response(response, "GET", APIRoutes.COURSES) and response.request.url.endswith(f"?{query}")
-            )
-        ) as received:
+
+        def matches_course_list(response: Response) -> bool:
+            """Сопоставляет GET курсов с точной строкой query владельца."""
+            if not matches_api_response(response, "GET", APIRoutes.COURSES):
+                return False
+            return response.request.url.endswith(f"?{query}")
+
+        with self.page.expect_response(matches_course_list) as received:
             action()
         return received.value
 
