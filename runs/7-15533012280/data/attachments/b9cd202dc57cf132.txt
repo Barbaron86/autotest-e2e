@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/courses \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0NDVhNWUwYi02ZmE4LTRkNzUtYWIzZC00YTY5NDA0NzcwYWUiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MTU0NDA1LCJleHAiOjE3OTYxNTYyMDUsImp0aSI6IjdmNGQyMTQwLWFhZWQtNGRiNi04ZTNhLTI5N2ViMmRiMzc4MyJ9.hNIaTM6DMaOPm0CVy1a2ObSJgzgX6WU2vRsdSc56HE8' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Полюбить магазин войти потом полевой.","maxScore":50,"minScore":0,"description":"Неожиданный потянуться сверкающий танцевать некоторый затянуться. Один коробка нож цепочка смеяться неожиданный передо. Возмутиться страсть спалить поколение рассуждение.","estimatedTime":"1 weeks","previewFileId":"e9d92bea-145c-4d13-8abe-38c20c200661","createdByUserId":"445a5e0b-6fa8-4d75-ab3d-4a69404770ae"}'

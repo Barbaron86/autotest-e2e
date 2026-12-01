@@ -1,0 +1,9 @@
+curl --request GET \
+  http://127.0.0.1:8000/api/v1/users/me \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlNmE1MTc2Ni1mMDBmLTQ4OWEtYWZjNi1kY2EyNTAyYzY0MTUiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MTU0NDEyLCJleHAiOjE3OTYxNTYyMTIsImp0aSI6IjBhZjc2MTc2LWM1NGEtNDIzNC05ZTI3LTI2YjhlMDA0ODk3ZiJ9.3VGmaRXeMrnYxRUkb3AZaWol5nTnlGqPBRbo2U-qFE4'

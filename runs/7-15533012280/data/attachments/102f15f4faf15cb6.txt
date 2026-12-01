@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/courses \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxZjE1NjAyNy1jZjhlLTQ5YTktYWFlYi1jYjVkMjAwOWM1NTMiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MTU0NDA3LCJleHAiOjE3OTYxNTYyMDcsImp0aSI6IjBiNDc5ZWE0LTQzOTUtNDkxZC1hNzQ3LTQwMTcxNWY4NDFkYiJ9.WbRliRPQlpPtD9Tb7f4KDzsIzSCOQIsbZrmmThqbWE0' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Прежний правление художественный кидать тысяча правильный зарплата.","maxScore":83,"minScore":0,"description":"Видимо зато ребятишки указанный бак. Посвятить блин наткнуться граница чем песенка. Тесно триста бок. Тяжелый лиловый ход космос левый цвет посвятить самостоятельно.","estimatedTime":"5 weeks","previewFileId":"48f9a17b-313e-45b0-8dde-bf5c6eb0472f","createdByUserId":"1f156027-cf8e-49a9-aaeb-cb5d2009c553"}'

@@ -1,0 +1,17 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"Сохраняет введённое имя при ошибке PATCH и успешно повторяет Save.","539","Save the retained profile changes after a server error","E2E","2026-12-01","passed","2026-12-01","Personal details","Profile","",""
+"Проверяет исчезновение курса, его обложки и упражнения после удаления в UI.","615","Delete a course and its dependent resources from the courses list","E2E","2026-12-01","passed","2026-12-01","Course list","Courses","",""
+"Проверяет регистрацию, сохранение сессии и повторный вход через формы UI.","1773","Register through UI, sign out and log in to the same account","E2E","2026-12-01","passed","2026-12-01","Registration and sign-in","Authentication","",""
+"Сверяет карточку курса из API и байты обложки, полученные браузером.","271","Show an API-created course and its cover to the owner","E2E","2026-12-01","passed","2026-12-01","Course list","Courses","",""
+"Проверяет через API и перезагрузку редактора курс, созданный в UI.","669","Create a course with its cover through UI and verify API persistence","E2E","2026-12-01","passed","2026-12-01","Course editor","Courses","",""
+"После подменённого HTTP 500 повторно загружает реальный курс через Retry.","289","Reload courses through Retry after a server error","E2E","2026-12-01","passed","2026-12-01","Course list","Courses","",""
+"После ошибки GET профиля загружает данные того же аккаунта кнопкой Retry.","503","Load the profile after a server error using Retry","E2E","2026-12-01","passed","2026-12-01","Personal details","Profile","",""
+"Проверяет обновление имени в профиле, шапке приложения и API.","551","Update first name through the profile and keep it after reload","E2E","2026-12-01","passed","2026-12-01","Personal details","Profile","",""
+"Проверяет, что правки упражнения требуют отдельного сохранения.
+
+    Сценарий подтверждает через API, что до первого сохранения существует
+    только черновик и что сохранение курса не применяет правки упражнения.
+    ","982","Save an exercise independently of course details","E2E","2026-12-01","passed","2026-12-01","Exercise editor","Exercises","",""
+"Меняет поля и обложку через UI, проверяет GET и повторное открытие редактора.","729","Edit a course and replace its cover","E2E","2026-12-01","passed","2026-12-01","Course editor","Courses","",""
+"Удаляет одно из двух упражнений и проверяет сохранность второго после обновления страницы.","656","Delete one exercise and keep the course and its other exercise","E2E","2026-12-01","passed","2026-12-01","Exercise editor","Exercises","",""
+"Повторяет UI-вход после подменённого HTTP 500 и проверяет аккаунт реального сервера.","722","Log in successfully after a temporary server error","E2E","2026-12-01","passed","2026-12-01","Registration and sign-in","Authentication","",""

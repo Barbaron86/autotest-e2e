@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/courses \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxOTY4MWJkMy1hNmVlLTQ5MDktYWMwOS1iMTJhNGI5MmRiMDgiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MTU0NDAxLCJleHAiOjE3OTYxNTYyMDEsImp0aSI6IjMwNTgwNTk5LWNjYzItNDMwOS1hNjY4LWM5ZTIzOTViZWIzNCJ9.KQEBAzaUMXaa0fBLQzYf73X_qM02_ZKm4D5j5gcMttE' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Лететь славный вряд лапа заведение ставить.","maxScore":74,"minScore":0,"description":"Кожа заведение вряд устройство сынок.\nКоманда передо при прежде грудь выразить девка построить. Актриса ленинград металл освобождение дыхание. Потом юный ручей белье рай присесть четыре зарплата.","estimatedTime":"10 weeks","previewFileId":"0693d35a-8fff-46f0-b7af-7b8114d887c1","createdByUserId":"19681bd3-a6ee-4909-ac09-b12a4b92db08"}'

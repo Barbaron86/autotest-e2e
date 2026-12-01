@@ -1,0 +1,52 @@
+19:46:34.660 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+19:46:34.914 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+19:46:34.928 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+19:46:35.197 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+19:46:35.199 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='619b18a7-225b-4a9e-91b8-464a78bce421', email='e2e-647cda1771174c96af500f560bc2ede0@example.com', last_name='Лихачев', first_name='Автоном', middle_name='Феликсович'))
+19:46:35.200 | main | 🐛 DEBUG    | UI             | Open LoginPage
+19:46:35.301 | main | 🐛 DEBUG    | UI             | Fill input [login-form-email-input]
+19:46:35.383 | main | 🐛 DEBUG    | UI             | Check input value [login-form-email-input]
+19:46:35.389 | main | 🐛 DEBUG    | UI             | Fill input [login-form-password-input]
+19:46:35.402 | main | 🐛 DEBUG    | UI             | Check input value [login-form-password-input]
+19:46:35.406 | main | 🐛 DEBUG    | UI             | Intercept POST /api/v1/authentication/login: respond with HTTP 500, times=1
+19:46:35.410 | main | 🐛 DEBUG    | UI             | Click [login-page-login-button]
+19:46:35.464 | main | 💡 INFO     | AUTH           | Check HTTP 500 leaves the login form available for another attempt
+19:46:35.465 | main | 🐛 DEBUG    | UI             | Check URL for LoginPage
+19:46:35.468 | main | 🐛 DEBUG    | UI             | Check text [login-page-error-alert]
+19:46:35.473 | main | 🐛 DEBUG    | UI             | Check hidden [login-page-wrong-email-or-password-alert]
+19:46:35.477 | main | 🐛 DEBUG    | UI             | Check hidden [authentication-session-expired-alert]
+19:46:35.480 | main | 🐛 DEBUG    | UI             | Check hidden [login-page-pending-status]
+19:46:35.483 | main | 🐛 DEBUG    | UI             | Check visibility [login-form-email-input]
+19:46:35.487 | main | 🐛 DEBUG    | UI             | Check visibility [login-form-password-input]
+19:46:35.491 | main | 🐛 DEBUG    | UI             | Check input value [login-form-email-input]
+19:46:35.495 | main | 🐛 DEBUG    | UI             | Check enabled [login-page-login-button]
+19:46:35.498 | main | 🐛 DEBUG    | UI             | Click [login-page-login-button]
+19:46:35.793 | main | 💡 INFO     | AUTH           | Check browser login and the identity returned by /users/me
+19:46:35.812 | main | 🐛 DEBUG    | MODELS         | Browser current user | GetUserResponseSchema(user=UserSchema(id='619b18a7-225b-4a9e-91b8-464a78bce421', email='e2e-647cda1771174c96af500f560bc2ede0@example.com', last_name='Лихачев', first_name='Автоном', middle_name='Феликсович'))
+19:46:35.813 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='619b18a7-225b-4a9e-91b8-464a78bce421', email='e2e-647cda1771174c96af500f560bc2ede0@example.com', last_name='Лихачев', first_name='Автоном', middle_name='Феликсович'))
+19:46:35.813 | main | 💡 INFO     | AUTH           | Check access to courses and the authenticated user's name
+19:46:35.813 | main | 🐛 DEBUG    | UI             | Check URL for CoursesListPage
+19:46:35.840 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-app-title-text]
+19:46:35.855 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-app-title-text]
+19:46:35.859 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-welcome-title-text]
+19:46:35.862 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-welcome-title-text]
+19:46:35.866 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-profile-button]
+19:46:35.868 | main | 🐛 DEBUG    | UI             | Check visibility [logout-drawer-list-item-icon]
+19:46:35.873 | main | 🐛 DEBUG    | UI             | Check visibility [logout-drawer-list-item-title-text]
+19:46:35.877 | main | 🐛 DEBUG    | UI             | Check text [logout-drawer-list-item-title-text]
+19:46:35.880 | main | 🐛 DEBUG    | UI             | Check visibility [logout-drawer-list-item-button]
+19:46:35.884 | main | 🐛 DEBUG    | UI             | Check visibility [courses-drawer-list-item-icon]
+19:46:35.887 | main | 🐛 DEBUG    | UI             | Check visibility [courses-drawer-list-item-title-text]
+19:46:35.890 | main | 🐛 DEBUG    | UI             | Check text [courses-drawer-list-item-title-text]
+19:46:35.894 | main | 🐛 DEBUG    | UI             | Check visibility [courses-drawer-list-item-button]
+19:46:35.897 | main | 🐛 DEBUG    | UI             | Check visibility [dashboard-drawer-list-item-icon]
+19:46:35.899 | main | 🐛 DEBUG    | UI             | Check visibility [dashboard-drawer-list-item-title-text]
+19:46:35.901 | main | 🐛 DEBUG    | UI             | Check text [dashboard-drawer-list-item-title-text]
+19:46:35.905 | main | 🐛 DEBUG    | UI             | Check visibility [dashboard-drawer-list-item-button]
+19:46:35.908 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-empty-view-icon]
+19:46:35.911 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-empty-view-title-text]
+19:46:35.914 | main | 🐛 DEBUG    | UI             | Check text [courses-list-empty-view-title-text]
+19:46:35.917 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-empty-view-description-text]
+19:46:35.920 | main | 🐛 DEBUG    | UI             | Check text [courses-list-empty-view-description-text]
+19:46:35.928 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/619b18a7-225b-4a9e-91b8-464a78bce421
+19:46:35.936 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/619b18a7-225b-4a9e-91b8-464a78bce421

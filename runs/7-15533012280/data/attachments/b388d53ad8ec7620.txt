@@ -1,0 +1,9 @@
+curl --request DELETE \
+  http://127.0.0.1:8000/api/v1/courses/c24911ab-c084-4a84-aa25-7cbd504ab949 \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlODZmYzVhNi04ZWUxLTRmNWQtOGJmYi0xMGE2M2Q4ZWU3NTkiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MTU0NDAwLCJleHAiOjE3OTYxNTYyMDAsImp0aSI6IjRmMGQwNmMyLTdiZmQtNDE5Yy1iYmZiLTBiNDFlNTdkOTRjOSJ9.fkxmRK98XurpAztofCPPXVN1o8mPjGjHIPM7NwlHMfk'

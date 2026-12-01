@@ -1,0 +1,131 @@
+19:46:45.195 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+19:46:45.429 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+19:46:45.443 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+19:46:45.678 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+19:46:45.679 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='445a5e0b-6fa8-4d75-ab3d-4a69404770ae', email='e2e-ee019c6224d14197b933e51af2a15211@example.com', last_name='Богданов', first_name='Демьян', middle_name='Богдановна'))
+19:46:45.680 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-78a8d4036b434636a8e7281db9959c51.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+19:46:45.680 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+19:46:45.686 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+19:46:45.686 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-78a8d4036b434636a8e7281db9959c51.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+19:46:45.686 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='e9d92bea-145c-4d13-8abe-38c20c200661', filename='cover-78a8d4036b434636a8e7281db9959c51.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/e9d92bea-145c-4d13-8abe-38c20c200661/content')))
+19:46:45.687 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Полюбить магазин войти потом полевой.', max_score=50, min_score=0, description='Неожиданный потянуться сверкающий танцевать некоторый затянуться. Один коробка нож цепочка смеяться неожиданный передо. Возмутиться страсть спалить поколение рассуждение.', estimated_time='1 weeks', preview_file_id='e9d92bea-145c-4d13-8abe-38c20c200661', created_by_user_id='445a5e0b-6fa8-4d75-ab3d-4a69404770ae')
+19:46:45.687 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+19:46:45.693 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+19:46:45.694 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Полюбить магазин войти потом полевой.', max_score=50, min_score=0, description='Неожиданный потянуться сверкающий танцевать некоторый затянуться. Один коробка нож цепочка смеяться неожиданный передо. Возмутиться страсть спалить поколение рассуждение.', estimated_time='1 weeks', preview_file_id='e9d92bea-145c-4d13-8abe-38c20c200661', created_by_user_id='445a5e0b-6fa8-4d75-ab3d-4a69404770ae')
+19:46:45.694 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='b7dc846f-b69e-4fd6-8b38-77f7f427941f', title='Полюбить магазин войти потом полевой.', max_score=50, min_score=0, description='Неожиданный потянуться сверкающий танцевать некоторый затянуться. Один коробка нож цепочка смеяться неожиданный передо. Возмутиться страсть спалить поколение рассуждение.', estimated_time='1 weeks', preview_file=FileSchema(id='e9d92bea-145c-4d13-8abe-38c20c200661', filename='cover-78a8d4036b434636a8e7281db9959c51.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/e9d92bea-145c-4d13-8abe-38c20c200661/content')), created_by_user=UserSchema(id='445a5e0b-6fa8-4d75-ab3d-4a69404770ae', email='e2e-ee019c6224d14197b933e51af2a15211@example.com', last_name='Богданов', first_name='Демьян', middle_name='Богдановна')))
+19:46:45.964 | main | 💡 INFO     | AUTH           | Check non-empty access and refresh cookies in the browser context
+19:46:45.966 | main | 🐛 DEBUG    | MODELS         | Create exercise request | CreateExerciseRequestSchema(title='Сбросить изба плод лапа кпсс совещание.', description='Необычный господь механический конференция монета висеть юный.', course_id='b7dc846f-b69e-4fd6-8b38-77f7f427941f', max_score=94, min_score=45, order_index=0, estimated_time='10 weeks')
+19:46:45.967 | main | 💡 INFO     | HTTP           | → POST /api/v1/exercises
+19:46:45.972 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/exercises
+19:46:45.972 | main | 🐛 DEBUG    | MODELS         | Create exercise response | CreateExerciseResponseSchema(exercise=ExerciseSchema(id='60636625-8609-4207-925d-7383b58f7aca', title='Сбросить изба плод лапа кпсс совещание.', description='Необычный господь механический конференция монета висеть юный.', course_id='b7dc846f-b69e-4fd6-8b38-77f7f427941f', max_score=94, min_score=45, order_index=0, estimated_time='10 weeks'))
+19:46:45.972 | main | 🐛 DEBUG    | MODELS         | Expected exercise request | CreateExerciseRequestSchema(title='Сбросить изба плод лапа кпсс совещание.', description='Необычный господь механический конференция монета висеть юный.', course_id='b7dc846f-b69e-4fd6-8b38-77f7f427941f', max_score=94, min_score=45, order_index=0, estimated_time='10 weeks')
+19:46:45.972 | main | 🐛 DEBUG    | MODELS         | Actual create exercise response | CreateExerciseResponseSchema(exercise=ExerciseSchema(id='60636625-8609-4207-925d-7383b58f7aca', title='Сбросить изба плод лапа кпсс совещание.', description='Необычный господь механический конференция монета висеть юный.', course_id='b7dc846f-b69e-4fd6-8b38-77f7f427941f', max_score=94, min_score=45, order_index=0, estimated_time='10 weeks'))
+19:46:45.973 | main | 🐛 DEBUG    | MODELS         | Create exercise request | CreateExerciseRequestSchema(title='Мрачно предоставить пятеро зато жить применяться заработать.', description='Голубчик рота протягивать премьера бегать армейский а дьявол песня место художественный вывести.', course_id='b7dc846f-b69e-4fd6-8b38-77f7f427941f', max_score=96, min_score=30, order_index=1, estimated_time='6 weeks')
+19:46:45.973 | main | 💡 INFO     | HTTP           | → POST /api/v1/exercises
+19:46:45.977 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/exercises
+19:46:45.978 | main | 🐛 DEBUG    | MODELS         | Create exercise response | CreateExerciseResponseSchema(exercise=ExerciseSchema(id='a08005c4-1e4f-4d2d-aaa1-8a3f107ae375', title='Мрачно предоставить пятеро зато жить применяться заработать.', description='Голубчик рота протягивать премьера бегать армейский а дьявол песня место художественный вывести.', course_id='b7dc846f-b69e-4fd6-8b38-77f7f427941f', max_score=96, min_score=30, order_index=1, estimated_time='6 weeks'))
+19:46:45.978 | main | 🐛 DEBUG    | MODELS         | Expected exercise request | CreateExerciseRequestSchema(title='Мрачно предоставить пятеро зато жить применяться заработать.', description='Голубчик рота протягивать премьера бегать армейский а дьявол песня место художественный вывести.', course_id='b7dc846f-b69e-4fd6-8b38-77f7f427941f', max_score=96, min_score=30, order_index=1, estimated_time='6 weeks')
+19:46:45.978 | main | 🐛 DEBUG    | MODELS         | Actual create exercise response | CreateExerciseResponseSchema(exercise=ExerciseSchema(id='a08005c4-1e4f-4d2d-aaa1-8a3f107ae375', title='Мрачно предоставить пятеро зато жить применяться заработать.', description='Голубчик рота протягивать премьера бегать армейский а дьявол песня место художественный вывести.', course_id='b7dc846f-b69e-4fd6-8b38-77f7f427941f', max_score=96, min_score=30, order_index=1, estimated_time='6 weeks'))
+19:46:45.979 | main | 🐛 DEBUG    | UI             | Open CreateCoursePage
+19:46:46.047 | main | 🐛 DEBUG    | EXERCISE_WORKFLOW | Checking saved exercise editors and their course
+19:46:46.047 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-title-input]
+19:46:46.186 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-\\d+-box-toolbar-subtitle-text$')]
+19:46:46.192 | main | 🐛 DEBUG    | UI             | Check text [re.compile('^create-course-exercise-\\d+-box-toolbar-subtitle-text$')]
+19:46:46.196 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-title-\\d+-input$')]
+19:46:46.200 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-title-\\d+-input$')]
+19:46:46.204 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-description-\\d+-input$')]
+19:46:46.207 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-description-\\d+-input$')]
+19:46:46.211 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-estimated-time-\\d+-input$')]
+19:46:46.215 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-estimated-time-\\d+-input$')]
+19:46:46.218 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-min-score-\\d+-input$')]
+19:46:46.222 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-min-score-\\d+-input$')]
+19:46:46.227 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-max-score-\\d+-input$')]
+19:46:46.230 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-max-score-\\d+-input$')]
+19:46:46.234 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-\\d+-save-button$')]
+19:46:46.238 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-\\d+-box-toolbar-delete-exercise-button$')]
+19:46:46.241 | main | 🐛 DEBUG    | EXERCISE_WORKFLOW | Checking exercise save status
+19:46:46.241 | main | 🐛 DEBUG    | UI             | Check text [re.compile('^create-course-exercise-\\d+-save-status$')]
+19:46:46.248 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-\\d+-box-toolbar-subtitle-text$')]
+19:46:46.251 | main | 🐛 DEBUG    | UI             | Check text [re.compile('^create-course-exercise-\\d+-box-toolbar-subtitle-text$')]
+19:46:46.255 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-title-\\d+-input$')]
+19:46:46.258 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-title-\\d+-input$')]
+19:46:46.262 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-description-\\d+-input$')]
+19:46:46.265 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-description-\\d+-input$')]
+19:46:46.268 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-estimated-time-\\d+-input$')]
+19:46:46.271 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-estimated-time-\\d+-input$')]
+19:46:46.275 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-min-score-\\d+-input$')]
+19:46:46.278 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-min-score-\\d+-input$')]
+19:46:46.281 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-max-score-\\d+-input$')]
+19:46:46.284 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-max-score-\\d+-input$')]
+19:46:46.287 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-\\d+-save-button$')]
+19:46:46.290 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-\\d+-box-toolbar-delete-exercise-button$')]
+19:46:46.293 | main | 🐛 DEBUG    | EXERCISE_WORKFLOW | Checking exercise save status
+19:46:46.293 | main | 🐛 DEBUG    | UI             | Check text [re.compile('^create-course-exercise-\\d+-save-status$')]
+19:46:46.297 | main | 🐛 DEBUG    | UI             | Click [re.compile('^create-course-exercise-\\d+-box-toolbar-delete-exercise-button$')]
+19:46:46.351 | main | 🐛 DEBUG    | EXERCISE_WORKFLOW | Checking deleted exercise 60636625-8609-4207-925d-7383b58f7aca disappears from its editor
+19:46:46.361 | main | 🐛 DEBUG    | UI             | Check hidden [exercise-error-alert]
+19:46:46.367 | main | 🐛 DEBUG    | EXERCISE_WORKFLOW | Checking course b7dc846f-b69e-4fd6-8b38-77f7f427941f and surviving exercise a08005c4-1e4f-4d2d-aaa1-8a3f107ae375 through API
+19:46:46.368 | main | 💡 INFO     | HTTP           | → GET /api/v1/exercises/60636625-8609-4207-925d-7383b58f7aca
+19:46:46.374 | main | 💡 INFO     | HTTP           | ← 404 Not Found GET /api/v1/exercises/60636625-8609-4207-925d-7383b58f7aca
+19:46:46.375 | main | 🐛 DEBUG    | MODELS         | Exercises query | GetExercisesRequestSchema(course_id='b7dc846f-b69e-4fd6-8b38-77f7f427941f')
+19:46:46.376 | main | 💡 INFO     | HTTP           | → GET /api/v1/exercises
+19:46:46.380 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/exercises
+19:46:46.380 | main | 🐛 DEBUG    | MODELS         | Get exercises response | GetExercisesResponseSchema(exercises=[ExerciseSchema(id='a08005c4-1e4f-4d2d-aaa1-8a3f107ae375', title='Мрачно предоставить пятеро зато жить применяться заработать.', description='Голубчик рота протягивать премьера бегать армейский а дьявол песня место художественный вывести.', course_id='b7dc846f-b69e-4fd6-8b38-77f7f427941f', max_score=96, min_score=30, order_index=1, estimated_time='6 weeks')])
+19:46:46.380 | main | 🐛 DEBUG    | MODELS         | Actual exercise | ExerciseSchema(id='a08005c4-1e4f-4d2d-aaa1-8a3f107ae375', title='Мрачно предоставить пятеро зато жить применяться заработать.', description='Голубчик рота протягивать премьера бегать армейский а дьявол песня место художественный вывести.', course_id='b7dc846f-b69e-4fd6-8b38-77f7f427941f', max_score=96, min_score=30, order_index=1, estimated_time='6 weeks')
+19:46:46.380 | main | 🐛 DEBUG    | MODELS         | Expected exercise | ExerciseSchema(id='a08005c4-1e4f-4d2d-aaa1-8a3f107ae375', title='Мрачно предоставить пятеро зато жить применяться заработать.', description='Голубчик рота протягивать премьера бегать армейский а дьявол песня место художественный вывести.', course_id='b7dc846f-b69e-4fd6-8b38-77f7f427941f', max_score=96, min_score=30, order_index=1, estimated_time='6 weeks')
+19:46:46.381 | main | 💡 INFO     | HTTP           | → GET /api/v1/exercises/a08005c4-1e4f-4d2d-aaa1-8a3f107ae375
+19:46:46.383 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/exercises/a08005c4-1e4f-4d2d-aaa1-8a3f107ae375
+19:46:46.384 | main | 🐛 DEBUG    | MODELS         | Get exercise response | GetExerciseResponseSchema(exercise=ExerciseSchema(id='a08005c4-1e4f-4d2d-aaa1-8a3f107ae375', title='Мрачно предоставить пятеро зато жить применяться заработать.', description='Голубчик рота протягивать премьера бегать армейский а дьявол песня место художественный вывести.', course_id='b7dc846f-b69e-4fd6-8b38-77f7f427941f', max_score=96, min_score=30, order_index=1, estimated_time='6 weeks'))
+19:46:46.384 | main | 🐛 DEBUG    | MODELS         | Actual exercise | ExerciseSchema(id='a08005c4-1e4f-4d2d-aaa1-8a3f107ae375', title='Мрачно предоставить пятеро зато жить применяться заработать.', description='Голубчик рота протягивать премьера бегать армейский а дьявол песня место художественный вывести.', course_id='b7dc846f-b69e-4fd6-8b38-77f7f427941f', max_score=96, min_score=30, order_index=1, estimated_time='6 weeks')
+19:46:46.384 | main | 🐛 DEBUG    | MODELS         | Expected exercise | ExerciseSchema(id='a08005c4-1e4f-4d2d-aaa1-8a3f107ae375', title='Мрачно предоставить пятеро зато жить применяться заработать.', description='Голубчик рота протягивать премьера бегать армейский а дьявол песня место художественный вывести.', course_id='b7dc846f-b69e-4fd6-8b38-77f7f427941f', max_score=96, min_score=30, order_index=1, estimated_time='6 weeks')
+19:46:46.384 | main | 💡 INFO     | HTTP           | → GET /api/v1/courses/b7dc846f-b69e-4fd6-8b38-77f7f427941f
+19:46:46.387 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/courses/b7dc846f-b69e-4fd6-8b38-77f7f427941f
+19:46:46.388 | main | 🐛 DEBUG    | MODELS         | Actual course | CourseSchema(id='b7dc846f-b69e-4fd6-8b38-77f7f427941f', title='Полюбить магазин войти потом полевой.', max_score=50, min_score=0, description='Неожиданный потянуться сверкающий танцевать некоторый затянуться. Один коробка нож цепочка смеяться неожиданный передо. Возмутиться страсть спалить поколение рассуждение.', estimated_time='1 weeks', preview_file=FileSchema(id='e9d92bea-145c-4d13-8abe-38c20c200661', filename='cover-78a8d4036b434636a8e7281db9959c51.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/e9d92bea-145c-4d13-8abe-38c20c200661/content')), created_by_user=UserSchema(id='445a5e0b-6fa8-4d75-ab3d-4a69404770ae', email='e2e-ee019c6224d14197b933e51af2a15211@example.com', last_name='Богданов', first_name='Демьян', middle_name='Богдановна'))
+19:46:46.388 | main | 🐛 DEBUG    | MODELS         | Expected course | CourseSchema(id='b7dc846f-b69e-4fd6-8b38-77f7f427941f', title='Полюбить магазин войти потом полевой.', max_score=50, min_score=0, description='Неожиданный потянуться сверкающий танцевать некоторый затянуться. Один коробка нож цепочка смеяться неожиданный передо. Возмутиться страсть спалить поколение рассуждение.', estimated_time='1 weeks', preview_file=FileSchema(id='e9d92bea-145c-4d13-8abe-38c20c200661', filename='cover-78a8d4036b434636a8e7281db9959c51.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/e9d92bea-145c-4d13-8abe-38c20c200661/content')), created_by_user=UserSchema(id='445a5e0b-6fa8-4d75-ab3d-4a69404770ae', email='e2e-ee019c6224d14197b933e51af2a15211@example.com', last_name='Богданов', first_name='Демьян', middle_name='Богдановна'))
+19:46:46.388 | main | 🐛 DEBUG    | MODELS         | Actual file | FileSchema(id='e9d92bea-145c-4d13-8abe-38c20c200661', filename='cover-78a8d4036b434636a8e7281db9959c51.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/e9d92bea-145c-4d13-8abe-38c20c200661/content'))
+19:46:46.388 | main | 🐛 DEBUG    | MODELS         | Expected file | FileSchema(id='e9d92bea-145c-4d13-8abe-38c20c200661', filename='cover-78a8d4036b434636a8e7281db9959c51.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/e9d92bea-145c-4d13-8abe-38c20c200661/content'))
+19:46:46.388 | main | 🐛 DEBUG    | MODELS         | Actual user | UserSchema(id='445a5e0b-6fa8-4d75-ab3d-4a69404770ae', email='e2e-ee019c6224d14197b933e51af2a15211@example.com', last_name='Богданов', first_name='Демьян', middle_name='Богдановна')
+19:46:46.388 | main | 🐛 DEBUG    | MODELS         | Expected user | UserSchema(id='445a5e0b-6fa8-4d75-ab3d-4a69404770ae', email='e2e-ee019c6224d14197b933e51af2a15211@example.com', last_name='Богданов', first_name='Демьян', middle_name='Богдановна')
+19:46:46.389 | main | 🐛 DEBUG    | EXERCISE_WORKFLOW | Checking saved exercise editors and their course
+19:46:46.389 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-title-input]
+19:46:46.399 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-\\d+-box-toolbar-subtitle-text$')]
+19:46:46.402 | main | 🐛 DEBUG    | UI             | Check text [re.compile('^create-course-exercise-\\d+-box-toolbar-subtitle-text$')]
+19:46:46.406 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-title-\\d+-input$')]
+19:46:46.410 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-title-\\d+-input$')]
+19:46:46.414 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-description-\\d+-input$')]
+19:46:46.418 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-description-\\d+-input$')]
+19:46:46.421 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-estimated-time-\\d+-input$')]
+19:46:46.424 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-estimated-time-\\d+-input$')]
+19:46:46.427 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-min-score-\\d+-input$')]
+19:46:46.430 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-min-score-\\d+-input$')]
+19:46:46.433 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-max-score-\\d+-input$')]
+19:46:46.437 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-max-score-\\d+-input$')]
+19:46:46.440 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-\\d+-save-button$')]
+19:46:46.444 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-\\d+-box-toolbar-delete-exercise-button$')]
+19:46:46.447 | main | 🐛 DEBUG    | EXERCISE_WORKFLOW | Checking exercise save status
+19:46:46.447 | main | 🐛 DEBUG    | UI             | Check text [re.compile('^create-course-exercise-\\d+-save-status$')]
+19:46:46.451 | main | 🐛 DEBUG    | UI             | Reload CreateCoursePage
+19:46:46.481 | main | 🐛 DEBUG    | EXERCISE_WORKFLOW | Checking saved exercise editors and their course
+19:46:46.482 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-title-input]
+19:46:46.581 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-\\d+-box-toolbar-subtitle-text$')]
+19:46:46.586 | main | 🐛 DEBUG    | UI             | Check text [re.compile('^create-course-exercise-\\d+-box-toolbar-subtitle-text$')]
+19:46:46.590 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-title-\\d+-input$')]
+19:46:46.595 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-title-\\d+-input$')]
+19:46:46.598 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-description-\\d+-input$')]
+19:46:46.602 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-description-\\d+-input$')]
+19:46:46.605 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-estimated-time-\\d+-input$')]
+19:46:46.608 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-estimated-time-\\d+-input$')]
+19:46:46.612 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-min-score-\\d+-input$')]
+19:46:46.615 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-min-score-\\d+-input$')]
+19:46:46.618 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-form-max-score-\\d+-input$')]
+19:46:46.622 | main | 🐛 DEBUG    | UI             | Check input value [re.compile('^create-course-exercise-form-max-score-\\d+-input$')]
+19:46:46.625 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-\\d+-save-button$')]
+19:46:46.628 | main | 🐛 DEBUG    | UI             | Check visibility [re.compile('^create-course-exercise-\\d+-box-toolbar-delete-exercise-button$')]
+19:46:46.631 | main | 🐛 DEBUG    | EXERCISE_WORKFLOW | Checking exercise save status
+19:46:46.631 | main | 🐛 DEBUG    | UI             | Check text [re.compile('^create-course-exercise-\\d+-save-status$')]
+19:46:46.733 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/b7dc846f-b69e-4fd6-8b38-77f7f427941f
+19:46:46.742 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/courses/b7dc846f-b69e-4fd6-8b38-77f7f427941f
+19:46:46.743 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/e9d92bea-145c-4d13-8abe-38c20c200661
+19:46:46.747 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/e9d92bea-145c-4d13-8abe-38c20c200661
+19:46:46.748 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/445a5e0b-6fa8-4d75-ab3d-4a69404770ae
+19:46:46.753 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/445a5e0b-6fa8-4d75-ab3d-4a69404770ae

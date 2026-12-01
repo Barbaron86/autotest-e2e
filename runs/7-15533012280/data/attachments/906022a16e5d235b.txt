@@ -1,0 +1,34 @@
+19:46:44.022 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+19:46:44.261 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+19:46:44.275 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+19:46:44.510 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+19:46:44.511 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='10f01b2d-19e8-4374-ba40-4401b4c3b080', email='e2e-edf34f52ba2c4cf8ac7ec6d1a65fbab1@example.com', last_name='Миронова', first_name='Никодим', middle_name='Ермолаевич'))
+19:46:44.751 | main | 💡 INFO     | AUTH           | Check non-empty access and refresh cookies in the browser context
+19:46:44.753 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-6dcae07a4508482b8c1b57e8fa6d443c.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+19:46:44.754 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+19:46:44.759 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+19:46:44.760 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-6dcae07a4508482b8c1b57e8fa6d443c.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+19:46:44.760 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='ce236443-d20d-4438-bb5c-2f59ef482611', filename='cover-6dcae07a4508482b8c1b57e8fa6d443c.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/ce236443-d20d-4438-bb5c-2f59ef482611/content')))
+19:46:44.760 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Интернет тысяча вскинуть.', max_score=60, min_score=0, description='Некоторый пропаганда мера. Валюта помолчать металл прошептать. Спичка хотеть райком горький покинуть полностью рай.', estimated_time='3 weeks', preview_file_id='ce236443-d20d-4438-bb5c-2f59ef482611', created_by_user_id='10f01b2d-19e8-4374-ba40-4401b4c3b080')
+19:46:44.761 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+19:46:44.767 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+19:46:44.767 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Интернет тысяча вскинуть.', max_score=60, min_score=0, description='Некоторый пропаганда мера. Валюта помолчать металл прошептать. Спичка хотеть райком горький покинуть полностью рай.', estimated_time='3 weeks', preview_file_id='ce236443-d20d-4438-bb5c-2f59ef482611', created_by_user_id='10f01b2d-19e8-4374-ba40-4401b4c3b080')
+19:46:44.767 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='a45f8d7a-561c-4d18-ad25-b049f7120561', title='Интернет тысяча вскинуть.', max_score=60, min_score=0, description='Некоторый пропаганда мера. Валюта помолчать металл прошептать. Спичка хотеть райком горький покинуть полностью рай.', estimated_time='3 weeks', preview_file=FileSchema(id='ce236443-d20d-4438-bb5c-2f59ef482611', filename='cover-6dcae07a4508482b8c1b57e8fa6d443c.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/ce236443-d20d-4438-bb5c-2f59ef482611/content')), created_by_user=UserSchema(id='10f01b2d-19e8-4374-ba40-4401b4c3b080', email='e2e-edf34f52ba2c4cf8ac7ec6d1a65fbab1@example.com', last_name='Миронова', first_name='Никодим', middle_name='Ермолаевич')))
+19:46:44.769 | main | 🐛 DEBUG    | UI             | Open CoursesListPage
+19:46:44.920 | main | 💡 INFO     | E2E            | Check protected cover response type and bytes against the uploaded sample
+19:46:44.929 | main | 💡 INFO     | E2E            | Check rendered course fields and image for a45f8d7a-561c-4d18-ad25-b049f7120561
+19:46:44.957 | main | 🐛 DEBUG    | UI             | Check image loaded [course-preview-image]
+19:46:44.993 | main | 🐛 DEBUG    | UI             | Check visibility [course-widget-title-text]
+19:46:45.001 | main | 🐛 DEBUG    | UI             | Check text [course-widget-title-text]
+19:46:45.006 | main | 🐛 DEBUG    | UI             | Check visibility [course-max-score-info-row-view-text]
+19:46:45.011 | main | 🐛 DEBUG    | UI             | Check text [course-max-score-info-row-view-text]
+19:46:45.016 | main | 🐛 DEBUG    | UI             | Check visibility [course-min-score-info-row-view-text]
+19:46:45.023 | main | 🐛 DEBUG    | UI             | Check text [course-min-score-info-row-view-text]
+19:46:45.030 | main | 🐛 DEBUG    | UI             | Check visibility [course-estimated-time-info-row-view-text]
+19:46:45.033 | main | 🐛 DEBUG    | UI             | Check text [course-estimated-time-info-row-view-text]
+19:46:45.040 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/a45f8d7a-561c-4d18-ad25-b049f7120561
+19:46:45.051 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/courses/a45f8d7a-561c-4d18-ad25-b049f7120561
+19:46:45.053 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/ce236443-d20d-4438-bb5c-2f59ef482611
+19:46:45.057 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/ce236443-d20d-4438-bb5c-2f59ef482611
+19:46:45.061 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/10f01b2d-19e8-4374-ba40-4401b4c3b080
+19:46:45.066 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/10f01b2d-19e8-4374-ba40-4401b4c3b080

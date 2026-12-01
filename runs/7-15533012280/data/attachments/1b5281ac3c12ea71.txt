@@ -1,0 +1,46 @@
+19:46:42.836 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+19:46:43.074 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+19:46:43.088 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+19:46:43.325 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+19:46:43.325 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='029ca634-13ef-4030-959f-88f8fba175b0', email='e2e-cddfeb0b1e4b413c977a45e952c5959b@example.com', last_name='Большакова', first_name='Яков', middle_name='Давидович'))
+19:46:43.567 | main | 💡 INFO     | AUTH           | Check non-empty access and refresh cookies in the browser context
+19:46:43.568 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-cda5e7b941b146c886254495fef88f2f.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+19:46:43.569 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+19:46:43.575 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+19:46:43.575 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-cda5e7b941b146c886254495fef88f2f.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+19:46:43.575 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='ff2b5626-d688-40e6-b47d-985617672008', filename='cover-cda5e7b941b146c886254495fef88f2f.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/ff2b5626-d688-40e6-b47d-985617672008/content')))
+19:46:43.576 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Исполнять смеяться построить палка ягода падаль валюта.', max_score=56, min_score=0, description='Теория одиннадцать растеряться. Ручей лететь советовать нервно мучительно деловой расстегнуть.\nАнализ носок правление полоска.', estimated_time='8 weeks', preview_file_id='ff2b5626-d688-40e6-b47d-985617672008', created_by_user_id='029ca634-13ef-4030-959f-88f8fba175b0')
+19:46:43.576 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+19:46:43.582 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+19:46:43.583 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Исполнять смеяться построить палка ягода падаль валюта.', max_score=56, min_score=0, description='Теория одиннадцать растеряться. Ручей лететь советовать нервно мучительно деловой расстегнуть.\nАнализ носок правление полоска.', estimated_time='8 weeks', preview_file_id='ff2b5626-d688-40e6-b47d-985617672008', created_by_user_id='029ca634-13ef-4030-959f-88f8fba175b0')
+19:46:43.583 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='891946fa-a2fd-4999-bdba-32064cb36b1f', title='Исполнять смеяться построить палка ягода падаль валюта.', max_score=56, min_score=0, description='Теория одиннадцать растеряться. Ручей лететь советовать нервно мучительно деловой расстегнуть.\nАнализ носок правление полоска.', estimated_time='8 weeks', preview_file=FileSchema(id='ff2b5626-d688-40e6-b47d-985617672008', filename='cover-cda5e7b941b146c886254495fef88f2f.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/ff2b5626-d688-40e6-b47d-985617672008/content')), created_by_user=UserSchema(id='029ca634-13ef-4030-959f-88f8fba175b0', email='e2e-cddfeb0b1e4b413c977a45e952c5959b@example.com', last_name='Большакова', first_name='Яков', middle_name='Давидович')))
+19:46:43.584 | main | 🐛 DEBUG    | UI             | Intercept GET /api/v1/courses?userId=029ca634-13ef-4030-959f-88f8fba175b0: respond with HTTP 500, times=1
+19:46:43.587 | main | 🐛 DEBUG    | UI             | Open CoursesListPage
+19:46:43.702 | main | 💡 INFO     | E2E            | Check controlled HTTP 500 prevents displaying the prepared course
+19:46:43.704 | main | 🐛 DEBUG    | UI             | Check hidden [courses-list-loading]
+19:46:43.726 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-error-alert]
+19:46:43.730 | main | 🐛 DEBUG    | UI             | Check text [courses-list-error-alert]
+19:46:43.734 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-retry-button]
+19:46:43.737 | main | 🐛 DEBUG    | UI             | Check enabled [courses-list-retry-button]
+19:46:43.741 | main | 🐛 DEBUG    | UI             | Check hidden [courses-list-results]
+19:46:43.748 | main | 🐛 DEBUG    | UI             | Click [courses-list-retry-button]
+19:46:43.791 | main | 💡 INFO     | E2E            | Check real course-list response restores course 891946fa-a2fd-4999-bdba-32064cb36b1f
+19:46:43.791 | main | 🐛 DEBUG    | UI             | Check hidden [courses-list-loading]
+19:46:43.805 | main | 🐛 DEBUG    | UI             | Check hidden [courses-list-error-alert]
+19:46:43.810 | main | 🐛 DEBUG    | UI             | Check hidden [courses-list-retry-button]
+19:46:43.815 | main | 💡 INFO     | E2E            | Check rendered course fields and image for 891946fa-a2fd-4999-bdba-32064cb36b1f
+19:46:43.818 | main | 🐛 DEBUG    | UI             | Check image loaded [course-preview-image]
+19:46:43.845 | main | 🐛 DEBUG    | UI             | Check visibility [course-widget-title-text]
+19:46:43.848 | main | 🐛 DEBUG    | UI             | Check text [course-widget-title-text]
+19:46:43.851 | main | 🐛 DEBUG    | UI             | Check visibility [course-max-score-info-row-view-text]
+19:46:43.855 | main | 🐛 DEBUG    | UI             | Check text [course-max-score-info-row-view-text]
+19:46:43.857 | main | 🐛 DEBUG    | UI             | Check visibility [course-min-score-info-row-view-text]
+19:46:43.862 | main | 🐛 DEBUG    | UI             | Check text [course-min-score-info-row-view-text]
+19:46:43.866 | main | 🐛 DEBUG    | UI             | Check visibility [course-estimated-time-info-row-view-text]
+19:46:43.869 | main | 🐛 DEBUG    | UI             | Check text [course-estimated-time-info-row-view-text]
+19:46:43.873 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/891946fa-a2fd-4999-bdba-32064cb36b1f
+19:46:43.881 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/courses/891946fa-a2fd-4999-bdba-32064cb36b1f
+19:46:43.883 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/ff2b5626-d688-40e6-b47d-985617672008
+19:46:43.887 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/ff2b5626-d688-40e6-b47d-985617672008
+19:46:43.889 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/029ca634-13ef-4030-959f-88f8fba175b0
+19:46:43.895 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/029ca634-13ef-4030-959f-88f8fba175b0
