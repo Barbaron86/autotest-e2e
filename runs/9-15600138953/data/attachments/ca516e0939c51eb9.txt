@@ -1,0 +1,9 @@
+curl --request DELETE \
+  http://127.0.0.1:8000/api/v1/users/57476cf9-9446-4198-bbf6-746baae65648 \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1NzQ3NmNmOS05NDQ2LTQxOTgtYmJmNi03NDZiYWFlNjU2NDgiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MjEyOTgzLCJleHAiOjE3OTYyMTQ3ODMsImp0aSI6ImMwZmEzYmZjLTMwZDQtNGZkZS04ODA4LTc4ZmU5ZTU3NTk2MSJ9.mBzRxi-712gBR3i47W0_2LqA2JoUE9fdTorhg01VviY'

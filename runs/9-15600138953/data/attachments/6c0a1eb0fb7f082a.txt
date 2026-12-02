@@ -1,0 +1,34 @@
+12:03:10.326 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+12:03:10.606 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+12:03:10.633 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+12:03:10.908 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+12:03:10.909 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='0b1f4577-0d8b-4c5f-b460-62cfd6295513', email='e2e-5d94d4df18c64c0080d5987edf3a761d@example.com', last_name='Михеев', first_name='Харлампий', middle_name='Феофанович'))
+12:03:11.188 | main | 💡 INFO     | AUTH           | Check non-empty access and refresh cookies in the browser context
+12:03:11.190 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-4abe7b77c8a14b48b9ff98ce7a26c5f1.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+12:03:11.191 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+12:03:11.198 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+12:03:11.199 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-4abe7b77c8a14b48b9ff98ce7a26c5f1.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+12:03:11.199 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='509e30e2-1993-4757-b63f-cb79d7b200e7', filename='cover-4abe7b77c8a14b48b9ff98ce7a26c5f1.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/509e30e2-1993-4757-b63f-cb79d7b200e7/content')))
+12:03:11.200 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Изредка вытаскивать экзамен выраженный темнеть.', max_score=74, min_score=0, description='Бочок устройство пересечь оборот сходить снимать похороны выбирать. Страсть четыре невыносимый лететь ученый тревога.\nСверкающий ломать выражение карман а социалистический мелькнуть головка.', estimated_time='2 weeks', preview_file_id='509e30e2-1993-4757-b63f-cb79d7b200e7', created_by_user_id='0b1f4577-0d8b-4c5f-b460-62cfd6295513')
+12:03:11.200 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+12:03:11.208 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+12:03:11.209 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Изредка вытаскивать экзамен выраженный темнеть.', max_score=74, min_score=0, description='Бочок устройство пересечь оборот сходить снимать похороны выбирать. Страсть четыре невыносимый лететь ученый тревога.\nСверкающий ломать выражение карман а социалистический мелькнуть головка.', estimated_time='2 weeks', preview_file_id='509e30e2-1993-4757-b63f-cb79d7b200e7', created_by_user_id='0b1f4577-0d8b-4c5f-b460-62cfd6295513')
+12:03:11.209 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='f8df9e2f-d5ee-4a81-b694-cc9d8cdbb6eb', title='Изредка вытаскивать экзамен выраженный темнеть.', max_score=74, min_score=0, description='Бочок устройство пересечь оборот сходить снимать похороны выбирать. Страсть четыре невыносимый лететь ученый тревога.\nСверкающий ломать выражение карман а социалистический мелькнуть головка.', estimated_time='2 weeks', preview_file=FileSchema(id='509e30e2-1993-4757-b63f-cb79d7b200e7', filename='cover-4abe7b77c8a14b48b9ff98ce7a26c5f1.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/509e30e2-1993-4757-b63f-cb79d7b200e7/content')), created_by_user=UserSchema(id='0b1f4577-0d8b-4c5f-b460-62cfd6295513', email='e2e-5d94d4df18c64c0080d5987edf3a761d@example.com', last_name='Михеев', first_name='Харлампий', middle_name='Феофанович')))
+12:03:11.211 | main | 🐛 DEBUG    | UI             | Open CoursesListPage
+12:03:11.400 | main | 💡 INFO     | E2E            | Check protected cover response type and bytes against the uploaded sample
+12:03:11.404 | main | 💡 INFO     | E2E            | Check rendered course fields and image for f8df9e2f-d5ee-4a81-b694-cc9d8cdbb6eb
+12:03:11.439 | main | 🐛 DEBUG    | UI             | Check image loaded [course-preview-image]
+12:03:11.481 | main | 🐛 DEBUG    | UI             | Check visibility [course-widget-title-text]
+12:03:11.485 | main | 🐛 DEBUG    | UI             | Check text [course-widget-title-text]
+12:03:11.492 | main | 🐛 DEBUG    | UI             | Check visibility [course-max-score-info-row-view-text]
+12:03:11.496 | main | 🐛 DEBUG    | UI             | Check text [course-max-score-info-row-view-text]
+12:03:11.500 | main | 🐛 DEBUG    | UI             | Check visibility [course-min-score-info-row-view-text]
+12:03:11.506 | main | 🐛 DEBUG    | UI             | Check text [course-min-score-info-row-view-text]
+12:03:11.511 | main | 🐛 DEBUG    | UI             | Check visibility [course-estimated-time-info-row-view-text]
+12:03:11.515 | main | 🐛 DEBUG    | UI             | Check text [course-estimated-time-info-row-view-text]
+12:03:11.521 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/f8df9e2f-d5ee-4a81-b694-cc9d8cdbb6eb
+12:03:11.533 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/courses/f8df9e2f-d5ee-4a81-b694-cc9d8cdbb6eb
+12:03:11.536 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/509e30e2-1993-4757-b63f-cb79d7b200e7
+12:03:11.541 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/509e30e2-1993-4757-b63f-cb79d7b200e7
+12:03:11.545 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/0b1f4577-0d8b-4c5f-b460-62cfd6295513
+12:03:11.553 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/0b1f4577-0d8b-4c5f-b460-62cfd6295513

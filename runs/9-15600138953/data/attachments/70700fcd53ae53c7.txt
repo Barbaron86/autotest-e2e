@@ -1,0 +1,55 @@
+12:03:16.162 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+12:03:16.440 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+12:03:16.457 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+12:03:16.732 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+12:03:16.733 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='aff4bc55-c3f0-404d-a972-02815e569657', email='e2e-40a2a0b527734e56804f1c66562058b3@example.com', last_name='Чернов', first_name='Нинель', middle_name='Андреевна'))
+12:03:17.015 | main | 💡 INFO     | AUTH           | Check non-empty access and refresh cookies in the browser context
+12:03:17.018 | main | 🐛 DEBUG    | UI             | Open ProfilePage
+12:03:17.126 | main | 🐛 DEBUG    | UI             | Click [navigation-navbar-profile-button]
+12:03:17.470 | main | 🐛 DEBUG    | MODELS         | Expected displayed profile | UserSchema(id='aff4bc55-c3f0-404d-a972-02815e569657', email='e2e-40a2a0b527734e56804f1c66562058b3@example.com', last_name='Чернов', first_name='Нинель', middle_name='Андреевна')
+12:03:17.470 | main | 🐛 DEBUG    | UI             | Check hidden [profile-load-error-alert]
+12:03:17.476 | main | 🐛 DEBUG    | UI             | Check hidden [profile-retry-button]
+12:03:17.482 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-first-name-input]
+12:03:17.488 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-last-name-input]
+12:03:17.492 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-middle-name-input]
+12:03:17.497 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-email-input]
+12:03:17.501 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-app-title-text]
+12:03:17.505 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-app-title-text]
+12:03:17.511 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-welcome-title-text]
+12:03:17.516 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-welcome-title-text]
+12:03:17.521 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-profile-button]
+12:03:17.525 | main | 🐛 DEBUG    | UI             | Fill input [profile-form-first-name-input]
+12:03:17.541 | main | 🐛 DEBUG    | UI             | Click [profile-save-button]
+12:03:17.618 | main | 🐛 DEBUG    | UI             | Check text [profile-saved-alert]
+12:03:17.624 | main | 🐛 DEBUG    | UI             | Check hidden [profile-save-error-alert]
+12:03:17.629 | main | 🐛 DEBUG    | MODELS         | Expected displayed profile | UserSchema(id='aff4bc55-c3f0-404d-a972-02815e569657', email='e2e-40a2a0b527734e56804f1c66562058b3@example.com', last_name='Чернов', first_name='Нинель Амос', middle_name='Андреевна')
+12:03:17.629 | main | 🐛 DEBUG    | UI             | Check hidden [profile-load-error-alert]
+12:03:17.632 | main | 🐛 DEBUG    | UI             | Check hidden [profile-retry-button]
+12:03:17.637 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-first-name-input]
+12:03:17.642 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-last-name-input]
+12:03:17.650 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-middle-name-input]
+12:03:17.655 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-email-input]
+12:03:17.659 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-app-title-text]
+12:03:17.664 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-app-title-text]
+12:03:17.668 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-welcome-title-text]
+12:03:17.673 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-welcome-title-text]
+12:03:17.679 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-profile-button]
+12:03:17.684 | main | 💡 INFO     | HTTP           | → GET /api/v1/users/me
+12:03:17.688 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/users/me
+12:03:17.689 | main | 🐛 DEBUG    | MODELS         | Actual user | UserSchema(id='aff4bc55-c3f0-404d-a972-02815e569657', email='e2e-40a2a0b527734e56804f1c66562058b3@example.com', last_name='Чернов', first_name='Нинель Амос', middle_name='Андреевна')
+12:03:17.689 | main | 🐛 DEBUG    | MODELS         | Expected user | UserSchema(id='aff4bc55-c3f0-404d-a972-02815e569657', email='e2e-40a2a0b527734e56804f1c66562058b3@example.com', last_name='Чернов', first_name='Нинель Амос', middle_name='Андреевна')
+12:03:17.690 | main | 🐛 DEBUG    | UI             | Reload ProfilePage
+12:03:17.733 | main | 🐛 DEBUG    | MODELS         | Expected displayed profile | UserSchema(id='aff4bc55-c3f0-404d-a972-02815e569657', email='e2e-40a2a0b527734e56804f1c66562058b3@example.com', last_name='Чернов', first_name='Нинель Амос', middle_name='Андреевна')
+12:03:17.733 | main | 🐛 DEBUG    | UI             | Check hidden [profile-load-error-alert]
+12:03:17.779 | main | 🐛 DEBUG    | UI             | Check hidden [profile-retry-button]
+12:03:17.803 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-first-name-input]
+12:03:17.811 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-last-name-input]
+12:03:17.815 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-middle-name-input]
+12:03:17.821 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-email-input]
+12:03:17.825 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-app-title-text]
+12:03:17.829 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-app-title-text]
+12:03:17.832 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-welcome-title-text]
+12:03:17.836 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-welcome-title-text]
+12:03:17.839 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-profile-button]
+12:03:17.845 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/aff4bc55-c3f0-404d-a972-02815e569657
+12:03:17.853 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/aff4bc55-c3f0-404d-a972-02815e569657

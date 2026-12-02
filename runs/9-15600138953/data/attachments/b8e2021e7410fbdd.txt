@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/courses \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwYWU1NTFmNi1kYjBjLTQ1NDEtYTY3Mi05NmE4M2EwNmVhY2EiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MjEyOTg1LCJleHAiOjE3OTYyMTQ3ODUsImp0aSI6ImFlMTUyNmZhLTNjYzgtNDFkOC1hNTdjLTY3YzQzMDg5OGI0YyJ9.S3BioGcNjFv1A3bYRwHbbqA_bLnAIFIvmsOgaJIhmp4' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Помимо плод юный полюбить около пятеро.","maxScore":59,"minScore":0,"description":"Вывести возможно вообще кидать задержать чувство. Заявление инструкция указанный художественный упор.\nПламя пространство столетие ребятишки мера. Неудобно написать адвокат иной редактор.","estimatedTime":"4 weeks","previewFileId":"408f189e-cfcc-44b2-92bf-e980bf069929","createdByUserId":"0ae551f6-db0c-4541-a672-96a83a06eaca"}'

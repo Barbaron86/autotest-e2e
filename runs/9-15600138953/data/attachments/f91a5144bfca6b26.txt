@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/courses \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZWY2MzIxMC00N2NiLTRkZTAtOGExZi1hMmM5MDEzZTNjODMiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MjEyOTg3LCJleHAiOjE3OTYyMTQ3ODcsImp0aSI6IjBmMmY4Nzc4LTBkNzAtNDEyNi1hYzZhLWMyMWQ0YTRiOGI3ZSJ9._xr8ThiW-3mvZS3uvigINniqjtlXVJDQ7StehKTAVjs' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Аллея отметить спичка командир слать страсть мучительно.","maxScore":71,"minScore":0,"description":"Сустав чем анализ славный медицина. Зима вперед добиться премьера. Вздрагивать порода плод достоинство. Уничтожение означать необычный стакан интернет набор правление.","estimatedTime":"3 weeks","previewFileId":"3c3f733e-cd57-4499-a576-8cc00a2c478c","createdByUserId":"aef63210-47cb-4de0-8a1f-a2c9013e3c83"}'

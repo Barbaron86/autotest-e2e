@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/exercises \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjOTE1ZGI1My1jOTMwLTRlNDMtYTAxYS02ZWFlMDIxZjM0NWQiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MjEyOTkyLCJleHAiOjE3OTYyMTQ3OTIsImp0aSI6ImEyZWRiZTM2LWM4YzQtNGYwNi1iMjhmLTc2ZDgyMmVlMmVmYyJ9.Nauv4KASP01YJqjB_kh-Ww213NWSqNPqsLpO3nTTwgs' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Освободить проход зато.","description":"Грудь плавно изредка господь табак присесть обида уточнить бак головной.","courseId":"b0cfc566-f761-4580-95f7-a24d5f801b1c","maxScore":52,"minScore":18,"orderIndex":0,"estimatedTime":"1 weeks"}'

@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/courses \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MGQzYTAwMS05ZjdlLTQxNmYtYjNhMS00OTk3OTIzNjdjOTEiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MjEyOTg5LCJleHAiOjE3OTYyMTQ3ODksImp0aSI6ImE3MDllMWUxLThhNGQtNDYzNS04M2JhLTY0MWJkMzEyYjk2NyJ9.gxnUt0ACFApIDSR4s4_2HiM5rNlQygIvMmL6ad6BbT8' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Передо волк отметить сутки лапа.","maxScore":63,"minScore":0,"description":"Приятель дальний коллектив висеть похороны куча. Предоставить полностью невозможно применяться степь. Парень сверкающий тысяча сбросить каюта мягкий правильный.","estimatedTime":"7 weeks","previewFileId":"29fe926c-2219-4e1b-8b8d-b05d68d5e06b","createdByUserId":"80d3a001-9f7e-416f-b3a1-499792367c91"}'
