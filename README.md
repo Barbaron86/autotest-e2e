@@ -153,30 +153,36 @@ sequenceDiagram
 
 ```text
 autotest-e2e/
-├── clients/                 # Domain clients, HTTPX transport and Pydantic schemas
-├── pages/                   # Navigation, page actions and browser response waits
-├── components/              # Forms, cards, dialogs and navigation components
-├── elements/                # Locators, actions and retrying Playwright checks
-├── fixtures/                # Accounts, sessions, data setup, routing and cleanup
-├── testdata/                # Factories and upload images
+├── clients/                           # Domain API clients, HTTPX transport and Pydantic schemas
+├── pages/                             # Navigation, page actions and browser response waits
+├── components/                        # Forms, cards, dialogs and navigation
+├── elements/                          # Locators, actions and Playwright checks
+├── fixtures/                          # Test data setup, sessions, routing and cleanup
+├── testdata/                          # Data factories and cover images
 ├── tests/
 │   ├── e2e/
-│   │   ├── authentication/  # Registration, login and login recovery
-│   │   ├── courses/         # Courses, covers, exercises and list recovery
-│   │   └── users/           # Profile editing and recovery
-│   └── unit/                # Isolated infrastructure checks
+│   │   ├── authentication/            # Registration, login and login recovery
+│   │   ├── courses/                   # Courses, covers, exercises and list recovery
+│   │   └── users/                     # Profile editing and recovery
+│   └── unit/                          # Isolated infrastructure checks
 ├── tools/
-│   ├── assertions/          # Business checks, schemas and comparison helpers
-│   ├── allure/              # Browser artifacts, environment and per-test logs
-│   ├── http/curl.py         # cURL generation from HTTPX requests
-│   ├── error_messages.py    # Backend messages and mock response messages
-│   └── routes.py            # UI routes and API resource prefixes
-├── .github/                 # CI workflow and Allure history publication script
-├── .env.example             # UI/API addresses and HTTP timeout
-├── config.py                # Typed settings
-├── conftest.py              # Fixture and reporting plugins
-├── pyproject.toml           # Dependencies, markers, Ruff and mypy settings
-└── poetry.lock              # Resolved package versions
+│   ├── assertions/                    # Business checks and comparison helpers
+│   ├── allure/                        # Browser artifacts, test logs and environment metadata
+│   ├── http/
+│   │   └── curl.py                    # cURL generation from HTTPX requests
+│   ├── error_messages.py              # Backend and mocked error messages
+│   ├── routes.py                      # UI routes and API resource prefixes
+│   └── routing.py                     # ApiMock for Playwright request interception
+├── .github/
+│   ├── workflows/
+│   │   └── ci.yml                     # Checks, test runs and report publication
+│   └── scripts/
+│       └── generate-allure-report.sh  # Allure report generation and history
+├── .env.example                       # UI and API addresses and HTTP timeout
+├── config.py                          # Typed settings
+├── conftest.py                        # pytest plugins and hooks
+├── pyproject.toml                     # Dependencies and tool settings
+└── poetry.lock                        # Resolved dependency versions
 ```
 
 ## ▶️ Running Tests
