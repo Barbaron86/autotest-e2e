@@ -1,5 +1,6 @@
-from collections.abc import Iterator
+from collections.abc import Callable
 from dataclasses import dataclass
+from functools import partial
 
 import pytest
 
@@ -8,11 +9,12 @@ from clients.courses.courses_schema import CreateCourseRequestSchema, CreateCour
 from clients.exercises.exercises_client import ExercisesClient
 from clients.exercises.exercises_schema import ExerciseSchema
 from fixtures.files import FileFixture
-from fixtures.resources import CreatedCourseId, clean_owned_resource
+from fixtures.resources import CreatedCourseId, delete_owned_resource
 from fixtures.users import UserFixture
 from testdata.factories import CourseFormData, generate_exercise_request
 from tools.assertions.courses import assert_create_course_response
 from tools.assertions.exercises import assert_create_exercise_response
+from tools.cleanup import CleanupManager
 from tools.fakers import different_sentence
 
 
@@ -23,34 +25,64 @@ class CourseFixture:
 
 
 @pytest.fixture
-def function_course(
-    courses_client: CoursesClient, function_user: UserFixture, function_file: FileFixture
-) -> Iterator[CourseFixture]:
-    """Готовит курс с обложкой от имени тестового аккаунта.
+def create_course(
+    courses_client: CoursesClient,
+    function_user: UserFixture,
+    create_file: Callable[[], FileFixture],
+    cleanup_manager: CleanupManager,
+) -> Callable[[CourseFormData], CourseFixture]:
+    """Возвращает фабрику для создания курсов с обложками.
 
-    Минимальный ID разбирается до проверки полной модели ответа, чтобы
-    удаление курса было зарегистрировано даже при ошибке этой проверки.
+    При каждом вызове фабрика загружает обложку и создаёт курс по данным
+    формы. Удаление курса регистрируется по UUID до проверки полной модели
+    ответа. При очистке курс удаляется раньше его обложки.
 
     Args:
         courses_client: Клиент курсов тестового аккаунта.
-        function_user: Данные владельца курса.
-        function_file: Загруженная обложка владельца.
+        function_user: Данные владельца создаваемого курса.
+        create_file: Фабрика загрузки обложки с регистрацией её удаления.
+        cleanup_manager: Менеджер очистки текущего теста.
 
-    Yields:
-        Исходный запрос и проверенный ответ создания курса. После теста курс
-        удаляется по ID.
+    Returns:
+        Функция, которая принимает данные формы и возвращает запрос
+        создания курса и проверенный ответ API.
     """
-    request = CourseFormData(min_score=0).create_request(
-        preview_file_id=function_file.response.file.id,
-        created_by_user_id=function_user.response.user.id,
-    )
-    response = courses_client.create_course_api(request)
-    response.raise_for_status()
-    course_id = CreatedCourseId.model_validate_json(response.content).id
-    with clean_owned_resource(course_id, courses_client.delete_course_api):
+
+    def factory(form_data: CourseFormData) -> CourseFixture:
+        """Создаёт курс по данным формы и регистрирует его удаление."""
+
+        file = create_file()
+
+        request = form_data.create_request(
+            preview_file_id=file.response.file.id,
+            created_by_user_id=function_user.response.user.id,
+        )
+        response = courses_client.create_course_api(request)
+        response.raise_for_status()
+
+        course_id = CreatedCourseId.model_validate_json(response.content).id
+
+        cleanup_manager.register(partial(delete_owned_resource, course_id, courses_client.delete_course_api))
+
         created = CreateCourseResponseSchema.model_validate_json(response.content)
         assert_create_course_response(request, created)
-        yield CourseFixture(request, created)
+
+        return CourseFixture(request, created)
+
+    return factory
+
+
+@pytest.fixture
+def function_course(create_course: Callable[[CourseFormData], CourseFixture]) -> CourseFixture:
+    """Готовит курс с обложкой и минимальным баллом 0.
+
+    Args:
+        create_course: Фабрика создания курса с регистрацией очистки.
+
+    Returns:
+        Запрос создания курса и проверенный ответ API.
+    """
+    return create_course(CourseFormData(min_score=0))
 
 
 @pytest.fixture

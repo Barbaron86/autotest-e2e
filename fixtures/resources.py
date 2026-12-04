@@ -1,5 +1,4 @@
-from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from collections.abc import Callable
 from http import HTTPStatus
 
 from httpx import Response
@@ -39,17 +38,3 @@ def delete_owned_resource(resource_id: str, delete: Callable[[str], Response]) -
     response = delete(resource_id)
     if response.status_code != HTTPStatus.NOT_FOUND:
         response.raise_for_status()
-
-
-@contextmanager
-def clean_owned_resource(resource_id: str, delete: Callable[[str], Response]) -> Iterator[None]:
-    """Удаляет ресурс при выходе из контекста, включая выход с исключением.
-
-    Args:
-        resource_id: Идентификатор ресурса, созданного текущим тестом.
-        delete: Метод клиента, которому передаётся ID для удаления.
-    """
-    try:
-        yield
-    finally:
-        delete_owned_resource(resource_id, delete)

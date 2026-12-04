@@ -17,6 +17,7 @@ pytest_plugins = (
     "fixtures.browsers",
     "fixtures.pages",
     "fixtures.ui_courses",
+    "fixtures.cleanup",
     "tools.allure.logs",
 )
 
