@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/exercises \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlZDUzNjY4Zi1hZGIyLTQxZDctYjVlMi05MGZjMDQzYmI0ZDIiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MzkxMTMwLCJleHAiOjE3OTYzOTI5MzAsImp0aSI6IjQzMzAyNTNlLTE0ODQtNDliNy1iMDllLWFjYjM0ODAxZTMzNCJ9.h3A-qu2GubOi9qfB3JUBOPrQ5gBFO_kb5Eb97G2r-P8' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Отъезд о вскинуть правление важный спорт ученый салон.","description":"Задержать развитый магазин изредка рассуждение правление обида отражение другой заявление интернет.","courseId":"5d3fc9b3-6e36-46d9-8bca-eb10cbc60d29","maxScore":77,"minScore":24,"orderIndex":0,"estimatedTime":"6 weeks"}'

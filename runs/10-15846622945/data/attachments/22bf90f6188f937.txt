@@ -1,0 +1,64 @@
+13:32:08.446 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+13:32:08.689 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+13:32:08.703 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+13:32:08.952 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+13:32:08.953 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='b7ae2f0f-76b6-4d2a-addd-572278bd0d6a', email='e2e-c5108d2aa6754977a6656fee8958b67e@example.com', last_name='Беляков', first_name='Эмилия', middle_name='Борисович'))
+13:32:09.205 | main | 💡 INFO     | AUTH           | Check non-empty access and refresh cookies in the browser context
+13:32:09.208 | main | 🐛 DEBUG    | UI             | Open CreateCoursePage
+13:32:09.277 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-title-input]
+13:32:09.377 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-title-input]
+13:32:09.383 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-estimated-time-input]
+13:32:09.406 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-estimated-time-input]
+13:32:09.412 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-description-input]
+13:32:09.447 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-description-input]
+13:32:09.456 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-max-score-input]
+13:32:09.483 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-max-score-input]
+13:32:09.492 | main | 🐛 DEBUG    | UI             | Fill input [create-course-form-min-score-input]
+13:32:09.517 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-min-score-input]
+13:32:09.525 | main | 🐛 DEBUG    | UI             | Select file [create-course-preview-image-upload-widget-input]
+13:32:09.544 | main | 🐛 DEBUG    | UI             | Check image loaded [create-course-preview-image-upload-widget-preview-image]
+13:32:09.607 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-preview-image-upload-widget-remove-button]
+13:32:09.612 | main | 🐛 DEBUG    | UI             | Save new course with cover
+13:32:09.614 | main | 🐛 DEBUG    | UI             | Click [create-course-toolbar-create-course-button]
+13:32:09.700 | main | 💡 INFO     | E2E            | Check that the cover upload can proceed to course creation
+13:32:09.717 | main | 💡 INFO     | E2E            | Check the browser responses for uploading a cover and creating a course
+13:32:09.721 | main | 💡 INFO     | E2E            | Check that the browser sent the expected course fields, owner and cover
+13:32:09.721 | main | 🐛 DEBUG    | MODELS         | Actual browser course request | CreateCourseRequestSchema(title='Ведь очко покидать обида разнообразный ягода ремень развитый.', max_score=58, min_score=0, description='Ботинок терапия блин угол. Анализ растеряться район июнь разнообразный.\nСходить тревога кожа жить. Карман около висеть академик запустить торговля.', estimated_time='3 weeks', preview_file_id='d0b5cad1-b2fa-404b-a04c-f65a61271851', created_by_user_id='b7ae2f0f-76b6-4d2a-addd-572278bd0d6a')
+13:32:09.721 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Ведь очко покидать обида разнообразный ягода ремень развитый.', max_score=58, min_score=0, description='Ботинок терапия блин угол. Анализ растеряться район июнь разнообразный.\nСходить тревога кожа жить. Карман около висеть академик запустить торговля.', estimated_time='3 weeks', preview_file_id='d0b5cad1-b2fa-404b-a04c-f65a61271851', created_by_user_id='b7ae2f0f-76b6-4d2a-addd-572278bd0d6a')
+13:32:09.722 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='827e2183-813d-4f6d-997d-a2451adc9e36', title='Ведь очко покидать обида разнообразный ягода ремень развитый.', max_score=58, min_score=0, description='Ботинок терапия блин угол. Анализ растеряться район июнь разнообразный.\nСходить тревога кожа жить. Карман около висеть академик запустить торговля.', estimated_time='3 weeks', preview_file=FileSchema(id='d0b5cad1-b2fa-404b-a04c-f65a61271851', filename='cover.png', directory='previews', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/d0b5cad1-b2fa-404b-a04c-f65a61271851/content')), created_by_user=UserSchema(id='b7ae2f0f-76b6-4d2a-addd-572278bd0d6a', email='e2e-c5108d2aa6754977a6656fee8958b67e@example.com', last_name='Беляков', first_name='Эмилия', middle_name='Борисович')))
+13:32:09.723 | main | 💡 INFO     | HTTP           | → GET /api/v1/courses/827e2183-813d-4f6d-997d-a2451adc9e36
+13:32:09.729 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/courses/827e2183-813d-4f6d-997d-a2451adc9e36
+13:32:09.730 | main | 💡 INFO     | E2E            | Check persisted course 827e2183-813d-4f6d-997d-a2451adc9e36 and its owner
+13:32:09.730 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Ведь очко покидать обида разнообразный ягода ремень развитый.', max_score=58, min_score=0, description='Ботинок терапия блин угол. Анализ растеряться район июнь разнообразный.\nСходить тревога кожа жить. Карман около висеть академик запустить торговля.', estimated_time='3 weeks', preview_file_id='d0b5cad1-b2fa-404b-a04c-f65a61271851', created_by_user_id='b7ae2f0f-76b6-4d2a-addd-572278bd0d6a')
+13:32:09.730 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='827e2183-813d-4f6d-997d-a2451adc9e36', title='Ведь очко покидать обида разнообразный ягода ремень развитый.', max_score=58, min_score=0, description='Ботинок терапия блин угол. Анализ растеряться район июнь разнообразный.\nСходить тревога кожа жить. Карман около висеть академик запустить торговля.', estimated_time='3 weeks', preview_file=FileSchema(id='d0b5cad1-b2fa-404b-a04c-f65a61271851', filename='cover.png', directory='previews', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/d0b5cad1-b2fa-404b-a04c-f65a61271851/content')), created_by_user=UserSchema(id='b7ae2f0f-76b6-4d2a-addd-572278bd0d6a', email='e2e-c5108d2aa6754977a6656fee8958b67e@example.com', last_name='Беляков', first_name='Эмилия', middle_name='Борисович')))
+13:32:09.732 | main | 💡 INFO     | HTTP           | → GET /api/v1/files/d0b5cad1-b2fa-404b-a04c-f65a61271851/content
+13:32:09.740 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/files/d0b5cad1-b2fa-404b-a04c-f65a61271851/content
+13:32:09.741 | main | 💡 INFO     | E2E            | Check stored cover content type and bytes
+13:32:09.741 | main | 💡 INFO     | E2E            | Check that the editor opens for course 827e2183-813d-4f6d-997d-a2451adc9e36
+13:32:09.741 | main | 🐛 DEBUG    | UI             | Check URL for CreateCoursePage
+13:32:09.753 | main | 🐛 DEBUG    | UI             | Reload CreateCoursePage
+13:32:09.801 | main | 💡 INFO     | E2E            | Check form fields and loaded cover after reloading course 827e2183-813d-4f6d-997d-a2451adc9e36
+13:32:09.801 | main | 💡 INFO     | E2E            | Check that the editor opens for course 827e2183-813d-4f6d-997d-a2451adc9e36
+13:32:09.801 | main | 🐛 DEBUG    | UI             | Check URL for CreateCoursePage
+13:32:09.842 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-title-input]
+13:32:09.878 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-title-input]
+13:32:09.895 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-estimated-time-input]
+13:32:09.899 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-estimated-time-input]
+13:32:09.903 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-description-input]
+13:32:09.909 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-description-input]
+13:32:09.912 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-max-score-input]
+13:32:09.916 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-max-score-input]
+13:32:09.918 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-form-min-score-input]
+13:32:09.921 | main | 🐛 DEBUG    | UI             | Check input value [create-course-form-min-score-input]
+13:32:09.924 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-preview-image-upload-widget-info-icon]
+13:32:09.926 | main | 🐛 DEBUG    | UI             | Check text [create-course-preview-image-upload-widget-info-title-text]
+13:32:09.929 | main | 🐛 DEBUG    | UI             | Check text [create-course-preview-image-upload-widget-info-description-text]
+13:32:09.932 | main | 🐛 DEBUG    | UI             | Check visibility [create-course-preview-image-upload-widget-upload-button]
+13:32:09.935 | main | 🐛 DEBUG    | UI             | Check image loaded [create-course-preview-image-upload-widget-preview-image]
+13:32:09.958 | main | 🐛 DEBUG    | UI             | Check hidden [create-course-preview-image-upload-widget-remove-button]
+13:32:09.964 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/827e2183-813d-4f6d-997d-a2451adc9e36
+13:32:09.972 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/courses/827e2183-813d-4f6d-997d-a2451adc9e36
+13:32:09.973 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/d0b5cad1-b2fa-404b-a04c-f65a61271851
+13:32:09.976 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/d0b5cad1-b2fa-404b-a04c-f65a61271851
+13:32:09.977 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/b7ae2f0f-76b6-4d2a-addd-572278bd0d6a
+13:32:09.982 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/b7ae2f0f-76b6-4d2a-addd-572278bd0d6a

@@ -1,0 +1,17 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"Меняет поля и обложку через UI, проверяет GET и повторное открытие редактора.","807","Edit a course and replace its cover","E2E","2026-12-04","passed","2026-12-04","Course editor","Courses","",""
+"Проверяет, что правки упражнения требуют отдельного сохранения.
+
+    Сценарий подтверждает через API, что до первого сохранения существует
+    только черновик и что сохранение курса не применяет правки упражнения.
+    ","982","Save an exercise independently of course details","E2E","2026-12-04","passed","2026-12-04","Exercise editor","Exercises","",""
+"Повторяет UI-вход после подменённого HTTP 500 и проверяет аккаунт реального сервера.","772","Log in successfully after a temporary server error","E2E","2026-12-04","passed","2026-12-04","Registration and sign-in","Authentication","",""
+"Удаляет одно из двух упражнений и проверяет сохранность второго после обновления страницы.","654","Delete one exercise and keep the course and its other exercise","E2E","2026-12-04","passed","2026-12-04","Exercise editor","Exercises","",""
+"Проверяет исчезновение курса, его обложки и упражнения после удаления в UI.","738","Delete a course and its dependent resources from the courses list","E2E","2026-12-04","passed","2026-12-04","Course list","Courses","",""
+"Проверяет через API и перезагрузку редактора курс, созданный в UI.","753","Create a course with its cover through UI and verify API persistence","E2E","2026-12-04","passed","2026-12-04","Course editor","Courses","",""
+"Сохраняет введённое имя при ошибке PATCH и успешно повторяет Save.","533","Save the retained profile changes after a server error","E2E","2026-12-04","passed","2026-12-04","Personal details","Profile","",""
+"Сверяет карточку курса из API и байты обложки, полученные браузером.","227","Show an API-created course and its cover to the owner","E2E","2026-12-04","passed","2026-12-04","Course list","Courses","",""
+"Проверяет обновление имени в профиле, шапке приложения и API.","601","Update first name through the profile and keep it after reload","E2E","2026-12-04","passed","2026-12-04","Personal details","Profile","",""
+"После подменённого HTTP 500 повторно загружает реальный курс через Retry.","313","Reload courses through Retry after a server error","E2E","2026-12-04","passed","2026-12-04","Course list","Courses","",""
+"Проверяет регистрацию, сохранение сессии и повторный вход через формы UI.","1793","Register through UI, sign out and log in to the same account","E2E","2026-12-04","passed","2026-12-04","Registration and sign-in","Authentication","",""
+"После ошибки GET профиля загружает данные того же аккаунта кнопкой Retry.","517","Load the profile after a server error using Retry","E2E","2026-12-04","passed","2026-12-04","Personal details","Profile","",""

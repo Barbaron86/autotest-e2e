@@ -1,0 +1,34 @@
+13:32:14.833 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+13:32:15.074 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+13:32:15.087 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+13:32:15.329 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+13:32:15.330 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='05cbba34-4c6b-47ef-b9bf-7e5d055b4300', email='e2e-67b29d45acfb46af85118930386c0268@example.com', last_name='Мартынова', first_name='Илья', middle_name='Адрианович'))
+13:32:15.574 | main | 💡 INFO     | AUTH           | Check non-empty access and refresh cookies in the browser context
+13:32:15.576 | main | 🐛 DEBUG    | MODELS         | Create file request | CreateFileRequestSchema(filename='cover-e640dc7d77cf458984d4ddee340c0947.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+13:32:15.577 | main | 💡 INFO     | HTTP           | → POST /api/v1/files
+13:32:15.582 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/files
+13:32:15.582 | main | 🐛 DEBUG    | MODELS         | Expected file request | CreateFileRequestSchema(filename='cover-e640dc7d77cf458984d4ddee340c0947.png', directory='tests', upload_file=PosixPath('/home/runner/work/autotest-e2e/autotest-e2e/autotest-e2e/testdata/files/cover.png'))
+13:32:15.582 | main | 🐛 DEBUG    | MODELS         | Actual create file response | CreateFileResponseSchema(file=FileSchema(id='b44f2845-e223-4160-a2e3-6c1035055976', filename='cover-e640dc7d77cf458984d4ddee340c0947.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/b44f2845-e223-4160-a2e3-6c1035055976/content')))
+13:32:15.582 | main | 🐛 DEBUG    | MODELS         | Create course request | CreateCourseRequestSchema(title='Порт четко светило армейский следовательно дьявол недостаток социалистический.', max_score=69, min_score=0, description='Устройство выдержать район функция. Слишком металл ставить человечек сопровождаться рис запустить.\nМягкий потом мальчишка вариант. Важный правильный тусклый левый упор.', estimated_time='4 weeks', preview_file_id='b44f2845-e223-4160-a2e3-6c1035055976', created_by_user_id='05cbba34-4c6b-47ef-b9bf-7e5d055b4300')
+13:32:15.583 | main | 💡 INFO     | HTTP           | → POST /api/v1/courses
+13:32:15.589 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/courses
+13:32:15.589 | main | 🐛 DEBUG    | MODELS         | Expected course request | CreateCourseRequestSchema(title='Порт четко светило армейский следовательно дьявол недостаток социалистический.', max_score=69, min_score=0, description='Устройство выдержать район функция. Слишком металл ставить человечек сопровождаться рис запустить.\nМягкий потом мальчишка вариант. Важный правильный тусклый левый упор.', estimated_time='4 weeks', preview_file_id='b44f2845-e223-4160-a2e3-6c1035055976', created_by_user_id='05cbba34-4c6b-47ef-b9bf-7e5d055b4300')
+13:32:15.589 | main | 🐛 DEBUG    | MODELS         | Actual create course response | CreateCourseResponseSchema(course=CourseSchema(id='cbe2b431-f8db-4009-8327-c14ff18a0516', title='Порт четко светило армейский следовательно дьявол недостаток социалистический.', max_score=69, min_score=0, description='Устройство выдержать район функция. Слишком металл ставить человечек сопровождаться рис запустить.\nМягкий потом мальчишка вариант. Важный правильный тусклый левый упор.', estimated_time='4 weeks', preview_file=FileSchema(id='b44f2845-e223-4160-a2e3-6c1035055976', filename='cover-e640dc7d77cf458984d4ddee340c0947.png', directory='tests', url=HttpUrl('http://127.0.0.1:8000/api/v1/files/b44f2845-e223-4160-a2e3-6c1035055976/content')), created_by_user=UserSchema(id='05cbba34-4c6b-47ef-b9bf-7e5d055b4300', email='e2e-67b29d45acfb46af85118930386c0268@example.com', last_name='Мартынова', first_name='Илья', middle_name='Адрианович')))
+13:32:15.591 | main | 🐛 DEBUG    | UI             | Open CoursesListPage
+13:32:15.729 | main | 💡 INFO     | E2E            | Check protected cover response type and bytes against the uploaded sample
+13:32:15.732 | main | 💡 INFO     | E2E            | Check rendered course fields and image for cbe2b431-f8db-4009-8327-c14ff18a0516
+13:32:15.754 | main | 🐛 DEBUG    | UI             | Check image loaded [course-preview-image]
+13:32:15.787 | main | 🐛 DEBUG    | UI             | Check visibility [course-widget-title-text]
+13:32:15.791 | main | 🐛 DEBUG    | UI             | Check text [course-widget-title-text]
+13:32:15.796 | main | 🐛 DEBUG    | UI             | Check visibility [course-max-score-info-row-view-text]
+13:32:15.799 | main | 🐛 DEBUG    | UI             | Check text [course-max-score-info-row-view-text]
+13:32:15.802 | main | 🐛 DEBUG    | UI             | Check visibility [course-min-score-info-row-view-text]
+13:32:15.806 | main | 🐛 DEBUG    | UI             | Check text [course-min-score-info-row-view-text]
+13:32:15.809 | main | 🐛 DEBUG    | UI             | Check visibility [course-estimated-time-info-row-view-text]
+13:32:15.814 | main | 🐛 DEBUG    | UI             | Check text [course-estimated-time-info-row-view-text]
+13:32:15.821 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/courses/cbe2b431-f8db-4009-8327-c14ff18a0516
+13:32:15.830 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/courses/cbe2b431-f8db-4009-8327-c14ff18a0516
+13:32:15.831 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/files/b44f2845-e223-4160-a2e3-6c1035055976
+13:32:15.835 | main | 💡 INFO     | HTTP           | ← 404 Not Found DELETE /api/v1/files/b44f2845-e223-4160-a2e3-6c1035055976
+13:32:15.836 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/05cbba34-4c6b-47ef-b9bf-7e5d055b4300
+13:32:15.841 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/05cbba34-4c6b-47ef-b9bf-7e5d055b4300

@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/courses \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyOTM0MmMxNi02NjM1LTQ2Y2UtOGY1My1kNGQyZWQ5ZmFjMWQiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MzkxMTMyLCJleHAiOjE3OTYzOTI5MzIsImp0aSI6IjcxYzkxMzkyLWEzOTgtNGQ2MC05OTA3LTMxMmQ1MWVlNjA3MCJ9.5YnJSsmBl-SNtobxtuXWAgpzlk1C-nHsmGto5s6A4IU' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Господь собеседник идея хотеть командир.","maxScore":58,"minScore":0,"description":"Премьера наткнуться отражение солнце потрясти. Гулять неожиданный неожиданный. Полевой мгновение медицина цель иной расстройство висеть один.","estimatedTime":"3 weeks","previewFileId":"27d86169-a6fa-4ed5-97f8-d6159f909330","createdByUserId":"29342c16-6635-46ce-8f53-d4d2ed9fac1d"}'

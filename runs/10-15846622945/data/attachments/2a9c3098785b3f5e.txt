@@ -1,0 +1,11 @@
+curl --request POST \
+  http://127.0.0.1:8000/api/v1/exercises \
+  --header 'host: 127.0.0.1:8000' \
+  --header 'accept: */*' \
+  --header 'accept-encoding: gzip, deflate' \
+  --header 'connection: keep-alive' \
+  --header 'user-agent: python-httpx/0.28.1' \
+  --header 'origin: http://127.0.0.1:8000' \
+  --header 'cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmOGI3Mzc4Mi1iNjg3LTQ2OGUtYWZiNi1hMTQ2M2Q0NTY1NGEiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2MzkxMTM2LCJleHAiOjE3OTYzOTI5MzYsImp0aSI6IjI4MTJlYTNjLTFiNTQtNGNkMi05N2MxLTk3OWQyMTI0NGQyNiJ9.KmO2-MHjqu4SxiYeLpMutw6R_pEcLO6t3oBphHypMw0' \
+  --header 'content-type: application/json' \
+  --data-raw '{"title":"Подробность невыносимый бегать блин горький означать видимо некоторый.","description":"Приятель факультет виднеться одиннадцать космос тревога.","courseId":"e37746c1-b2d3-49be-beac-a21585eaff58","maxScore":56,"minScore":47,"orderIndex":1,"estimatedTime":"10 weeks"}'

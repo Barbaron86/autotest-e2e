@@ -1,0 +1,49 @@
+13:32:21.117 | main | 💡 INFO     | HTTP           | → POST /api/v1/users
+13:32:21.359 | main | 💡 INFO     | HTTP           | ← 200 OK POST /api/v1/users
+13:32:21.372 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+13:32:21.612 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+13:32:21.613 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='a4681068-2b9d-4896-be66-283b8ea6134b', email='e2e-bfec3194e59f418f92b9f58721ce0d32@example.com', last_name='Калашников', first_name='Фадей', middle_name='Фёдорович'))
+13:32:21.857 | main | 💡 INFO     | AUTH           | Check non-empty access and refresh cookies in the browser context
+13:32:21.859 | main | 🐛 DEBUG    | UI             | Open ProfilePage
+13:32:21.932 | main | 🐛 DEBUG    | MODELS         | Expected authenticated user | UserSchema(id='a4681068-2b9d-4896-be66-283b8ea6134b', email='e2e-bfec3194e59f418f92b9f58721ce0d32@example.com', last_name='Калашников', first_name='Фадей', middle_name='Фёдорович')
+13:32:21.932 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-app-title-text]
+13:32:22.068 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-app-title-text]
+13:32:22.079 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-welcome-title-text]
+13:32:22.085 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-welcome-title-text]
+13:32:22.094 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-profile-button]
+13:32:22.099 | main | 🐛 DEBUG    | UI             | Check visibility [logout-drawer-list-item-icon]
+13:32:22.106 | main | 🐛 DEBUG    | UI             | Check visibility [logout-drawer-list-item-title-text]
+13:32:22.112 | main | 🐛 DEBUG    | UI             | Check text [logout-drawer-list-item-title-text]
+13:32:22.117 | main | 🐛 DEBUG    | UI             | Check visibility [logout-drawer-list-item-button]
+13:32:22.124 | main | 🐛 DEBUG    | UI             | Check visibility [courses-drawer-list-item-icon]
+13:32:22.129 | main | 🐛 DEBUG    | UI             | Check visibility [courses-drawer-list-item-title-text]
+13:32:22.133 | main | 🐛 DEBUG    | UI             | Check text [courses-drawer-list-item-title-text]
+13:32:22.139 | main | 🐛 DEBUG    | UI             | Check visibility [courses-drawer-list-item-button]
+13:32:22.145 | main | 🐛 DEBUG    | UI             | Check visibility [dashboard-drawer-list-item-icon]
+13:32:22.150 | main | 🐛 DEBUG    | UI             | Check visibility [dashboard-drawer-list-item-title-text]
+13:32:22.156 | main | 🐛 DEBUG    | UI             | Check text [dashboard-drawer-list-item-title-text]
+13:32:22.161 | main | 🐛 DEBUG    | UI             | Check visibility [dashboard-drawer-list-item-button]
+13:32:22.166 | main | 🐛 DEBUG    | UI             | Intercept GET /api/v1/users/me: respond with HTTP 500, times=1
+13:32:22.168 | main | 🐛 DEBUG    | UI             | Click [navigation-navbar-profile-button]
+13:32:22.251 | main | 🐛 DEBUG    | UI             | Check text [profile-load-error-alert]
+13:32:22.255 | main | 🐛 DEBUG    | UI             | Check visibility [profile-retry-button]
+13:32:22.258 | main | 🐛 DEBUG    | UI             | Check enabled [profile-retry-button]
+13:32:22.262 | main | 🐛 DEBUG    | UI             | Check hidden [profile-loading-status]
+13:32:22.264 | main | 🐛 DEBUG    | UI             | Check hidden [profile-form-first-name-input]
+13:32:22.267 | main | 🐛 DEBUG    | UI             | Click [profile-retry-button]
+13:32:22.333 | main | 🐛 DEBUG    | MODELS         | Actual user | UserSchema(id='a4681068-2b9d-4896-be66-283b8ea6134b', email='e2e-bfec3194e59f418f92b9f58721ce0d32@example.com', last_name='Калашников', first_name='Фадей', middle_name='Фёдорович')
+13:32:22.333 | main | 🐛 DEBUG    | MODELS         | Expected user | UserSchema(id='a4681068-2b9d-4896-be66-283b8ea6134b', email='e2e-bfec3194e59f418f92b9f58721ce0d32@example.com', last_name='Калашников', first_name='Фадей', middle_name='Фёдорович')
+13:32:22.333 | main | 🐛 DEBUG    | MODELS         | Expected displayed profile | UserSchema(id='a4681068-2b9d-4896-be66-283b8ea6134b', email='e2e-bfec3194e59f418f92b9f58721ce0d32@example.com', last_name='Калашников', first_name='Фадей', middle_name='Фёдорович')
+13:32:22.333 | main | 🐛 DEBUG    | UI             | Check hidden [profile-load-error-alert]
+13:32:22.341 | main | 🐛 DEBUG    | UI             | Check hidden [profile-retry-button]
+13:32:22.346 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-first-name-input]
+13:32:22.349 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-last-name-input]
+13:32:22.353 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-middle-name-input]
+13:32:22.356 | main | 🐛 DEBUG    | UI             | Check input value [profile-form-email-input]
+13:32:22.361 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-app-title-text]
+13:32:22.364 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-app-title-text]
+13:32:22.366 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-welcome-title-text]
+13:32:22.370 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-welcome-title-text]
+13:32:22.373 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-profile-button]
+13:32:22.379 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/a4681068-2b9d-4896-be66-283b8ea6134b
+13:32:22.386 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/a4681068-2b9d-4896-be66-283b8ea6134b

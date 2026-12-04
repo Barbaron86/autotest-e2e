@@ -1,0 +1,115 @@
+13:32:06.456 | main | 🐛 DEBUG    | UI             | Open RegistrationPage
+13:32:06.527 | main | 🐛 DEBUG    | UI             | Fill input [registration-form-email-input]
+13:32:06.602 | main | 🐛 DEBUG    | UI             | Check input value [registration-form-email-input]
+13:32:06.610 | main | 🐛 DEBUG    | UI             | Fill input [registration-form-first-name-input]
+13:32:06.626 | main | 🐛 DEBUG    | UI             | Check input value [registration-form-first-name-input]
+13:32:06.630 | main | 🐛 DEBUG    | UI             | Fill input [registration-form-last-name-input]
+13:32:06.646 | main | 🐛 DEBUG    | UI             | Check input value [registration-form-last-name-input]
+13:32:06.652 | main | 🐛 DEBUG    | UI             | Fill input [registration-form-middle-name-input]
+13:32:06.666 | main | 🐛 DEBUG    | UI             | Check input value [registration-form-middle-name-input]
+13:32:06.672 | main | 🐛 DEBUG    | UI             | Fill input [registration-form-password-input]
+13:32:06.683 | main | 🐛 DEBUG    | UI             | Check input value [registration-form-password-input]
+13:32:06.687 | main | 🐛 DEBUG    | UI             | Click [registration-page-registration-button]
+13:32:06.983 | main | 💡 INFO     | AUTH           | Check browser registration and the new user profile
+13:32:06.984 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='f4f9fb3e-ae25-4937-9fb5-9ea8c114cc95', email='e2e-55e1d8cac02c46f49c5b2389c531b592@example.com', last_name='Емельянов', first_name='Фёкла', middle_name='Викентьевич'))
+13:32:06.985 | main | 💡 INFO     | AUTH           | Check access to courses and the authenticated user's name
+13:32:06.985 | main | 🐛 DEBUG    | UI             | Check URL for CoursesListPage
+13:32:07.279 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-app-title-text]
+13:32:07.283 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-app-title-text]
+13:32:07.286 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-welcome-title-text]
+13:32:07.289 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-welcome-title-text]
+13:32:07.292 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-profile-button]
+13:32:07.297 | main | 🐛 DEBUG    | UI             | Check visibility [logout-drawer-list-item-icon]
+13:32:07.300 | main | 🐛 DEBUG    | UI             | Check visibility [logout-drawer-list-item-title-text]
+13:32:07.303 | main | 🐛 DEBUG    | UI             | Check text [logout-drawer-list-item-title-text]
+13:32:07.306 | main | 🐛 DEBUG    | UI             | Check visibility [logout-drawer-list-item-button]
+13:32:07.312 | main | 🐛 DEBUG    | UI             | Check visibility [courses-drawer-list-item-icon]
+13:32:07.316 | main | 🐛 DEBUG    | UI             | Check visibility [courses-drawer-list-item-title-text]
+13:32:07.318 | main | 🐛 DEBUG    | UI             | Check text [courses-drawer-list-item-title-text]
+13:32:07.322 | main | 🐛 DEBUG    | UI             | Check visibility [courses-drawer-list-item-button]
+13:32:07.325 | main | 🐛 DEBUG    | UI             | Check visibility [dashboard-drawer-list-item-icon]
+13:32:07.329 | main | 🐛 DEBUG    | UI             | Check visibility [dashboard-drawer-list-item-title-text]
+13:32:07.332 | main | 🐛 DEBUG    | UI             | Check text [dashboard-drawer-list-item-title-text]
+13:32:07.335 | main | 🐛 DEBUG    | UI             | Check visibility [dashboard-drawer-list-item-button]
+13:32:07.339 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-empty-view-icon]
+13:32:07.341 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-empty-view-title-text]
+13:32:07.346 | main | 🐛 DEBUG    | UI             | Check text [courses-list-empty-view-title-text]
+13:32:07.349 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-empty-view-description-text]
+13:32:07.352 | main | 🐛 DEBUG    | UI             | Check text [courses-list-empty-view-description-text]
+13:32:07.371 | main | 💡 INFO     | HTTP           | → POST /api/v1/authentication/login
+13:32:07.615 | main | 💡 INFO     | HTTP           | ← 204 No Content POST /api/v1/authentication/login
+13:32:07.616 | main | 💡 INFO     | HTTP           | → GET /api/v1/users/me
+13:32:07.618 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/users/me
+13:32:07.619 | main | 💡 INFO     | AUTH           | Check registration persisted the expected profile
+13:32:07.619 | main | 🐛 DEBUG    | MODELS         | Persisted registered user | GetUserResponseSchema(user=UserSchema(id='f4f9fb3e-ae25-4937-9fb5-9ea8c114cc95', email='e2e-55e1d8cac02c46f49c5b2389c531b592@example.com', last_name='Емельянов', first_name='Фёкла', middle_name='Викентьевич'))
+13:32:07.619 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='f4f9fb3e-ae25-4937-9fb5-9ea8c114cc95', email='e2e-55e1d8cac02c46f49c5b2389c531b592@example.com', last_name='Емельянов', first_name='Фёкла', middle_name='Викентьевич'))
+13:32:07.619 | main | 🐛 DEBUG    | UI             | Reload CoursesListPage
+13:32:07.651 | main | 💡 INFO     | AUTH           | Check access to courses and the authenticated user's name
+13:32:07.651 | main | 🐛 DEBUG    | UI             | Check URL for CoursesListPage
+13:32:07.688 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-app-title-text]
+13:32:07.697 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-app-title-text]
+13:32:07.701 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-welcome-title-text]
+13:32:07.707 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-welcome-title-text]
+13:32:07.711 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-profile-button]
+13:32:07.715 | main | 🐛 DEBUG    | UI             | Check visibility [logout-drawer-list-item-icon]
+13:32:07.719 | main | 🐛 DEBUG    | UI             | Check visibility [logout-drawer-list-item-title-text]
+13:32:07.722 | main | 🐛 DEBUG    | UI             | Check text [logout-drawer-list-item-title-text]
+13:32:07.724 | main | 🐛 DEBUG    | UI             | Check visibility [logout-drawer-list-item-button]
+13:32:07.728 | main | 🐛 DEBUG    | UI             | Check visibility [courses-drawer-list-item-icon]
+13:32:07.731 | main | 🐛 DEBUG    | UI             | Check visibility [courses-drawer-list-item-title-text]
+13:32:07.734 | main | 🐛 DEBUG    | UI             | Check text [courses-drawer-list-item-title-text]
+13:32:07.737 | main | 🐛 DEBUG    | UI             | Check visibility [courses-drawer-list-item-button]
+13:32:07.739 | main | 🐛 DEBUG    | UI             | Check visibility [dashboard-drawer-list-item-icon]
+13:32:07.742 | main | 🐛 DEBUG    | UI             | Check visibility [dashboard-drawer-list-item-title-text]
+13:32:07.745 | main | 🐛 DEBUG    | UI             | Check text [dashboard-drawer-list-item-title-text]
+13:32:07.748 | main | 🐛 DEBUG    | UI             | Check visibility [dashboard-drawer-list-item-button]
+13:32:07.750 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-empty-view-icon]
+13:32:07.753 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-empty-view-title-text]
+13:32:07.755 | main | 🐛 DEBUG    | UI             | Check text [courses-list-empty-view-title-text]
+13:32:07.758 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-empty-view-description-text]
+13:32:07.761 | main | 🐛 DEBUG    | UI             | Check text [courses-list-empty-view-description-text]
+13:32:07.765 | main | 🐛 DEBUG    | UI             | Click [logout-drawer-list-item-button]
+13:32:07.811 | main | 💡 INFO     | AUTH           | Check the login page after signing out
+13:32:07.811 | main | 🐛 DEBUG    | UI             | Check URL for LoginPage
+13:32:07.827 | main | 🐛 DEBUG    | UI             | Check visibility [login-form-email-input]
+13:32:07.830 | main | 🐛 DEBUG    | UI             | Check visibility [login-form-password-input]
+13:32:07.835 | main | 🐛 DEBUG    | UI             | Check visibility [login-page-login-button]
+13:32:07.839 | main | 💡 INFO     | HTTP           | → GET /api/v1/users/me
+13:32:07.842 | main | 💡 INFO     | HTTP           | ← 200 OK GET /api/v1/users/me
+13:32:07.842 | main | 💡 INFO     | AUTH           | Check registration persisted the expected profile
+13:32:07.842 | main | 🐛 DEBUG    | MODELS         | Persisted registered user | GetUserResponseSchema(user=UserSchema(id='f4f9fb3e-ae25-4937-9fb5-9ea8c114cc95', email='e2e-55e1d8cac02c46f49c5b2389c531b592@example.com', last_name='Емельянов', first_name='Фёкла', middle_name='Викентьевич'))
+13:32:07.842 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='f4f9fb3e-ae25-4937-9fb5-9ea8c114cc95', email='e2e-55e1d8cac02c46f49c5b2389c531b592@example.com', last_name='Емельянов', first_name='Фёкла', middle_name='Викентьевич'))
+13:32:07.843 | main | 🐛 DEBUG    | UI             | Fill input [login-form-email-input]
+13:32:07.853 | main | 🐛 DEBUG    | UI             | Check input value [login-form-email-input]
+13:32:07.859 | main | 🐛 DEBUG    | UI             | Fill input [login-form-password-input]
+13:32:07.871 | main | 🐛 DEBUG    | UI             | Check input value [login-form-password-input]
+13:32:07.876 | main | 🐛 DEBUG    | UI             | Click [login-page-login-button]
+13:32:08.163 | main | 💡 INFO     | AUTH           | Check browser login and the identity returned by /users/me
+13:32:08.174 | main | 🐛 DEBUG    | MODELS         | Browser current user | GetUserResponseSchema(user=UserSchema(id='f4f9fb3e-ae25-4937-9fb5-9ea8c114cc95', email='e2e-55e1d8cac02c46f49c5b2389c531b592@example.com', last_name='Емельянов', first_name='Фёкла', middle_name='Викентьевич'))
+13:32:08.174 | main | 🐛 DEBUG    | MODELS         | Actual create user response | CreateUserResponseSchema(user=UserSchema(id='f4f9fb3e-ae25-4937-9fb5-9ea8c114cc95', email='e2e-55e1d8cac02c46f49c5b2389c531b592@example.com', last_name='Емельянов', first_name='Фёкла', middle_name='Викентьевич'))
+13:32:08.174 | main | 💡 INFO     | AUTH           | Check access to courses and the authenticated user's name
+13:32:08.175 | main | 🐛 DEBUG    | UI             | Check URL for CoursesListPage
+13:32:08.181 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-app-title-text]
+13:32:08.186 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-app-title-text]
+13:32:08.189 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-welcome-title-text]
+13:32:08.192 | main | 🐛 DEBUG    | UI             | Check text [navigation-navbar-welcome-title-text]
+13:32:08.195 | main | 🐛 DEBUG    | UI             | Check visibility [navigation-navbar-profile-button]
+13:32:08.198 | main | 🐛 DEBUG    | UI             | Check visibility [logout-drawer-list-item-icon]
+13:32:08.201 | main | 🐛 DEBUG    | UI             | Check visibility [logout-drawer-list-item-title-text]
+13:32:08.204 | main | 🐛 DEBUG    | UI             | Check text [logout-drawer-list-item-title-text]
+13:32:08.206 | main | 🐛 DEBUG    | UI             | Check visibility [logout-drawer-list-item-button]
+13:32:08.209 | main | 🐛 DEBUG    | UI             | Check visibility [courses-drawer-list-item-icon]
+13:32:08.213 | main | 🐛 DEBUG    | UI             | Check visibility [courses-drawer-list-item-title-text]
+13:32:08.216 | main | 🐛 DEBUG    | UI             | Check text [courses-drawer-list-item-title-text]
+13:32:08.218 | main | 🐛 DEBUG    | UI             | Check visibility [courses-drawer-list-item-button]
+13:32:08.222 | main | 🐛 DEBUG    | UI             | Check visibility [dashboard-drawer-list-item-icon]
+13:32:08.225 | main | 🐛 DEBUG    | UI             | Check visibility [dashboard-drawer-list-item-title-text]
+13:32:08.228 | main | 🐛 DEBUG    | UI             | Check text [dashboard-drawer-list-item-title-text]
+13:32:08.231 | main | 🐛 DEBUG    | UI             | Check visibility [dashboard-drawer-list-item-button]
+13:32:08.233 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-empty-view-icon]
+13:32:08.235 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-empty-view-title-text]
+13:32:08.238 | main | 🐛 DEBUG    | UI             | Check text [courses-list-empty-view-title-text]
+13:32:08.240 | main | 🐛 DEBUG    | UI             | Check visibility [courses-list-empty-view-description-text]
+13:32:08.245 | main | 🐛 DEBUG    | UI             | Check text [courses-list-empty-view-description-text]
+13:32:08.250 | main | 💡 INFO     | HTTP           | → DELETE /api/v1/users/f4f9fb3e-ae25-4937-9fb5-9ea8c114cc95
+13:32:08.256 | main | 💡 INFO     | HTTP           | ← 200 OK DELETE /api/v1/users/f4f9fb3e-ae25-4937-9fb5-9ea8c114cc95
